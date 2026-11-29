@@ -94,7 +94,7 @@
       "nombre": "Sismo",
       "activo": true,
       "natural": true,
-      "sensor": "Receptor SASMEX + acelerómetro local"
+      "sensor": "Acelerómetro local + receptor SASMEX donde tenga cobertura (Baja California no está cubierta)"
     },
     {
       "id": "humo",

@@ -69,7 +69,7 @@
     <tbody>
       <tr><td>Persona caída</td><td>Radar 60 GHz C1001; confirma con cámara térmica MLX90640</td><td>Nodo de techo</td><td>UART1 (GPIO 25/26) · I2C 0x33</td><td>Techo, 2.7 m; una por cabina en sanitarios</td><td><span class="est p">Prototipo</span></td></tr>
       <tr><td>Permanencia prolongada y aforo</td><td>Radar 24 GHz HLK-LD2450 (hasta 3 personas) + presencia del C1001</td><td>Nodo de techo</td><td>UART2 (GPIO 16/17)</td><td>Pared, 1.5 a 2 m, viendo el acceso</td><td><span class="est p">Prototipo</span></td></tr>
-      <tr><td>Sismo</td><td>Acelerómetro MPU6050 en cada nodo; receptor oficial SASMEX en la entrada</td><td>Todos los nodos</td><td>I2C 0x68</td><td>Fijo a muro estructural</td><td><span class="est p">Prototipo</span> <span class="est f">SASMEX fase 2</span></td></tr>
+      <tr><td>Sismo</td><td>Acelerómetro MPU6050 en cada nodo; receptor oficial SASMEX en la entrada (solo donde SASMEX tenga cobertura)</td><td>Todos los nodos</td><td>I2C 0x68</td><td>Fijo a muro estructural</td><td><span class="est p">Prototipo</span> <span class="est f">SASMEX fase 2</span></td></tr>
       <tr><td>Humo e incendio</td><td>MQ-2 (humo) + calor de la cámara térmica</td><td>Sensor de gases</td><td>ADS1115 0x48</td><td>Cerca del techo</td><td><span class="est p">Prototipo</span> <span class="est f">Fotoeléctrico fase 2</span></td></tr>
       <tr><td>Inundación y agua en el piso</td><td>Sensor de agua de electrodos</td><td>Nodo (cable)</td><td>GPIO 35 (analógico)</td><td>Al ras del piso, en el punto más bajo</td><td><span class="est p">Prototipo</span></td></tr>
       <tr><td>Falta de energía eléctrica</td><td>Monitor de red (divisor de voltaje) + batería LiFePO4</td><td>Todos los nodos</td><td>GPIO 34 (analógico)</td><td>Dentro de cada nodo</td><td><span class="est p">Prototipo</span></td></tr>
@@ -95,7 +95,7 @@
   <div class="tabla-scroll"><table>
     <thead><tr><th>Recinto</th><th>Sensores</th><th>Pantalla</th><th>Módulos activos</th></tr></thead>
     <tbody>
-      <tr><td><b>R0 · Entrada principal</b> (obligatorio)</td><td>Radar de aforo en el acceso, caídas, acelerómetro, receptor SASMEX (fase 2), gases</td><td>Interior PNL-E01 y exterior EXT-01</td><td>Aforo, caída, sismo, eventos naturales</td></tr>
+      <tr><td><b>R0 · Entrada principal</b> (obligatorio)</td><td>Radar de aforo en el acceso, caídas, acelerómetro, receptor SASMEX (fase 2), gases (solo donde SASMEX tenga cobertura)</td><td>Interior PNL-E01 y exterior EXT-01</td><td>Aforo, caída, sismo, eventos naturales</td></tr>
       <tr><td><b>R1 · Sanitarios</b> (obligatorio)</td><td>Una caída 60 GHz y un micrófono «S.O.S.» por cabina, amoniaco, agua en el piso</td><td>Interior PNL-A04 en el acceso</td><td>Caída, permanencia, voz, inundación, amoniaco</td></tr>
       <tr><td><b>R2 · Oficina</b></td><td>Caída, radar de aforo, CO₂</td><td>Interior PNL-A05</td><td>Caída, aforo, calidad de aire</td></tr>
       <tr><td><b>R3 · Cocina</b></td><td>Gas LP abajo, CO y humo, cámara térmica, caída</td><td>Interior PNL-A06</td><td>Gas, CO, humo, calor, caída</td></tr>

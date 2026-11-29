@@ -1,8 +1,14 @@
 {
-  "version": "8.3.19",
-  "fecha": "2026-11-18",
+  "version": "8.3.20",
+  "fecha": "2026-11-29",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.3.20",
+      "fecha": "2026-11-29",
+      "serie": "B",
+      "resumen": "Auditoría: el módulo de sismo aclara que el receptor SASMEX aplica solo donde tiene cobertura (Baja California no está cubierta), en los 22 idiomas; la dirección cubo-voz.htm, que estaba vacía, ahora lleva al Cubo con voz."
+    },
     {
       "v": "8.3.19",
       "fecha": "2026-11-18",
