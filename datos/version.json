@@ -1,8 +1,14 @@
 {
-  "version": "8.3.19",
-  "fecha": "2026-11-18",
+  "version": "8.4.0",
+  "fecha": "2026-12-01",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.0",
+      "fecha": "2026-12-01",
+      "serie": "B",
+      "resumen": "Reloj de sensores HiperTopía T³© (Safe Creative 2612027822817) como cuarto equipo del prototipo: nueva página reloj.html con sus cinco funciones (sensor, reloj doble, información, comunicación en Morse y vía de enlace con la Terminal y el Hipersensor), integración a la red A + B + C + D, ruta de construcción por fases y fuentes APA; sección nueva en Prototipo de sensores, en la portada y en el índice (2.6 y 9.9)."
+    },
     {
       "v": "8.3.19",
       "fecha": "2026-11-18",

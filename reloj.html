@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script src="assets/cubo-rt.js?v=6.1"></script>
+<script src="assets/auditoria.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Víctor Hugo Ramírez Salgado">
+<title>Reloj de sensores HiperTopía T³© · SOSistem™</title>
+<meta name="description" content="HiperTopía T³©, el reloj de sensores de SOSistem™: sensor en la muñeca, reloj doble (digital al frente y de sol al reverso), información, comunicación en Morse y vía de enlace con la Terminal y el Hipersensor. Obra de Víctor Hugo Ramírez Salgado, Safe Creative 2612027822817.">
+<meta name="theme-color" content="#005387">
+<meta property="og:title" content="Reloj de sensores HiperTopía T³© · SOSistem™">
+<meta property="og:image" content="https://sosistem.com/assets/img/reloj/reloj-sensores-sosistem.webp">
+<link rel="canonical" href="https://sosistem.com/reloj.html">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/estilo.css">
+<style>
+  /* © 2026 Víctor Hugo Ramírez Salgado — Reloj de sensores HiperTopía T³© (Safe Creative 2612027822817) en SOSistem™. Asistencia-IA. */
+  .rj { padding-top: 24px; padding-bottom: 64px; }
+  .rj section.slide { padding: 28px 0 10px; border-bottom: 1px solid var(--line); }
+  .rj h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 6px 0 10px; }
+  .rj h2 { font-size: 1.3rem; margin: 0 0 8px; }
+  .rj h3 { font-size: 1.05rem; margin: 4px 0 6px; }
+  .rj p, .rj li { text-align: justify; hyphens: auto; }
+  .rj .lead { font-size: 1.05rem; color: var(--ink-2); max-width: 74ch; }
+  .rj figure { margin: 14px 0; }
+  .rj figure img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); background: #111; }
+  .rj figcaption { font-size: .85rem; color: var(--ink-2); margin-top: 6px; }
+  .rj .cinco { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 14px; }
+  .rj .fn li { text-align: left; }
+  .rj .fn { border: 1px solid var(--line); border-left: 4px solid #DB641C; border-radius: 12px; padding: 14px; background: var(--surface); }
+  .rj .fn .num { display: inline-block; font-weight: 800; font-size: .78rem; letter-spacing: .12em; color: #DB641C; text-transform: uppercase; }
+  .rj .fn ul { margin: 6px 0 0; padding-left: 1.05em; font-size: .92rem; }
+  .rj .dos { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .rj .dos { grid-template-columns: 1fr 1fr; } }
+  .rj .card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--surface); }
+  .rj .card ul { margin: 6px 0 0; padding-left: 1.1em; }
+  .rj .tabla-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .rj table { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 640px; }
+  .rj th, .rj td { text-align: left; vertical-align: top; padding: 7px 9px; border-bottom: 1px solid var(--line); }
+  .rj th { background: var(--surface-2); font-weight: 700; }
+  .rj .est { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+  .rj .est.c { background: #EFE7D6; color: #6B4E16; }
+  .rj .est.p { background: #E3F2EA; color: #1E6E46; }
+  .rj .est.f { background: #FFF3D6; color: #7A5300; }
+  .rj .red { overflow-wrap: anywhere; max-width: 100%; font-family: ui-monospace, Menlo, monospace; background: var(--surface-2); border-radius: 10px; padding: 10px 12px; display: inline-block; }
+  .rj .fases { counter-reset: f; list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
+  .rj .fases li { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 12px 52px; position: relative; background: var(--surface); }
+  .rj .fases li::before { counter-increment: f; content: counter(f); position: absolute; left: 14px; top: 12px; width: 26px; height: 26px; border-radius: 8px; background: #DB641C; color: #fff; font-weight: 800; display: grid; place-items: center; box-shadow: 0 3px 0 #8E3E0E; }
+  .rj .nota { font-size: .85rem; color: var(--ink-2); }
+  .rj .aviso { border: 1px solid #E8C9A8; background: #FFF7EE; border-radius: 12px; padding: 12px 14px; font-size: .9rem; }
+  .rj .botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .rj .pie { font-size: .8rem; color: var(--ink-2); margin-top: 28px; }
+  @media (max-width: 760px) { .top nav .btn:not(.primary) { display: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./"><img class="logo-cubo" src="assets/logo-sello.svg" width="57" height="57" alt=""><span class="logo-text"><span class="mk"><b>SOS</b>istem<sup>™</sup></span></span></a>
+    <nav><a class="btn" href="./">Inicio</a> <a class="btn" href="sensores.html">Prototipo de sensores</a> <a class="btn primary" href="terminal.html">Abrir la terminal</a></nav>
+  </div>
+</header>
+
+<main class="wrap rj">
+
+<section class="slide" id="inicio-reloj">
+  <span class="eyebrow">Equipo 4 · Reloj de sensores</span>
+  <h1>HiperTopía T³©: el reloj que también es sensor de SOSistem™</h1>
+  <p class="lead">HiperTopía T³© es un reloj de pulsera conectado que lleva la protección de SOSistem™ a la muñeca de la persona. En un solo equipo reúne cinco funciones: <b>sensor</b>, <b>reloj</b>, <b>información</b>, <b>comunicación</b> y <b>vía de enlace</b> con la Terminal, el teléfono y los sensores fijos del recinto. Su diseño de doble lectura muestra la hora digital y los sensores al frente; al voltearlo, el reverso ofrece un reloj de sol que funciona sin batería.</p>
+  <figure>
+    <img src="assets/img/reloj/reloj-sensores-sosistem.webp" width="1600" height="900" alt="Imagen ilustrativa de prototipo: a la izquierda, los cuatro equipos de SOSistem™ (equipo portátil con botón SOS, nodo fijo de techo, detector de gases y reloj de sensores HiperTopía T³©); al centro, el frente negro del reloj con la hora 10:08 y tres cubos (S.O.S., 22 °C y 72 lpm); a la derecha, el reverso con reloj de sol, brújula y gnomon desplegable.">
+    <figcaption>Imagen ilustrativa de prototipo; no es el producto final. Modelo básico en color oscuro; las cajas transparentes en polígono quedan como variantes.</figcaption>
+  </figure>
+</section>
+
+<section class="slide" id="cinco-funciones">
+  <h2>Cinco funciones en un solo equipo</h2>
+  <p class="lead">Cada función se integra a un módulo ya existente de SOSistem™, de modo que el reloj no sustituye a los sensores del recinto, sino que los complementa en la persona.</p>
+  <div class="cinco">
+    <div class="fn"><span class="num">1 · Sensor</span><h3>La muñeca como punto de detección</h3>
+      <ul><li>Movimiento y giro: caídas y golpes.</li><li>Vibración: aviso de posible sismo, que se confirma con una red sismológica oficial.</li><li>Temperatura del entorno: calor y frío.</li><li>Ritmo cardiaco como dato informativo, no médico.</li></ul></div>
+    <div class="fn"><span class="num">2 · Reloj</span><h3>Doble reloj</h3>
+      <ul><li>Frente: hora digital y analógica con marcas de minuto.</li><li>Reverso: reloj de sol pasivo, sin batería, para orientarse si el equipo se queda sin energía.</li><li>Brújula en el reverso para alinear el gnomon al norte.</li></ul></div>
+    <div class="fn"><span class="num">3 · Información</span><h3>Tres cubos de datos</h3>
+      <ul><li>Cubo superior: estado SOSistem™ (alerta, prueba o normal).</li><li>Cubo inferior izquierdo: entorno (temperatura, aire, ubicación).</li><li>Cubo inferior derecho: la muñeca (pulso, actividad y Morse).</li><li>Cada cubo tiene seis caras que se recorren con un toque.</li></ul></div>
+    <div class="fn"><span class="num">4 · Comunicación</span><h3>Morse y señales discretas</h3>
+      <ul><li>SOS tocando el Morse en la pantalla o dibujándolo con puntos y rayas.</li><li>Respuesta «recibido» con la R en Morse por vibración (· − ·).</li><li>Luz y vibración de bajo consumo; sin grabar voz ni imagen.</li></ul></div>
+    <div class="fn"><span class="num">5 · Vía de enlace</span><h3>Interfaz con la red</h3>
+      <ul><li>Bluetooth con el teléfono que corre la Terminal SOSistem™.</li><li>Enlace con el Hipersensor del recinto cuando el administrador lo comparte.</li><li>Aviso a familiares y al 911 a través del teléfono enlazado.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" id="doble-reloj">
+  <h2>Frente y reverso: la doble lectura</h2>
+  <div class="dos">
+    <div class="card">
+      <figure><img src="assets/img/reloj/reloj-frente.webp" width="900" height="1000" alt="Frente negro del reloj HiperTopía T³©: bisel con números del 1 al 12 (el 10 arriba, bajo un triángulo naranja), punto azul en el minuto 8, hora digital 10:08 y tres cubos: S.O.S. en verde azulado, 22 °C y 72 lpm."></figure>
+      <h3>Frente · hora y sensores</h3>
+      <ul><li>Esfera negra de bajo consumo, coherente con la regla de SOSistem™ de no emitir fondo blanco en una emergencia.</li><li>Hora digital al centro y bisel de 12 horas con referencia en naranja.</li><li>Tres cubos de datos con su número de cara (1/6).</li></ul>
+    </div>
+    <div class="card">
+      <figure><img src="assets/img/reloj/reloj-reverso-solar.webp" width="875" height="772" alt="Reverso del reloj: carátula de reloj de sol con números romanos, marca N con flecha, pequeña brújula y gnomon triangular desplegable sobre una bisagra."></figure>
+      <h3>Reverso · reloj de sol</h3>
+      <ul><li>Carátula calculada para la latitud de Ensenada, Baja California (aproximadamente 31.9° N): el gnomon se inclina con el mismo ángulo que la latitud.</li><li>Lectura: hora solar, corregida por longitud, ecuación del tiempo y horario vigente.</li><li>Funciona sin energía; es un respaldo, no un instrumento de precisión.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="integracion-red">
+  <h2>Cómo se integra a la red SOSistem™</h2>
+  <p class="lead">En la nomenclatura de la red, el reloj es un <b>aparato propio (C)</b> que se suma a los demás sensores:</p>
+  <p class="red">Sensores SOSistem™ = A (Hipersensor del recinto) + B (app) + C (aparato propio: teléfono, tableta, TV o <b>reloj</b>) + D (otro celular enlazado)</p>
+  <div class="tabla-scroll"><table>
+    <thead><tr><th>Función del reloj</th><th>Sensor o medio</th><th>Módulo de SOSistem™</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>Caída o golpe</td><td>Acelerómetro y giroscopio</td><td>Persona caída</td><td><span class="est c">Concepto</span></td></tr>
+      <tr><td>Posible sismo</td><td>Acelerómetro; confirmación con red sismológica oficial</td><td>Sismo</td><td><span class="est c">Concepto</span></td></tr>
+      <tr><td>Calor y frío</td><td>Sensor de temperatura</td><td>Calor extremo</td><td><span class="est c">Concepto</span></td></tr>
+      <tr><td>Ritmo cardiaco (informativo)</td><td>Sensor óptico de pulso</td><td>Muñeca · dato de apoyo</td><td><span class="est c">Concepto</span></td></tr>
+      <tr><td>Orientación</td><td>Brújula electrónica y brújula del reverso</td><td>Ubicación y ruta de salida</td><td><span class="est c">Concepto</span></td></tr>
+      <tr><td>SOS manual</td><td>Toque o trazo en Morse</td><td>Voz de auxilio y alerta manual</td><td><span class="est c">Concepto</span></td></tr>
+      <tr><td>Hora y cubos en pantalla</td><td>Pantalla redonda con ESP32-S3</td><td>Pantalla del usuario</td><td><span class="est f">Fase 2 de la ruta</span></td></tr>
+      <tr><td>Reloj de sol</td><td>Carátula y gnomon pasivos</td><td>Respaldo sin energía</td><td><span class="est p">Plantilla lista (fase 1)</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="nota">El enlace por Bluetooth desde una página web funciona en Chrome para Android, Mac y Windows; en iPhone, los navegadores no ofrecen Web Bluetooth, por lo que el enlace en iOS se hará con la app nativa de SOSistem™.</p>
+</section>
+
+<section class="slide" id="ruta-reloj">
+  <h2>Ruta de construcción por fases</h2>
+  <ol class="fases">
+    <li><b>Reverso solar.</b> Carátula y gnomon impresos a escala 1:1 y 4:1 para Ensenada, con tabla de corrección de la ecuación del tiempo.</li>
+    <li><b>Cubos digitales en pantalla.</b> Pantalla redonda con ESP32-S3 que muestra la hora y los tres cubos, enlazada por Bluetooth a la Terminal.</li>
+    <li><b>Sensores de la muñeca.</b> Acelerómetro y giroscopio, temperatura y pulso, con la misma calibración de la Terminal (sin disparos por caminar, correr ni mover el brazo).</li>
+    <li><b>Caja y pruebas reales.</b> Caja oscura del modelo básico, variantes transparentes en polígono y pruebas de uso, resistencia y conectividad; cada prueba se registra hacia la meta de 1,000 pruebas reales.</li>
+  </ol>
+</section>
+
+<section class="slide" id="proteccion-reloj">
+  <h2>Registro y alcance</h2>
+  <div class="aviso">
+    <p>HiperTopía T³© · VHRS Intertopía Time Cube está registrado en Safe Creative con el número <b>2612027822817</b> (expediente técnico ilustrado v2.1, 1 de diciembre de 2026). Es un diseño conceptual en desarrollo: las imágenes son ilustrativas y las funciones descritas no constituyen un dispositivo médico ni sustituyen a los servicios de emergencia.</p>
+    <p>El reloj de sol en un reloj de pulsera es una técnica conocida; la aportación del autor es la combinación con los tres cubos de datos, la comunicación en Morse y la integración con la red de sensores de SOSistem™. La marca SOSistem™ se encuentra en trámite ante el IMPI (expediente 3741790).</p>
+  </div>
+  <div class="botones">
+    <a class="btn btn-brand" href="sensores.html">Ver los demás equipos del prototipo →</a>
+    <a class="btn" href="https://victorhugoramirezsalgado.com/hipertopia-t3/" target="_blank" rel="noopener">Ficha de la obra en victorhugoramirezsalgado.com ↗</a>
+  </div>
+</section>
+
+<section class="slide" id="fuentes-reloj">
+  <h2>Fuentes</h2>
+  <ul class="nota">
+    <li>Espressif Systems. (s. f.). <i>ESP32-S3 series datasheet</i>. https://documentation.espressif.com/esp32-s3_datasheet_en.html</li>
+    <li>Can I use. (s. f.). <i>Web Bluetooth</i>. https://caniuse.com/web-bluetooth</li>
+    <li>NOAA Global Monitoring Laboratory. (s. f.). <i>General solar position calculations</i>. https://gml.noaa.gov/grad/solcalc/solareqns.PDF</li>
+    <li>Ramírez Salgado, V. H. (2026). <i>HiperTopía T3 · VHRS Intertopía Time Cube: reloj de pulsera conectado con tres cubos</i> (expediente técnico ilustrado v2.1) [Registro Safe Creative 2612027822817].</li>
+  </ul>
+  <p class="pie">© 2026 Víctor Hugo Ramírez Salgado, autor y titular · HiperTopía T³© (Safe Creative 2612027822817) · SOSistem™ · Sistema S.O.S.© (2609046908578) · Sensor híper inteligente SOSistem™ (2610317507499) · Asistencia-IA · Actualizado: 1 de diciembre de 2026.</p>
+</section>
+
+</main>
+<script src="assets/morse.js?v=7.5.0"></script>
+<script src="assets/idiomas.js?v=7.5.0"></script>
+<script src="assets/marca.js?v=8.3.0" defer></script>
+</body>
+</html>
