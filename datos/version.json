@@ -1,8 +1,14 @@
 {
-  "version": "8.4.0",
-  "fecha": "2026-12-01",
+  "version": "8.4.1",
+  "fecha": "2026-12-02",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.1",
+      "fecha": "2026-12-02",
+      "serie": "B",
+      "resumen": "Índice · Registros del autor actualizado a 46 constancias en Safe Creative (corte 2 dic 2026): 44 obras registradas y 2 certificaciones de página web con constancia NOM-151 (sosistem.com y victorhugoramirezsalgado.com). Se agregan Control y trazabilidad de ortoedros© (2611207707425), Logotipo de Hipertopía© (2612027822343), Econotopía© 3.0 · Hipercubo 33© memoria técnica (2612027822350) y HiperTopía T³© (2612027822817); IMPI: marca SOSistem™ (expediente 3741790) y modelo de utilidad, ambos en trámite."
+    },
     {
       "v": "8.4.0",
       "fecha": "2026-12-01",
