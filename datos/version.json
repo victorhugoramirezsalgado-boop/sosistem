@@ -1,8 +1,14 @@
 {
-  "version": "8.4.1",
-  "fecha": "2026-12-02",
+  "version": "8.4.2",
+  "fecha": "2026-12-04",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.2",
+      "fecha": "2026-12-04",
+      "serie": "B",
+      "resumen": "Guardado automático de pruebas en todo momento, las haga quien las haga (Terminal, Terminal inmediata /sos/ y su versión de prueba, y caja negra): cada prueba se guarda primero en el propio equipo y después se envía cifrada (ECDH P-256 + AES-256-GCM) al repositorio privado del administrador; sin voz, audio, video, imágenes ni texto transcrito; ubicación redondeada a ≈110 m. Términos de uso de la versión de prueba actualizados (sección 3)."
+    },
     {
       "v": "8.4.1",
       "fecha": "2026-12-02",
