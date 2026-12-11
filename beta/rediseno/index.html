@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>SOSistem™ · Rediseño (Beta)</title>
+<meta name="theme-color" content="#1b1d20">
+<link rel="icon" href="../../assets/icono.svg">
+<style>
+:root{--naranja:#DB641C;--naranja-o:#a9480f;--rojo:#c0392b;--rojo-o:#8e2318;--tinta:#25282c;--gris:#5d636a;--gris-c:#e7e5e0;--concha:#f7f4ee;--beige:#efe6d4;--verde:#3f7d5a;--mar:#25587a;--blanco:#fffdf9;
+--f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--lado:320px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}@media (max-width:980px){html{scroll-padding-top:120px}}
+body{margin:0;font-family:var(--f);font-size:18px;line-height:1.6;color:var(--tinta);background:var(--concha)}
+a{color:var(--mar)}
+p{text-align:justify;hyphens:auto}
+.marca b{color:var(--naranja)}.marca{font-weight:800;letter-spacing:-.01em}
+/* cabecera */
+.cab{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--blanco);border-bottom:1px solid var(--gris-c)}
+.cab .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta);font-size:24px}
+.cab .logo img{width:40px;height:40px}
+.cab .esp{flex:1}
+.btn3d{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 17px var(--f);padding:12px 20px;border-radius:14px;border:0;cursor:pointer;text-decoration:none;color:#fff;background:var(--naranja);box-shadow:0 5px 0 var(--naranja-o),0 8px 16px rgba(0,0,0,.18);transition:transform .08s,box-shadow .08s}
+.btn3d:active{transform:translateY(4px);box-shadow:0 1px 0 var(--naranja-o),0 3px 8px rgba(0,0,0,.18)}
+.btn3d.sos{background:var(--rojo);box-shadow:0 5px 0 var(--rojo-o),0 8px 16px rgba(0,0,0,.2)}
+.btn3d.claro{background:var(--blanco);color:var(--tinta);border:2px solid var(--tinta);box-shadow:0 5px 0 var(--tinta)}
+.btn3d.mar{background:var(--mar);box-shadow:0 5px 0 #173a52}
+#abrir-indice{display:none}
+/* estructura */
+.todo{display:grid;grid-template-columns:var(--lado) 1fr;max-width:1440px;margin:0 auto}
+nav.indice{position:sticky;top:64px;align-self:start;height:calc(100vh - 64px);overflow:auto;padding:18px 14px 40px;background:var(--blanco);border-right:1px solid var(--gris-c)}
+nav.indice h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);margin:4px 6px 12px}
+.tema{margin:0 0 12px}
+.tema>a{display:grid;grid-template-columns:40px 1fr;gap:4px 10px;align-items:center;padding:12px 12px;border-radius:14px;text-decoration:none;color:var(--tinta);background:var(--concha);border:2px solid var(--gris-c);box-shadow:0 4px 0 #cfcac0;transition:transform .08s,box-shadow .08s}
+.tema>a:active{transform:translateY(3px);box-shadow:0 1px 0 #cfcac0}
+.tema>a .num{grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--naranja);color:#fff;font-weight:800;font-size:19px;box-shadow:0 3px 0 var(--naranja-o)}
+.tema>a b{font-size:19px;line-height:1.25}
+.tema>a small{font-size:14.5px;color:var(--gris);line-height:1.35}
+.tema.activo>a{border-color:var(--naranja);background:#fff4ec}
+.sub{list-style:none;margin:8px 0 4px 26px;padding:0 0 0 14px;border-left:3px solid var(--gris-c)}
+.sub a{display:block;padding:6px 8px;font-size:16.5px;color:var(--tinta);text-decoration:none;border-radius:8px}
+.sub a:hover,.sub a.activo{background:var(--beige);color:var(--naranja-o);font-weight:600}
+.indice .pie-i{margin-top:18px;font-size:14px;color:var(--gris)}
+main{padding:0 clamp(16px,4vw,56px) 60px;min-width:0}
+/* hojas */
+.hoja{max-width:1000px;margin:28px auto;padding:clamp(20px,4vw,48px);background:var(--blanco);border:1px solid var(--gris-c);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.hoja .etq{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--naranja-o);font-weight:700}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:.2em 0 .35em;letter-spacing:-.02em}
+h2.t{font-size:clamp(28px,3.6vw,38px);line-height:1.15;margin:.15em 0 .5em;letter-spacing:-.01em}
+h3{font-size:23px;margin:1.4em 0 .4em;line-height:1.25}
+.lead{font-size:21px;color:#3a3e43}
+.hero-video{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9;margin:18px 0 22px;border:3px solid var(--naranja);box-shadow:0 7px 0 var(--naranja-o)}
+.hero-video video{width:100%;height:100%;object-fit:cover;display:block}
+.escalones{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.esc{display:block;padding:18px;border-radius:16px;text-decoration:none;color:var(--tinta);background:var(--concha);border:2px solid var(--gris-c);box-shadow:0 5px 0 #cfcac0}
+.esc:active{transform:translateY(4px);box-shadow:0 1px 0 #cfcac0}
+.esc i{font-style:normal;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--tinta);color:#fff;font-weight:800;margin-bottom:8px}
+.esc b{display:block;font-size:20px}.esc span{font-size:16px;color:var(--gris)}
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.cifra{padding:14px;border-radius:14px;background:var(--tinta);color:#fff;text-align:center}
+.cifra b{display:block;font-size:34px;color:#ffb37f;line-height:1.1}.cifra span{font-size:14.5px}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:16px 0}
+.tarjeta{padding:18px;border-radius:16px;background:var(--concha);border:1px solid var(--gris-c)}
+.tarjeta h4{margin:0 0 6px;font-size:19px}.tarjeta p{margin:0;font-size:16.5px}
+.tarjeta .ic{font-size:15px;font-weight:700;color:var(--naranja-o);letter-spacing:.06em;text-transform:uppercase}
+.fig{margin:18px 0}.fig img{width:100%;height:auto;border-radius:14px;border:1px solid var(--gris-c);display:block}
+.fig figcaption{font-size:14.5px;color:var(--gris);margin-top:6px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.pasos{counter-reset:p;list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pasos li{counter-increment:p;padding:16px;border-radius:14px;background:var(--concha);border:1px solid var(--gris-c);font-size:16.5px}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--naranja);color:#fff;font-weight:800;margin-bottom:8px}
+.pasos li b{display:block;font-size:18px}
+.lista{columns:2;gap:28px;padding-left:22px}.lista li{margin:0 0 6px;break-inside:avoid}
+.formula{font:700 clamp(18px,2.4vw,24px) var(--f);text-align:center;padding:16px;border-radius:14px;background:var(--tinta);color:#fff}
+.formula em{font-style:normal;color:#ffb37f}
+.mas{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 4px}
+.nota{font-size:15px;color:var(--gris)}
+.aviso{border-left:5px solid var(--naranja);background:#fff4ec;padding:12px 16px;border-radius:0 12px 12px 0;font-size:16.5px}
+.vids{display:grid;grid-template-columns:2fr 1fr;gap:16px}.vids video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;border:2px solid var(--naranja)}
+footer{max-width:1000px;margin:20px auto 0;padding:24px;font-size:15px;color:var(--gris);text-align:center}
+/* glosario */
+abbr.g{text-decoration:underline dotted var(--naranja) 2px;text-underline-offset:3px;cursor:help;font-style:normal}
+#glosa{position:fixed;z-index:80;max-width:340px;padding:14px 16px;border-radius:14px;background:var(--tinta);color:#fff;font-size:15.5px;line-height:1.45;box-shadow:0 12px 28px rgba(0,0,0,.3);display:none}
+#glosa b{color:#ffb37f;display:block;font-size:17px;margin-bottom:4px}#glosa i{display:block;margin-top:6px;color:#cfd3d8;font-size:14px}
+/* móvil */
+@media (max-width:980px){
+ .todo{grid-template-columns:1fr}
+ #abrir-indice{display:inline-flex}
+ nav.indice{position:fixed;inset:64px 0 0 0;height:auto;z-index:60;transform:translateX(-102%);transition:transform .2s;border-right:0;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+ nav.indice.abierto{transform:none}
+ .barra-tema{position:sticky;top:64px;z-index:40;display:flex;align-items:center;gap:10px;margin:0 -16px;padding:10px 16px;background:var(--beige);font-weight:700;font-size:16px;border-bottom:1px solid var(--gris-c)}
+ .escalones,.pasos{grid-template-columns:1fr}.cifras{grid-template-columns:repeat(2,1fr)}
+ .dos,.vids{grid-template-columns:1fr}.lista{columns:1}
+ .cab .logo span{font-size:20px}
+ .cab{gap:8px;padding:8px 10px}.cab .btn3d{padding:10px 12px;font-size:16px;white-space:nowrap}.cab .logo img{width:34px;height:34px}
+}
+@media (min-width:981px){.barra-tema{display:none}}
+@media print{.cab,nav.indice,.barra-tema,.mas{display:none}.todo{display:block}.hoja{box-shadow:none;break-inside:avoid-page}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoObject", "name": "SOSistem™ · avance de 10 segundos", "description": "Alerta temprana sin cámaras para recintos confinados.", "thumbnailUrl": "https://sosistem.com/assets/video/sosistem-teaser-10s.jpg", "contentUrl": "https://sosistem.com/assets/video/sosistem-teaser-10s.mp4", "uploadDate": "2026-12-11", "duration": "PT10S", "inLanguage": "es-MX"}, {"@type": "VideoObject", "name": "SOSistem™ · presentación", "description": "Panorama de SOSistem™: sensores, Terminal y comunicación de emergencia.", "thumbnailUrl": "https://sosistem.com/assets/video/sosistem-promo-60s.jpg", "contentUrl": "https://sosistem.com/assets/video/sosistem-promo-60s.mp4", "uploadDate": "2026-12-11", "duration": "PT1M", "inLanguage": "es-MX"}]}</script>
+</head>
+<body>
+<header class="cab">
+  <button class="btn3d claro" id="abrir-indice" aria-controls="indice" aria-expanded="false">☰ Índice</button>
+  <a class="logo" href="#portada"><img src="../../assets/logo-sello.svg" alt=""><span class="marca"><b>SOS</b>istem™</span></a>
+  <span class="esp"></span>
+  <a class="btn3d sos" href="../../sos/">● SOS</a>
+</header>
+<div class="todo">
+<nav class="indice" id="indice" aria-label="Índice del sistema">
+  <h2>Índice · toque un tema</h2>
+  <div class="tema" data-ids="objetivo campos"><a href="#objetivo"><span class="num">1</span><b>Objetivo y misión</b><small>Para qué existe el sistema y a quién protege.</small></a><ul class="sub"><li><a href="#objetivo">1.1 Objetivo y misión</a></li><li><a href="#campos">1.2 Seis campos de aplicación</a></li></ul></div>
+  <div class="tema" data-ids="funciona red"><a href="#funciona"><span class="num">2</span><b>Cómo funciona</b><small>Del sensor a la ayuda, en segundos y sin cámaras.</small></a><ul class="sub"><li><a href="#funciona">2.1 Del sensor a la ayuda</a></li><li><a href="#red">2.2 Red de sensores A + B + C + D</a></li></ul></div>
+  <div class="tema" data-ids="estatico portatil reloj telefonos conexiones"><a href="#estatico"><span class="num">3</span><b>Equipos y sensores</b><small>Sensor fijo, portátil, reloj, teléfonos y sus conexiones.</small></a><ul class="sub"><li><a href="#estatico">3.1 Sensor estático (fijo)</a></li><li><a href="#portatil">3.2 Sensor portátil (chip SOS)</a></li><li><a href="#reloj">3.3 Reloj de sensores HiperTopía T³©</a></li><li><a href="#telefonos">3.4 Teléfonos, tabletas y relojes</a></li><li><a href="#conexiones">3.5 Conexiones entre equipos</a></li></ul></div>
+  <div class="tema" data-ids="terminal probar"><a href="#terminal"><span class="num">4</span><b>La Terminal</b><small>La pantalla que muestra todo lo que detecta el sistema.</small></a><ul class="sub"><li><a href="#terminal">4.1 Qué muestra la Terminal</a></li><li><a href="#probar">4.2 Pruebe la Terminal</a></li></ul></div>
+  <div class="tema" data-ids="servicios riesgos"><a href="#servicios"><span class="num">5</span><b>Servicios y riesgos</b><small>Los 12 servicios y los 14 riesgos que cubre.</small></a><ul class="sub"><li><a href="#servicios">5.1 12 servicios</a></li><li><a href="#riesgos">5.2 14 riesgos detectados</a></li></ul></div>
+  <div class="tema" data-ids="pruebas registros"><a href="#pruebas"><span class="num">6</span><b>Pruebas y respaldo</b><small>Resultados reales, registros y normas.</small></a><ul class="sub"><li><a href="#pruebas">6.1 Pruebas reales</a></li><li><a href="#registros">6.2 Registros y normas</a></li></ul></div>
+  <div class="tema" data-ids="lenguajes aprende"><a href="#lenguajes"><span class="num">7</span><b>Comunicación para todos</b><small>Una alerta que todos entienden.</small></a><ul class="sub"><li><a href="#lenguajes">7.1 Seis lenguajes, un mensaje</a></li><li><a href="#aprende">7.2 Aprender en CUBO33</a></li></ul></div>
+  <div class="tema" data-ids="videos contacto"><a href="#videos"><span class="num">8</span><b>Videos y contacto</b><small>Presentación, contacto y página completa.</small></a><ul class="sub"><li><a href="#videos">8.1 Videos</a></li><li><a href="#contacto">8.2 Contacto y apoyo</a></li></ul></div>
+  <p class="pie-i">Versión de prueba del rediseño (Beta). La página oficial no cambia hasta su autorización.</p>
+</nav>
+<main>
+<div class="barra-tema" id="barra-tema">📍 <span id="tema-actual">Portada</span></div>
+
+<!-- HOJA 1 · PORTADA -->
+<section class="hoja" id="portada">
+  <div class="etq">Alerta temprana · sin cámaras</div>
+  <h1>Cada segundo cuenta. <span class="marca"><b>SOS</b>istem™</span> lo detecta primero.</h1>
+  <div class="hero-video"><video autoplay muted loop playsinline preload="auto" poster="../../assets/video/sosistem-teaser-10s.jpg" aria-label="Avance de SOSistem, 10 segundos"><source src="../../assets/video/sosistem-teaser-10s.mp4" type="video/mp4"></video></div>
+  <p class="lead">Caídas, sismos, gases y voces de auxilio en recintos cerrados se detectan al instante, y el sistema avisa al responsable y al 911 sin cámaras ni grabaciones.</p>
+  <div class="escalones">
+    <a class="esc" href="#videos"><i>1</i><b>Vea el video</b><span>La presentación completa en menos de un minuto.</span></a>
+    <a class="esc" href="#funciona"><i>2</i><b>Vea lo que hace</b><span>Del sensor a la ayuda, en cuatro pasos.</span></a>
+    <a class="esc" href="#terminal"><i>3</i><b>Pruébelo</b><span>Abra la Terminal en su celular, sin registro.</span></a>
+  </div>
+  <div class="cifras">
+    <div class="cifra"><b>27</b><span>sensores</span></div>
+    <div class="cifra"><b>14</b><span>riesgos detectados</span></div>
+    <div class="cifra"><b>0</b><span>cámaras</span></div>
+    <div class="cifra"><b>911</b><span>enlace directo</span></div>
+  </div>
+</section>
+
+<!-- HOJA 2 · RESUMEN -->
+<section class="hoja" id="resumen">
+  <div class="etq">Resumen en una hoja</div>
+  <h2 class="t">Qué es, para qué sirve y con qué funciona</h2>
+  <div class="dos">
+    <div>
+      <h3 style="margin-top:0">Objetivo</h3>
+      <p>Mejorar la prevención, la atención y la identificación de emergencias en recintos cerrados y confinados mediante sensores que detectan riesgos y avisan de inmediato, sin cámaras ni grabaciones.</p>
+      <h3>Misión</h3>
+      <p>Comunicar a tiempo, en el idioma y el lenguaje de cada persona, para salvaguardar la vida y la calidad de vida de las personas, los centros de trabajo y la comunidad.</p>
+    </div>
+    <figure class="fig" style="margin-top:0"><img src="../../assets/img/prototipo-sensores.png" alt="Los tres equipos de sensores de SOSistem: chip portátil, nodo de techo y sensor de gases" loading="lazy"><figcaption>Ilustración de concepto del prototipo.</figcaption></figure>
+  </div>
+  <div class="formula" style="margin-top:14px">Sensores <span class="marca"><b>SOS</b>istem™</span> = <em>A</em> sensor del lugar + <em>B</em> app + <em>C</em> aparato propio + <em>D</em> otro celular</div>
+  <p class="nota" style="text-align:center">A: Hipersensor del recinto · B: aplicación SOSistem™ · C: televisión, tableta o celular propios · D: otro celular enlazado.</p>
+</section>
+
+<section class="hoja" id="objetivo"><div class="etq">1. Objetivo y misión</div><h2 class="t">1.1 Objetivo y misión</h2>
+   <p class="lead">SOSistem™ detecta riesgos en recintos cerrados y confinados y avisa de inmediato al responsable del lugar, a la familia y al 911.</p>
+   <div class="tarjetas">
+    <div class="tarjeta"><div class="ic">Objetivo</div><h4>Prevenir, atender e identificar</h4><p>Reducir el tiempo entre una emergencia y la ayuda, con datos claros de qué pasó, dónde y a qué hora.</p></div>
+    <div class="tarjeta"><div class="ic">Misión</div><h4>Comunicar a tiempo</h4><p>En 22 idiomas, Morse, braille, banderas y señas, para que cualquier persona entienda la alerta.</p></div>
+    <div class="tarjeta"><div class="ic">Principio</div><h4>Privacidad desde el diseño</h4><p>Sin cámaras, sin imagen y sin grabar voz: solo se registran eventos.</p></div>
+   </div></section>
+<section class="hoja" id="campos"><div class="etq">1. Objetivo y misión</div><h2 class="t">1.2 Seis campos de aplicación</h2>
+   <div class="tarjetas">
+    <div class="tarjeta"><div class="ic">01</div><h4>Desastres naturales</h4><p>Alerta temprana, ayuda y comunicación con información confiable.</p></div>
+    <div class="tarjeta"><div class="ic">02</div><h4>Cada persona cuenta</h4><p>Adultos mayores, personas con capacidades diferentes, niñez y público en general.</p></div>
+    <div class="tarjeta"><div class="ic">03</div><h4>Aforos masivos</h4><p>Conciertos, hoteles, plazas comerciales, cines y teatros.</p></div>
+    <div class="tarjeta"><div class="ic">04</div><h4>Industria y logística</h4><p>Puertos, maquiladoras, bodegas industriales y tiendas de mayoreo.</p></div>
+    <div class="tarjeta"><div class="ic">05</div><h4>Autoridades</h4><p>Gobierno en todos sus niveles, protección civil y organismos internacionales.</p></div>
+    <div class="tarjeta"><div class="ic">06</div><h4>Cumplimiento normativo</h4><p>Normas nacionales e internacionales de seguridad y salud en el trabajo.</p></div>
+   </div>
+   <figure class="fig"><img src="../../assets/img/fotos/puerto-vhrs.jpg" alt="Puerto de Ensenada" loading="lazy"><figcaption>Puerto de Ensenada · fotografía de Víctor Hugo Ramírez Salgado.</figcaption></figure></section>
+<section class="hoja" id="funciona"><div class="etq">2. Cómo funciona</div><h2 class="t">2.1 Del sensor a la ayuda</h2>
+   <ol class="pasos">
+    <li><b>Sensores</b>Detectan caída, sismo, gas, humo, agua o la voz «S.O.S.».</li>
+    <li><b>Terminal del recinto</b>Muestra la alerta con pantalla, luz, sonido y Morse.</li>
+    <li><b>Responsable y familia</b>Reciben aviso inmediato con el lugar y el tipo de evento.</li>
+    <li><b>911 y protección civil</b>Si nadie responde, la alerta escala sola.</li>
+   </ol>
+   <figure class="fig"><img src="../../assets/img/arquitectura-sensores.png" alt="Cada alerta viaja del sensor al servidor y llega en escalones" loading="lazy"><figcaption>Cada alerta viaja del sensor al servidor y llega en escalones.</figcaption></figure></section>
+<section class="hoja" id="red"><div class="etq">2. Cómo funciona</div><h2 class="t">2.2 Red de sensores A + B + C + D</h2>
+   <div class="formula">Sensores <span class="marca"><b>SOS</b>istem™</span> = <em>A</em> + <em>B</em> + <em>C</em> + <em>D</em> + adicionales del Hipersensor</div>
+   <div class="tarjetas">
+    <div class="tarjeta"><div class="ic">A</div><h4>Sensor del lugar</h4><p>Hipersensor fijo del recinto. El administrador decide qué datos comparte.</p></div>
+    <div class="tarjeta"><div class="ic">B</div><h4>App SOSistem™</h4><p>Suma los sensores de cada aparato que la tenga abierta.</p></div>
+    <div class="tarjeta"><div class="ic">C</div><h4>Aparato propio</h4><p>Televisión, tableta o celular de la persona.</p></div>
+    <div class="tarjeta"><div class="ic">D</div><h4>Otro celular</h4><p>Un celular cercano enlazado en ambos sentidos.</p></div>
+   </div></section>
+<section class="hoja" id="estatico"><div class="etq">3. Equipos y sensores</div><h2 class="t">3.1 Sensor estático (fijo)</h2>
+   <div class="dos"><div>
+   <p><b>Nodo de techo.</b> Radar de 60 GHz para caídas, radar de 24 GHz para aforo, cámara térmica sin imagen, acelerómetro para sismo y micrófono que reconoce «S.O.S.» sin grabar.</p>
+   <p><b>Hipersensor de gases.</b> 9 sensores de gases, oxígeno, CO₂ y ambiente: fuga de gas LP o natural, monóxido de carbono, humo, amoniaco, hidrógeno y falta de oxígeno.</p>
+   <p class="nota">Se instala en techo, pared, piso o puerta; versiones cubo y redonda.</p>
+   </div><figure class="fig" style="margin:0"><img src="../../assets/img/recinto-limitado-sensores.png" alt="Plano de sensores por recinto" loading="lazy"><figcaption>Sensores por recinto · prueba en ContenedorEns©.</figcaption></figure></div></section>
+<section class="hoja" id="portatil"><div class="etq">3. Equipos y sensores</div><h2 class="t">3.2 Sensor portátil (chip SOS)</h2>
+   <p>Chip de bolsillo con 4G, GPS y Bluetooth, botón de pánico y detección de golpe. Sigue enviando ubicación y alertas aunque el teléfono se pierda o se apague.</p></section>
+<section class="hoja" id="reloj"><div class="etq">3. Equipos y sensores</div><h2 class="t">3.3 Reloj de sensores HiperTopía T³©</h2>
+   <div class="dos"><div>
+   <p>El reloj lleva la protección a la muñeca, con cinco funciones en un solo equipo: <b>sensor</b> de caídas, vibración y temperatura; <b>reloj</b> doble con reloj de sol sin batería; <b>información</b> en tres cubos de datos; <b>comunicación</b> del SOS en Morse; y <b>enlace</b> con la Terminal, el teléfono y los sensores fijos.</p>
+   <p class="nota">El pulso es un dato informativo, no médico. Imagen ilustrativa de prototipo · Safe Creative 2612027822817.</p>
+   </div><figure class="fig" style="margin:0"><img src="../../assets/img/reloj/reloj-frente.webp" alt="Reloj HiperTopía T³" loading="lazy"></figure></div>
+   <div class="mas"><a class="btn3d claro" href="../../reloj.html">Ver el reloj →</a></div></section>
+<section class="hoja" id="telefonos"><div class="etq">3. Equipos y sensores</div><h2 class="t">3.4 Teléfonos, tabletas y relojes</h2>
+   <p>Cualquier celular, tableta o reloj con la Terminal abierta se vuelve sensor y pantalla a la vez. Aporta 7 sensores: micrófono (decibeles y voz de auxilio), acelerómetro, giroscopio, brújula, GPS, batería y luz ambiente, donde el equipo la tenga.</p></section>
+<section class="hoja" id="conexiones"><div class="etq">3. Equipos y sensores</div><h2 class="t">3.5 Conexiones entre equipos</h2>
+   <div class="tarjetas">
+    <div class="tarjeta"><h4>Entre equipos cercanos</h4><p>Bluetooth y Wi-Fi enlazan relojes, celulares, chips y sensores del recinto.</p></div>
+    <div class="tarjeta"><h4>Hacia el servidor</h4><p>Wi-Fi, LTE o LoRaWAN, según el recinto; SMS de respaldo sin internet.</p></div>
+    <div class="tarjeta"><h4>Hacia la ayuda</h4><p>Pantallas del lugar, responsable, central de monitoreo, familia y 911.</p></div>
+   </div>
+   <div class="mas"><a class="btn3d claro" href="../../sensores.html">Ver los 27 sensores →</a></div></section>
+<section class="hoja" id="terminal"><div class="etq">4. La Terminal</div><h2 class="t">4.1 Qué muestra la Terminal</h2>
+   <figure class="fig"><img src="../../assets/img/v3-infografia.webp" alt="Pantalla S.S.O.S. en acción" loading="lazy"><figcaption>Pantalla S.S.O.S.© en acción · datos ilustrativos.</figcaption></figure>
+   <div class="dos">
+    <figure class="fig" style="margin:0"><img src="../../assets/img/v3-pantalla-sanitarios-caida.webp" alt="Pantalla de sanitarios con persona en el suelo" loading="lazy"><figcaption>Interior · persona en el suelo y llamada al 911.</figcaption></figure>
+    <figure class="fig" style="margin:0"><img src="../../assets/img/v3-pantalla-exterior-sismo.webp" alt="Pantalla exterior en sismo" loading="lazy"><figcaption>Exterior · se enciende sola en sismo.</figcaption></figure>
+   </div></section>
+<section class="hoja" id="probar"><div class="etq">4. La Terminal</div><h2 class="t">4.2 Pruebe la Terminal</h2>
+   <p>Ábrala en su celular, sin registro. Es una versión de prueba en revisión, no el sistema terminado.</p>
+   <div class="mas"><a class="btn3d sos" href="../../sos/">Abrir la Terminal</a><a class="btn3d claro" href="../../terminos-pruebas.html">Términos de la prueba</a></div></section>
+<section class="hoja" id="servicios"><div class="etq">5. Servicios y riesgos</div><h2 class="t">5.1 12 servicios</h2>
+   <ol class="lista">
+    <li>Inventario de personas</li><li>Segregación y clasificación</li><li>Persona en el suelo</li><li>Aforo excedido</li>
+    <li>Zonas en m² y m³</li><li>Pantallas ejecutivas para seguridad, 911, Cruz Roja y bomberos</li><li>Sismo, explosión y voz de auxilio</li>
+    <li>Gases y falta de oxígeno</li><li>Llamada al 911 y respaldo en la nube</li><li>Estadística ejecutiva</li><li>Auxilio por desastre con comité</li><li>Luz, Morse y bocina ante riñas</li>
+   </ol></section>
+<section class="hoja" id="riesgos"><div class="etq">5. Servicios y riesgos</div><h2 class="t">5.2 14 riesgos detectados</h2>
+   <ol class="lista">
+    <li>Persona caída</li><li>Permanencia prolongada y aforo</li><li>Sismo</li><li>Humo e incendio</li><li>Inundación y agua en el piso</li>
+    <li>Falta de energía eléctrica</li><li>Fuga de gas LP o natural</li><li>Monóxido de carbono</li><li>Falta de oxígeno</li>
+    <li>Amoniaco, H₂S o hidrógeno</li><li>Calor extremo</li><li>Vientos fuertes</li><li>Tsunami</li><li>Palabra «S.O.S.» por voz</li>
+   </ol></section>
+<section class="hoja" id="pruebas"><div class="etq">6. Pruebas y respaldo</div><h2 class="t">6.1 Pruebas reales</h2>
+   <div class="cifras">
+    <div class="cifra"><b>52</b><span>pruebas reales en 2 meses</span></div>
+    <div class="cifra"><b>1</b><span>sismo real detectado</span></div>
+    <div class="cifra"><b>1,000</b><span>meta de pruebas reales</span></div>
+    <div class="cifra"><b>22</b><span>idiomas</span></div>
+   </div>
+   <p class="nota">Pruebas internas del autor; pendientes de evaluación independiente.</p></section>
+<section class="hoja" id="registros"><div class="etq">6. Pruebas y respaldo</div><h2 class="t">6.2 Registros y normas</h2>
+   <p>Sistema S.O.S.© registrado en Safe Creative (2609046908578). Modelo de utilidad en trámite ante el IMPI. Diseñado conforme a la NOM-026-STPS-2008, la NOM-033-STPS-2015, ISO 7010:2019, ISO 3864 y el Código Internacional de Señales de la OMI.</p>
+   <div class="mas"><a class="btn3d claro" href="../../index.html#normas">Marco normativo completo →</a></div></section>
+<section class="hoja" id="lenguajes"><div class="etq">7. Comunicación para todos</div><h2 class="t">7.1 Seis lenguajes, un mensaje</h2>
+   <div class="tarjetas">
+    <div class="tarjeta"><h4>Morse</h4><p>··· ––– ··· · tres cortos, tres largos, tres cortos.</p></div>
+    <div class="tarjeta"><h4>Braille</h4><p>⠎⠕⠎ · puntos en relieve.</p></div>
+    <div class="tarjeta"><h4>Banderas</h4><p>Sierra · Oscar · Sierra, del Código Internacional de Señales.</p></div>
+    <div class="tarjeta"><h4>Señas</h4><p>LSM y ASL en desarrollo.</p></div>
+    <div class="tarjeta"><h4>Voz</h4><p>22 idiomas: ¡Auxilio! · Help! · 救命！</p></div>
+    <div class="tarjeta"><h4>Cubo 33©</h4><p>Lenguaje propio del Cubo de la Comunicación.</p></div>
+   </div></section>
+<section class="hoja" id="aprende"><div class="etq">7. Comunicación para todos</div><h2 class="t">7.2 Aprender en CUBO33</h2>
+   <p>Aprenda los seis sistemas en 22 idiomas.</p>
+   <div class="mas"><a class="btn3d mar" href="https://cubo33.com/aprende/?origen=sosistem">Aprender en CUBO33 ↗</a></div></section>
+<section class="hoja" id="videos"><div class="etq">8. Videos y contacto</div><h2 class="t">8.1 Videos</h2>
+   <div class="vids">
+    <video controls playsinline preload="metadata" poster="../../assets/video/sosistem-promo-60s.jpg"><source src="../../assets/video/sosistem-promo-60s.mp4" type="video/mp4"></video>
+    <video controls playsinline preload="metadata" poster="../../assets/video/sosistem-teaser-10s.jpg"><source src="../../assets/video/sosistem-teaser-10s.mp4" type="video/mp4"></video>
+   </div></section>
+<section class="hoja" id="contacto"><div class="etq">8. Videos y contacto</div><h2 class="t">8.2 Contacto y apoyo</h2>
+   <p>WhatsApp <b>646 227 0490</b> · sos@sosistem.com</p>
+   <div class="mas"><a class="btn3d " href="https://wa.me/526462270490">Escribir por WhatsApp</a><a class="btn3d claro" href="https://victorhugoramirezsalgado.com/apoya/">Apoyar el proyecto</a><a class="btn3d claro" href="../../index.html">Ver la página completa actual</a></div></section>
+
+<footer>© 2026 Víctor Hugo Ramírez Salgado, autor y titular. <span class="marca"><b>SOS</b>istem™</span> · Sistema S.O.S.© (Safe Creative 2609046908578). Modelo de utilidad en trámite ante el IMPI. Todo sistema tiene un margen de error; trabajamos para reducirlo al mínimo.</footer>
+</main>
+</div>
+<div id="glosa" role="tooltip"></div>
+<script>
+const GL={"LFT": {"n": "LFT", "d": "Ley Federal del Trabajo. En el sitio se citan los arts. 132 (obligaciones del patrón), 504 (avisos de riesgos de trabajo) y 994 (multas).", "l": "ele, efe, te"}, "LFPDPPP": {"n": "LFPDPPP", "d": "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (nueva ley, DOF 20-mar-2025).", "l": "ele, efe, pe, de, pe, pe, pe"}, "LFDA": {"n": "LFDA", "d": "Ley Federal del Derecho de Autor.", "l": "ele, efe, de, a"}, "LFPPI": {"n": "LFPPI", "d": "Ley Federal de Protección a la Propiedad Industrial.", "l": "ele, efe, pe, pe, i"}, "NOM": {"n": "NOM", "d": "Norma Oficial Mexicana: regla técnica obligatoria. Su clave se lee por partes: NOM · número · dependencia · año.", "l": "nom"}, "NOM-002-STPS-2010": {"n": "NOM-002-STPS-2010", "d": "Condiciones de seguridad para la prevención y protección contra incendios en los centros de trabajo.", "l": "nom cero cero dos, ese te pe ese, dos mil diez"}, "NOM-026-STPS-2008": {"n": "NOM-026-STPS-2008", "d": "Colores y señales de seguridad e higiene, e identificación de riesgos por fluidos conducidos en tuberías.", "l": "nom cero veintiséis, ese te pe ese, dos mil ocho"}, "NOM-033-STPS-2015": {"n": "NOM-033-STPS-2015", "d": "Condiciones de seguridad para realizar trabajos en espacios confinados.", "l": "nom cero treinta y tres, ese te pe ese, dos mil quince"}, "NOM-003-SSPC-2011": {"n": "NOM-003-SSPC-2011", "d": "Señales y avisos para protección civil: colores, formas y símbolos (antes NOM-003-SEGOB-2011).", "l": "nom cero cero tres, ese ese pe ce, dos mil once"}, "STPS": {"n": "STPS", "d": "Secretaría del Trabajo y Previsión Social.", "l": "ese, te, pe, ese"}, "SEGOB": {"n": "SEGOB", "d": "Secretaría de Gobernación.", "l": "segob"}, "SSPC": {"n": "SSPC", "d": "Secretaría de Seguridad y Protección Ciudadana.", "l": "ese, ese, pe, ce"}, "SEP": {"n": "SEP", "d": "Secretaría de Educación Pública.", "l": "sep"}, "DOF": {"n": "DOF", "d": "Diario Oficial de la Federación: donde se publican leyes y normas.", "l": "de, o, efe"}, "UMA": {"n": "UMA", "d": "Unidad de Medida y Actualización: valor en pesos para calcular multas (2026: $117.31 diarios).", "l": "uma"}, "ARCO": {"n": "ARCO", "d": "Derechos de Acceso, Rectificación, Cancelación y Oposición sobre los datos personales.", "l": "arco"}, "IMPI": {"n": "IMPI", "d": "Instituto Mexicano de la Propiedad Industrial: registra marcas, patentes y modelos de utilidad.", "l": "impi"}, "INDAUTOR": {"n": "INDAUTOR", "d": "Instituto Nacional del Derecho de Autor.", "l": "indautor"}, "INEGI": {"n": "INEGI", "d": "Instituto Nacional de Estadística y Geografía.", "l": "inegui"}, "IFT": {"n": "IFT", "d": "Instituto Federal de Telecomunicaciones (dejó de operar en 2025).", "l": "i, efe, te"}, "CONOCER": {"n": "CONOCER", "d": "Consejo Nacional de Normalización y Certificación de Competencias Laborales.", "l": "conocer"}, "DGETI": {"n": "DGETI", "d": "Dirección General de Educación Tecnológica Industrial y de Servicios.", "l": "de, ge, e, te, i"}, "CDHCM": {"n": "CDHCM", "d": "Comisión de Derechos Humanos de la Ciudad de México.", "l": "ce, de, hache, ce, eme"}, "SMN": {"n": "SMN", "d": "Servicio Meteorológico Nacional (CONAGUA).", "l": "ese, eme, ene"}, "SASMEX": {"n": "SASMEX", "d": "Sistema de Alerta Sísmica Mexicano.", "l": "sasmex"}, "911": {"n": "911", "d": "Número único de atención a emergencias en México y EE. UU. (en Europa es el 112).", "l": "nueve, uno, uno"}, "C4": {"n": "C4 / C5", "d": "Centros de Comando, Control, Cómputo, Comunicaciones y Contacto ciudadano que atienden el 911.", "l": "ce cuatro, ce cinco"}, "C5": {"n": "C4 / C5", "d": "Centros de Comando, Control, Cómputo, Comunicaciones y Contacto ciudadano que atienden el 911.", "l": "ce cuatro, ce cinco"}, "ASIPONA": {"n": "ASIPONA", "d": "Administración del Sistema Portuario Nacional (antes API).", "l": "asipona"}, "IMMEX": {"n": "IMMEX", "d": "Programa de la Industria Manufacturera, Maquiladora y de Servicios de Exportación.", "l": "imex"}, "BC": {"n": "BC", "d": "Baja California.", "l": "be, ce"}, "MXN": {"n": "MXN", "d": "Peso mexicano (código de moneda ISO 4217).", "l": "eme, equis, ene"}, "LSM": {"n": "LSM", "d": "Lengua de Señas Mexicana.", "l": "ele, ese, eme"}, "ISO": {"n": "ISO", "d": "Organización Internacional de Normalización. Su clave se lee: ISO · número · año (por ejemplo, ISO 7010:2019).", "l": "iso"}, "ISO 7010:2019": {"n": "ISO 7010:2019", "d": "Pictogramas registrados de seguridad. E = evacuación o condición segura, W = advertencia (warning), P = prohibición, M = obligación, F = incendio.", "l": "iso siete mil diez, dos mil diecinueve"}, "E001": {"n": "E001 / E002", "d": "Salida de emergencia (izquierda / derecha) según ISO 7010.", "l": "e cero cero uno, e cero cero dos"}, "E002": {"n": "E001 / E002", "d": "Salida de emergencia (izquierda / derecha) según ISO 7010.", "l": "e cero cero uno, e cero cero dos"}, "E003": {"n": "E003", "d": "Primeros auxilios según ISO 7010.", "l": "e cero cero tres"}, "E007": {"n": "E007", "d": "Punto de reunión según ISO 7010.", "l": "e cero cero siete"}, "W001": {"n": "W001", "d": "Advertencia general según ISO 7010.", "l": "doble u cero cero uno"}, "ISO/DIS": {"n": "ISO/DIS", "d": "Proyecto de norma internacional (Draft International Standard), aún no definitivo.", "l": "iso, de, i, ese"}, "ISO 3864": {"n": "ISO 3864", "d": "Colores y señales de seguridad: principios de diseño (partes 1 a 4).", "l": "iso tres ocho seis cuatro"}, "ISO 7731:2003": {"n": "ISO 7731:2003", "d": "Señales acústicas de peligro en lugares de trabajo.", "l": "iso siete siete tres uno"}, "ISO 8201:2017": {"n": "ISO 8201:2017", "d": "Señal acústica de evacuación de emergencia.", "l": "iso ocho dos cero uno"}, "ISO/IEC 646:1991": {"n": "ISO/IEC 646:1991", "d": "Juego de caracteres de 7 bits (base del texto en pantallas y Morse).", "l": "iso, i e ce, seis cuatro seis"}, "ISO 639-3": {"n": "ISO 639-3", "d": "Códigos de tres letras para identificar lenguas (por ejemplo, mfs = LSM).", "l": "iso seis tres nueve, tres"}, "ISO 9001": {"n": "ISO 9001 / ISO 14001", "d": "Sistemas de gestión de la calidad / gestión ambiental.", "l": "iso nueve mil uno, catorce mil uno"}, "ISO 14001": {"n": "ISO 9001 / ISO 14001", "d": "Sistemas de gestión de la calidad / gestión ambiental.", "l": "iso nueve mil uno, catorce mil uno"}, "IEC": {"n": "IEC", "d": "Comisión Electrotécnica Internacional.", "l": "i, e, ce"}, "IP65": {"n": "IP65 / IP67", "d": "Grado de protección (IEC 60529): 6 = hermético al polvo; 5 = resiste chorros de agua; 7 = resiste inmersión temporal.", "l": "i pe sesenta y cinco"}, "IP67": {"n": "IP65 / IP67", "d": "Grado de protección (IEC 60529): 6 = hermético al polvo; 5 = resiste chorros de agua; 7 = resiste inmersión temporal.", "l": "i pe sesenta y cinco"}, "IK08": {"n": "IK08 / IK09", "d": "Resistencia al impacto (IEC 62262): IK08 = 5 J, IK09 = 10 J.", "l": "i ka cero ocho"}, "IK09": {"n": "IK08 / IK09", "d": "Resistencia al impacto (IEC 62262): IK08 = 5 J, IK09 = 10 J.", "l": "i ka cero ocho"}, "RAL": {"n": "RAL", "d": "Carta de colores industrial alemana. RAL 3001 rojo, 1003 amarillo, 6032 verde y 5005 azul de señales.", "l": "ral"}, "CAP v1.2": {"n": "CAP v1.2", "d": "Protocolo Común de Alertas (Common Alerting Protocol), versión 1.2, de OASIS: formato con el que el sistema avisa al 911.", "l": "cap, versión uno punto dos"}, "OASIS": {"n": "OASIS", "d": "Organización para el Avance de Estándares de Información Estructurada.", "l": "oasis"}, "SIP (RFC 3261)": {"n": "SIP (RFC 3261)", "d": "Protocolo de inicio de sesión para llamadas de voz por internet con centros de emergencia.", "l": "sip"}, "VoIP": {"n": "VoIP", "d": "Voz sobre IP: llamadas por internet.", "l": "voip"}, "RFC": {"n": "RFC", "d": "Request for Comments: documento técnico que define estándares de internet (IETF). No confundir con el RFC del SAT.", "l": "erre, efe, ce"}, "BCP 47": {"n": "BCP 47 / RFC 5646", "d": "Etiquetas de idioma usadas en el sitio (es, en, fr, ar…).", "l": "be ce pe cuarenta y siete"}, "RFC 5646": {"n": "BCP 47 / RFC 5646", "d": "Etiquetas de idioma usadas en el sitio (es, en, fr, ar…).", "l": "be ce pe cuarenta y siete"}, "CLDR": {"n": "CLDR", "d": "Repositorio común de datos de idioma y región de Unicode.", "l": "ce, ele, de, erre"}, "UIT": {"n": "UIT / ITU-R", "d": "Unión Internacional de Telecomunicaciones / su sector de Radiocomunicaciones.", "l": "u i te"}, "ITU-R": {"n": "UIT / ITU-R", "d": "Unión Internacional de Telecomunicaciones / su sector de Radiocomunicaciones.", "l": "u i te"}, "ITU-R M.1677-1": {"n": "ITU-R M.1677-1", "d": "Recomendación oficial del Código Morse internacional: el punto es corto y la raya dura tres puntos.", "l": "i te u, erre, eme mil seiscientos setenta y siete"}, "SOLAS": {"n": "SOLAS", "d": "Convenio Internacional para la Seguridad de la Vida Humana en el Mar (1974). Cap. III, regla 34: dispositivos de salvamento.", "l": "solas"}, "Código IDS (LSA)": {"n": "Código IDS (LSA)", "d": "Código Internacional de Dispositivos de Salvamento (Life-Saving Appliances); párr. 7.2.1: alarma general de emergencia.", "l": "código i de ese"}, "MSC.48(66)": {"n": "MSC.48(66)", "d": "Resolución 48 del Comité de Seguridad Marítima de la OMI, aprobada en su sesión 66.", "l": "eme ese ce cuarenta y ocho, sesenta y seis"}, "MARPOL 73/78": {"n": "MARPOL 73/78", "d": "Convenio internacional para prevenir la contaminación por los buques.", "l": "marpol setenta y tres setenta y ocho"}, "IMDG": {"n": "IMDG", "d": "Código Marítimo Internacional de Mercancías Peligrosas.", "l": "i, eme, de, ge"}, "NFPA": {"n": "NFPA", "d": "Asociación Nacional de Protección contra Incendios de EE. UU.", "l": "ene, efe, pe, a"}, "OACI": {"n": "OACI / OTAN", "d": "Alfabeto fonético internacional (Alfa, Bravo, Charlie…) que usan la radio marítima y aeronáutica.", "l": "oaci, otan"}, "OTAN": {"n": "OACI / OTAN", "d": "Alfabeto fonético internacional (Alfa, Bravo, Charlie…) que usan la radio marítima y aeronáutica.", "l": "oaci, otan"}, "A/RES/70/1": {"n": "A/RES/70/1", "d": "Resolución 70/1 de la Asamblea General de la ONU: Agenda 2030.", "l": "a, res, setenta, uno"}, "ODS": {"n": "ODS", "d": "Objetivos de Desarrollo Sostenible de la Agenda 2030 (el sitio cita los ODS 3 y 11).", "l": "o, de, ese"}, "W3C": {"n": "W3C", "d": "Consorcio de la World Wide Web: normas de la web y de accesibilidad.", "l": "doble u tres ce"}, "APA 7.ª ed.": {"n": "APA 7.ª ed.", "d": "Manual de estilo de la Asociación Americana de Psicología, 7.ª edición: formato de las referencias del sitio.", "l": "a pe a, séptima edición"}, "ONU": {"n": "ONU", "d": "Organización de las Naciones Unidas.", "l": "onu"}, "OMS": {"n": "OMS", "d": "Organización Mundial de la Salud.", "l": "o, eme, ese"}, "OMI": {"n": "OMI", "d": "Organización Marítima Internacional.", "l": "omi"}, "OMM": {"n": "OMM", "d": "Organización Meteorológica Mundial.", "l": "o, eme, eme"}, "OIT": {"n": "OIT", "d": "Organización Internacional del Trabajo.", "l": "o, i, te"}, "FAO": {"n": "FAO", "d": "Organización de las Naciones Unidas para la Alimentación y la Agricultura.", "l": "fao"}, "FMI": {"n": "FMI", "d": "Fondo Monetario Internacional.", "l": "efe, eme, i"}, "OEA": {"n": "OEA", "d": "Organización de los Estados Americanos.", "l": "o, e, a"}, "CIP": {"n": "CIP", "d": "Comisión Interamericana de Puertos de la OEA.", "l": "ce, i, pe"}, "BID": {"n": "BID", "d": "Banco Interamericano de Desarrollo.", "l": "bid"}, "NWS": {"n": "NWS", "d": "Servicio Meteorológico Nacional de EE. UU. (National Weather Service).", "l": "ene, doble u, ese"}, "SIL International": {"n": "SIL International", "d": "Organización que administra los códigos de lenguas ISO 639-3.", "l": "sil"}, "S.O.S.": {"n": "S.O.S.", "d": "Sonidos Ondulatorios Sobre Desastres Naturales y Emergencias Personales. En Morse: ··· ––– ··· (tres cortos, tres largos, tres cortos).", "l": "ese, o, ese"}, "S.S.O.S.": {"n": "S.S.O.S.", "d": "Señalética Sobre Ocupación y Salvaguarda: módulo de pantallas de señalización.", "l": "doble ese, o, ese"}, "NODO S.O.S.": {"n": "NODO S.O.S.", "d": "Equipo sensor instalado en un recinto: mide y envía eventos, nunca imágenes ni voz.", "l": "nodo ese o ese"}, "R0 a R4": {"n": "R0 a R4", "d": "Recintos: R0 entrada principal, R1 sanitarios, R2 oficina, R3 cocina, R4 bodega y taller.", "l": "erre cero a erre cuatro"}, "PNL-E01": {"n": "PNL-E01", "d": "Pantalla interior de la entrada principal (E = entrada, 01 = número).", "l": "pe ene ele, e cero uno"}, "PNL-A04": {"n": "PNL-A04 / A05 / A06", "d": "Pantallas interiores (A = área): A04 sanitarios, A05 oficina, A06 cocina. A01 es la vista previa del configurador.", "l": "pe ene ele, a cero cuatro"}, "A05": {"n": "PNL-A04 / A05 / A06", "d": "Pantallas interiores (A = área): A04 sanitarios, A05 oficina, A06 cocina. A01 es la vista previa del configurador.", "l": "pe ene ele, a cero cuatro"}, "A06": {"n": "PNL-A04 / A05 / A06", "d": "Pantallas interiores (A = área): A04 sanitarios, A05 oficina, A06 cocina. A01 es la vista previa del configurador.", "l": "pe ene ele, a cero cuatro"}, "PNL-B01": {"n": "PNL-B01", "d": "Pantalla interior de la bodega y taller (B = bodega).", "l": "pe ene ele, be cero uno"}, "EXT-01": {"n": "EXT-01", "d": "Pantalla exterior número 1 (solo se enciende por sismo o evento natural).", "l": "ext cero uno"}, "N0 a N3": {"n": "N0 a N3", "d": "Niveles de aviso: N0 voz en la cabina (2 s), N1 encargado (4 s), N2 central (7 s), N3 911 por CAP (10 s).", "l": "ene cero a ene tres"}, "F-2": {"n": "F-2 / M-1", "d": "Cabina femenina 2 / masculina 1 del sanitario.", "l": "efe dos, eme uno"}, "M-1": {"n": "F-2 / M-1", "d": "Cabina femenina 2 / masculina 1 del sanitario.", "l": "efe dos, eme uno"}, "FODA": {"n": "FODA", "d": "Fortalezas, Oportunidades, Debilidades y Amenazas. Estrategias: FO crecer, FA defender, DO fortalecer, DA prevenir.", "l": "foda"}, "% LIE": {"n": "% LIE", "d": "Porcentaje del Límite Inferior de Explosividad: qué tan cerca está un gas de poder encenderse.", "l": "por ciento de ele, i, e"}, "Gas LP": {"n": "Gas LP", "d": "Gas licuado de petróleo (cocinas y calentadores).", "l": "gas ele pe"}, "CO": {"n": "CO / CO₂", "d": "Monóxido de carbono (tóxico) / dióxido de carbono (calidad del aire).", "l": "ce o, ce o dos"}, "CO₂": {"n": "CO / CO₂", "d": "Monóxido de carbono (tóxico) / dióxido de carbono (calidad del aire).", "l": "ce o, ce o dos"}, "O₂": {"n": "O₂ / H₂ / H₂S", "d": "Oxígeno / hidrógeno / ácido sulfhídrico.", "l": "o dos, hache dos, hache dos ese"}, "H₂": {"n": "O₂ / H₂ / H₂S", "d": "Oxígeno / hidrógeno / ácido sulfhídrico.", "l": "o dos, hache dos, hache dos ese"}, "H₂S": {"n": "O₂ / H₂ / H₂S", "d": "Oxígeno / hidrógeno / ácido sulfhídrico.", "l": "o dos, hache dos, hache dos ese"}, "dB": {"n": "dB", "d": "Decibel: intensidad del sonido.", "l": "decibel"}, "cd/m²": {"n": "cd/m²", "d": "Candela por metro cuadrado: brillo de una pantalla.", "l": "candela por metro cuadrado"}, "GHz": {"n": "GHz", "d": "Gigahercio: frecuencia de radio (el radar trabaja en 24, 60 o 77 GHz).", "l": "gigahercio"}, "ESP32": {"n": "ESP32 / ESP32-S3", "d": "Microcontrolador con wifi y Bluetooth: el «cerebro» del nodo de prueba.", "l": "e ese pe treinta y dos"}, "ESP32-S3": {"n": "ESP32 / ESP32-S3", "d": "Microcontrolador con wifi y Bluetooth: el «cerebro» del nodo de prueba.", "l": "e ese pe treinta y dos"}, "ARM Cortex-M7": {"n": "ARM Cortex-M7", "d": "Procesador del controlador propuesto para el equipo final.", "l": "arm córtex eme siete"}, "GPIO": {"n": "GPIO", "d": "Terminales de entrada y salida de propósito general del microcontrolador.", "l": "ge pe i o"}, "I2C": {"n": "I2C / I2S", "d": "Buses de comunicación entre chips: I2C para sensores; I2S para audio digital. 0x48, 0x76… son sus direcciones.", "l": "i dos ce, i dos ese"}, "I2S": {"n": "I2C / I2S", "d": "Buses de comunicación entre chips: I2C para sensores; I2S para audio digital. 0x48, 0x76… son sus direcciones.", "l": "i dos ce, i dos ese"}, "UART1": {"n": "UART1 / UART2", "d": "Puertos serie del microcontrolador (radar, módem celular).", "l": "uart uno"}, "UART2": {"n": "UART1 / UART2", "d": "Puertos serie del microcontrolador (radar, módem celular).", "l": "uart uno"}, "MQ-2 … MQ-135": {"n": "MQ-2 … MQ-135", "d": "Sensores de gases: MQ-2 humo y LP, MQ-4 metano, MQ-5 y MQ-6 LP, MQ-7 CO, MQ-8 hidrógeno, MQ-9 CO y combustibles, MQ-135 calidad del aire y amoniaco.", "l": "eme cu dos"}, "ADS1115": {"n": "ADS1115", "d": "Convertidor analógico-digital de 16 bits que lee los sensores MQ.", "l": "a de ese once quince"}, "MLX90640": {"n": "MLX90640", "d": "Cámara térmica de 32 × 24 puntos: mide temperatura, no forma imágenes de personas.", "l": "eme ele equis noventa seis cuarenta"}, "HLK-LD2450": {"n": "HLK-LD2450", "d": "Radar de 24 GHz que cuenta personas y su posición, sin imagen.", "l": "hache ele ka, ele de veinticuatro cincuenta"}, "C1001 (SEN0623)": {"n": "C1001 (SEN0623)", "d": "Radar de 60 GHz de DFRobot que detecta caídas en interiores.", "l": "ce mil uno"}, "FMCW": {"n": "FMCW", "d": "Radar de onda continua modulada en frecuencia (onda milimétrica).", "l": "efe eme ce doble u"}, "MPU6050": {"n": "MPU6050", "d": "Acelerómetro y giroscopio: detecta sismo, vibración e impactos.", "l": "eme pe u sesenta cincuenta"}, "BME280": {"n": "BME280 / BME688", "d": "Sensores de temperatura, humedad y presión (el 688 también mide gases).", "l": "be eme e"}, "BME688": {"n": "BME280 / BME688", "d": "Sensores de temperatura, humedad y presión (el 688 también mide gases).", "l": "be eme e"}, "SHT31": {"n": "SHT31 / DHT22", "d": "Sensores de temperatura y humedad.", "l": "ese hache te treinta y uno"}, "DHT22": {"n": "SHT31 / DHT22", "d": "Sensores de temperatura y humedad.", "l": "ese hache te treinta y uno"}, "SCD40": {"n": "SCD40", "d": "Sensor de dióxido de carbono (CO₂).", "l": "ese ce de cuarenta"}, "SEN0465": {"n": "SEN0465", "d": "Sensor electroquímico de oxígeno de DFRobot (0–25 % vol.).", "l": "ese e ene cero cuatro seis cinco"}, "INMP441": {"n": "INMP441", "d": "Micrófono digital que reconoce «S.O.S.» en el equipo, sin grabar ni enviar audio.", "l": "i ene eme pe cuatro cuatro uno"}, "LiFePO4": {"n": "LiFePO4 / NiMH / AAA", "d": "Batería de litio-ferrofosfato / respaldo de níquel-metal hidruro / tamaño de pila AAA.", "l": "litio ferro fosfato"}, "NiMH": {"n": "LiFePO4 / NiMH / AAA", "d": "Batería de litio-ferrofosfato / respaldo de níquel-metal hidruro / tamaño de pila AAA.", "l": "litio ferro fosfato"}, "AAA": {"n": "LiFePO4 / NiMH / AAA", "d": "Batería de litio-ferrofosfato / respaldo de níquel-metal hidruro / tamaño de pila AAA.", "l": "litio ferro fosfato"}, "LED": {"n": "LED / RGB", "d": "Diodo emisor de luz / colores rojo, verde y azul.", "l": "led, erre ge be"}, "RGB": {"n": "LED / RGB", "d": "Diodo emisor de luz / colores rojo, verde y azul.", "l": "led, erre ge be"}, "P5": {"n": "P5", "d": "Panel LED con 5 mm entre puntos (se lee bien a varios metros).", "l": "pe cinco"}, "SIM": {"n": "SIM / eSIM", "d": "Chip físico / chip digital de telefonía celular.", "l": "sim, e sim"}, "eSIM": {"n": "SIM / eSIM", "d": "Chip físico / chip digital de telefonía celular.", "l": "sim, e sim"}, "SMS": {"n": "SMS", "d": "Mensaje de texto celular: funciona sin internet.", "l": "ese eme ese"}, "LTE": {"n": "LTE", "d": "Red celular 4G.", "l": "ele te e"}, "GPS": {"n": "GPS", "d": "Sistema de posicionamiento global (ubicación).", "l": "ge pe ese"}, "NFC": {"n": "NFC / RFID", "d": "Comunicación de campo cercano / identificación por radiofrecuencia.", "l": "ene efe ce, erre efe i de"}, "RFID": {"n": "NFC / RFID", "d": "Comunicación de campo cercano / identificación por radiofrecuencia.", "l": "ene efe ce, erre efe i de"}, "SDR": {"n": "SDR", "d": "Radio definida por software: receptor para analizar ondas de radio.", "l": "ese de erre"}, "USB": {"n": "USB", "d": "Puerto universal de conexión.", "l": "u ese be"}, "AM": {"n": "AM / FM", "d": "Modulación de amplitud / de frecuencia (radio).", "l": "a eme, efe eme"}, "FM": {"n": "AM / FM", "d": "Modulación de amplitud / de frecuencia (radio).", "l": "a eme, efe eme"}, "UV": {"n": "UV", "d": "Radiación ultravioleta (índice UV del clima).", "l": "u ve"}, "PC": {"n": "PC", "d": "Computadora personal.", "l": "pe ce"}, "IA": {"n": "IA", "d": "Inteligencia artificial.", "l": "i a"}, "PDF": {"n": "PDF", "d": "Documento portátil para imprimir o descargar.", "l": "pe de efe"}, "CSV": {"n": "CSV", "d": "Tabla de valores separados por comas (se abre en Excel).", "l": "ce ese ve"}, "JSON": {"n": "JSON", "d": "Formato de datos estructurados que usa el sistema.", "l": "yeison"}, "SHA-256": {"n": "SHA-256", "d": "Huella digital de un archivo: si cambia un solo dato, cambia la huella.", "l": "sha doscientos cincuenta y seis"}, "MP3": {"n": "MP3 / WAV / M4A", "d": "Formatos de audio.", "l": "eme pe tres"}, "WAV": {"n": "MP3 / WAV / M4A", "d": "Formatos de audio.", "l": "eme pe tres"}, "M4A": {"n": "MP3 / WAV / M4A", "d": "Formatos de audio.", "l": "eme pe tres"}, "HEX": {"n": "HEX / RGB", "d": "Códigos de color para pantalla (por ejemplo, #C0541A es el naranja de la marca).", "l": "hex"}, "QR": {"n": "QR", "d": "Código de respuesta rápida que se lee con la cámara del teléfono.", "l": "cu erre"}, "A4": {"n": "A4", "d": "Tamaño de hoja internacional (210 × 297 mm); en México se usa también carta.", "l": "a cuatro"}, "ES · EN · PT · FR · IT · DE": {"n": "ES · EN · PT · FR · IT · DE", "d": "Español, inglés, portugués, francés, italiano, alemán. 12.7.2 NL · CA · GL · EU · DA · SV · NB · GA — Neerlandés, catalán, gallego, euskera, danés, sueco, noruego, irlandés. 12.7.3 EL · RU · UK · AR · HE · HI · ZH · JA — Griego, ruso, ucraniano, árabe, hebreo, hindi, chino simplificado, japonés. 12.7.4 ASL — Lengua de señas americana (American Sign Language).", "l": "a, ese, ele"}};
+(function(){
+  // índice móvil
+  const nav=document.getElementById('indice'),btn=document.getElementById('abrir-indice');
+  btn.addEventListener('click',()=>{const a=nav.classList.toggle('abierto');btn.setAttribute('aria-expanded',a)});
+  nav.addEventListener('click',e=>{if(e.target.closest('a')&&innerWidth<=980){nav.classList.remove('abierto');btn.setAttribute('aria-expanded',false)}});
+  // tema activo
+  const secs=[...document.querySelectorAll('main section[id]')],tA=document.getElementById('tema-actual');
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;const id=en.target.id;
+    document.querySelectorAll('.tema').forEach(t=>t.classList.toggle('activo',t.dataset.ids.split(' ').includes(id)));
+    document.querySelectorAll('.sub a').forEach(a=>a.classList.toggle('activo',a.getAttribute('href')==='#'+id));
+    const t=document.querySelector('.tema.activo>a b');tA.textContent=t?t.textContent:'Portada';})},{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(s=>io.observe(s));
+  // glosario: marca los términos en el contenido
+  const claves=Object.keys(GL).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  const re=new RegExp('(^|[^\\p{L}\\p{N}])('+claves.join('|')+')(?![\\p{L}\\p{N}])','gu');
+  const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('abbr,a.btn3d,.esc,h1,script,style,.formula,.marca')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodos=[];while(w.nextNode())nodos.push(w.currentNode);
+  nodos.forEach(n=>{const t=n.nodeValue;re.lastIndex=0;if(!re.test(t))return;re.lastIndex=0;
+    const f=document.createDocumentFragment();let u=0,m;
+    while((m=re.exec(t))){const ini=m.index+m[1].length;f.append(t.slice(u,ini));const ab=document.createElement('abbr');ab.className='g';ab.tabIndex=0;ab.textContent=m[2];ab.dataset.k=m[2];f.append(ab);u=ini+m[2].length}
+    f.append(t.slice(u));n.replaceWith(f)});
+  const gb=document.getElementById('glosa');let fijo=false;
+  function ver(el){const g=GL[el.dataset.k];if(!g)return;gb.innerHTML='<b></b><span></span><i></i>';gb.querySelector('b').textContent=g.n;gb.querySelector('span').textContent=g.d;gb.querySelector('i').textContent='Se lee: «'+g.l+'»';
+    gb.style.display='block';const r=el.getBoundingClientRect(),W=gb.offsetWidth,Hh=gb.offsetHeight;
+    let x=Math.min(Math.max(8,r.left),innerWidth-W-8),y=r.bottom+8;if(y+Hh>innerHeight-8)y=r.top-Hh-8;gb.style.left=x+'px';gb.style.top=y+'px'}
+  document.addEventListener('mouseover',e=>{const a=e.target.closest('abbr.g');if(a&&!fijo)ver(a)});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('abbr.g')&&!fijo)gb.style.display='none'});
+  document.addEventListener('click',e=>{const a=e.target.closest('abbr.g');if(a){fijo=true;ver(a);e.preventDefault()}else{fijo=false;gb.style.display='none'}});
+  document.addEventListener('focusin',e=>{const a=e.target.closest('abbr.g');if(a)ver(a)});
+  addEventListener('scroll',()=>{if(!fijo)gb.style.display='none'},{passive:true});
+})();
+</script>
+</body>
+</html>
