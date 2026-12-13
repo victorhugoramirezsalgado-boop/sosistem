@@ -139,6 +139,27 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
 .flash{position:fixed;inset:0;z-index:40;background:#FFF2C4;opacity:0;pointer-events:none}
 /* pantallas de reloj (≤ 300 px): solo lo esencial, funciona aun sin JavaScript */
 .reloj{display:none}
+.pasosSOS{max-width:270px;margin:14px 0 6px;padding:0;list-style:none;counter-reset:p;display:grid;gap:8px}
+.pasosSOS li{counter-increment:p;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;font-size:17px;line-height:1.35}
+.pasosSOS li::before{content:counter(p);display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--rojo);color:#FFF6F2;font-weight:800}
+.apagarSOS{max-width:270px;margin:6px 0 10px;font-size:16px;padding:8px 10px;border-radius:10px;background:var(--beige2);border:1.5px solid var(--industrial)}
+.guiaGrande{border-color:var(--azul);color:var(--azul);background:var(--concha)}
+.guiaGrande b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--azul);color:#F4EEE2}
+.guiaBtn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 12px 0 6px;border-radius:12px;border:2px solid var(--azul);background:var(--concha);color:var(--azul);font-weight:800;cursor:pointer;box-shadow:0 3px 0 #123447}
+.guiaBtn b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--azul);color:#F4EEE2;font-size:17px}
+.guiaBtn:active{transform:translateY(2px);box-shadow:none}
+@media (max-width:640px){.guiaBtn span{display:none}.guiaBtn{padding:0 6px}}
+.guia{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(43,46,49,.45)}
+.guia.ver{display:flex}
+.guia .caja{background:var(--concha);border:2.5px solid var(--azul);border-radius:20px;max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:20px 20px 16px;box-shadow:0 12px 40px rgba(43,46,49,.3)}
+.guia h2{margin:0 0 4px;font-size:24px}.guia ol{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.guia li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}
+.guia .ic{display:inline-flex;align-items:center;justify-content:center;width:52px;height:44px;border-radius:12px;border:2px solid var(--tinta);background:var(--beige2);font-weight:900;font-size:15px}
+.guia .ic.r{background:var(--rojo);color:#FFF6F2;border-color:#7F1010}
+.guia .mapa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px}
+.guia .mapa button{min-height:52px;border-radius:12px;border:2px solid var(--industrial);background:var(--beige2);font-weight:700;font-size:14px;cursor:pointer;padding:4px}
+.guia .mapa button b{display:block;font-size:12px;color:var(--azul)}
+@media (max-width:420px){.guia .mapa{grid-template-columns:repeat(2,1fr)}}
 .alarma{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#7F1010;color:#FFF6F2}
 .alarma.ver{display:flex}.alarma h2{font-size:clamp(28px,8vw,52px);margin:0;color:#FFF6F2}.alarma .btn:not(.claro){background:transparent;color:#FFF6F2;border-color:#FFF6F2;box-shadow:none}.alarma p{max-width:520px;margin:0}
 .alarma .btn{min-height:64px;font-size:22px;min-width:240px}.alarma .btn.claro{background:#FFF6F2;color:#7F1010;border-color:#FFF6F2;box-shadow:0 5px 0 #4A0A0A}
@@ -225,6 +246,7 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
  <span class="marca"><span class="sos">SOS</span>istem<sup>™</sup></span>
  <span class="beta">BETA</span>
  <span class="esp"></span>
+ <button class="guiaBtn" data-acc="guia" aria-label="Cómo navegar"><b>?</b><span>Cómo navegar</span></button>
  <button class="sosT" data-acc="sosToggle" aria-label="SOS Terminal: un toque activa, tres toques apagan"><i></i>SOS Terminal</button>
  <select class="idioma" id="idioma" aria-label="Idioma"><option value="es">Español</option><option value="en" disabled>English · pronto</option><option value="fr" disabled>Français · pronto</option><option value="pt" disabled>Português · pronto</option></select>
 </header>
@@ -255,6 +277,21 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
  <span class="ayuda" id="hiperAyuda">Toque para entrar · arrastre para mover</span>
 </div>
 <div class="flash" id="flash"></div>
+<div class="guia" id="guia" role="dialog" aria-modal="true" aria-labelledby="guiaT"><div class="caja">
+ <h2 id="guiaT">Cómo navegar</h2>
+ <p class="nota">Toda la página es un cubo con otros cubos adentro. Cada cubo tiene 6 aristas, una por tema.</p>
+ <ol>
+  <li><span class="ic">◀ ▶</span><span><b>Cambiar de tema:</b> toque las flechas o deslice el dedo a los lados.</span></li>
+  <li><span class="ic">▼</span><span><b>Entrar al cubo de adentro:</b> toque el hipercubo o la flecha de abajo.</span></li>
+  <li><span class="ic">▲</span><span><b>Salir al cubo de afuera:</b> toque la flecha de arriba o una pared del cubo.</span></li>
+  <li><span class="ic">✥</span><span><b>Mover el hipercubo:</b> manténgalo presionado y arrástrelo.</span></li>
+  <li><span class="ic r">SOS</span><span><b>Emergencia:</b> 1 toque en «SOS Terminal» activa; 3 toques seguidos apagan.</span></li>
+  <li><span class="ic">?</span><span><b>Esta guía</b> siempre está en el botón de arriba.</span></li>
+ </ol>
+ <p><b>Ir directo a un cubo:</b></p>
+ <div class="mapa" id="guiaMapa"></div>
+ <div class="acciones"><button class="btn prim" data-acc="cerrarGuia">Entendido</button><button class="btn" data-acc="inicio">Volver al inicio</button></div>
+</div></div>
 <div class="alarma" id="alarma" role="alertdialog" aria-label="Emergencia activada por palabra clave">
  <h2>EMERGENCIA</h2><p id="alarmaTxt">Se activó por la palabra clave.</p>
  <a class="btn claro" id="alarmaTel" href="tel:911">Llamar al 911</a>
@@ -279,7 +316,9 @@ var NUCLEO=5;
 var CUBOS=[
 {nombre:"Emergencia",aristas:[
  {t:"S.O.S.",h:'<div class="codigo">'+band()+'<span class="m">··· ——— ···</span></div>'+
-  '<div class="inicio"><div><button class="sosBtn" data-acc="sosToggle">SOS<small>TERMINAL</small></button><p class="nota" style="max-width:250px">1 toque activa · 3 toques seguidos apagan</p>'+
+  '<div class="inicio"><div><button class="sosBtn" data-acc="sosToggle">SOS<small>TERMINAL</small></button><ol class="pasosSOS" aria-label="Cómo activar su Terminal"><li><span><b>Toque el botón rojo SOS</b> una vez.</span></li><li><span><b>Acepte los permisos</b> de micrófono, movimiento y ubicación.</span></li><li><span><b>Arriba aparece una barra</b> con los botones 911, Avisar y Luz.</span></li></ol>'+
+  '<p class="apagarSOS">Para apagar: toque <b>SOS Terminal</b> 3 veces seguidas.</p>'+
+  '<button class="btn guiaGrande" data-acc="guia"><b>?</b> Cómo navegar</button>'+
   '<div class="lecturas" style="grid-template-columns:1fr 1fr;max-width:250px"><div class="lec" data-l="voz"><span>Voz · dB</span><b data-v="db">—</b></div><div class="lec" data-l="sis"><span>Sismo · m/s²</span><b data-v="ac">—</b></div></div></div>'+
   '<div><h2>Cada segundo cuenta.</h2><p class="lead">'+marca+' detecta caídas, sismos, gases y voces de auxilio en recintos cerrados, y avisa al responsable y al 911, sin cámaras ni grabaciones. Al tocar SOS se encienden los sensores básicos de su celular.</p>'+
   '<div class="acciones"><a class="btn rojo" href="tel:911">Llamar al 911</a><button class="btn" data-ir="5,0">Abrir la Terminal</button></div>'+
@@ -483,7 +522,7 @@ hb.addEventListener("pointerup",function(){if(!arr)return;var mov=arr.mov;arr=nu
 hb.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();if(CUBOS[nivel+1])entrar()}});
 document.querySelectorAll(".hiper .fl").forEach(function(b){b.addEventListener("click",function(){var h=b.dataset.h;
  if(h==="salir")salir();else if(h==="entrar")entrar();else siguienteArista(h==="rt"?1:-1)})});
-addEventListener("keydown",function(e){var tg=e.target.tagName;if(tg==="SELECT"||tg==="INPUT")return;
+addEventListener("keydown",function(e){var tg=e.target.tagName;if(tg==="SELECT"||tg==="INPUT")return;var gd=document.getElementById("guia");if(gd&&gd.classList.contains("ver")){if(e.key==="Escape")cerrarGuia();return}
  if(e.key==="ArrowRight"){e.preventDefault();siguienteArista(1)}else if(e.key==="ArrowLeft"){e.preventDefault();siguienteArista(-1)}
  else if(e.key==="Escape"||e.key==="PageUp")salir();else if(e.key==="PageDown"&&CUBOS[nivel+1])entrar()});
 var x0=null,y0=null;
@@ -595,6 +634,10 @@ function enlazar(){
  document.querySelectorAll('[data-acc="guardarPal"]').forEach(function(b){b.addEventListener("click",function(){guarda("sos_omni_pal",{w:document.getElementById("palabra").value.trim(),m:document.getElementById("palMsg").value.trim(),on:document.getElementById("palOn").checked});cargaPal();b.textContent="Palabra guardada";if(sens.activo){dejarEscuchar();escuchar()}})});
  document.querySelectorAll('[data-acc="probarPal"]').forEach(function(b){b.addEventListener("click",function(){disparar(true)})});
  document.querySelectorAll('[data-acc="cerrarAlarma"]').forEach(function(b){b.addEventListener("click",cerrarAlarma)});
+ document.querySelectorAll('[data-acc="guia"]').forEach(function(b){b.addEventListener("click",abrirGuia)});
+ document.querySelectorAll('[data-acc="cerrarGuia"]').forEach(function(b){b.addEventListener("click",cerrarGuia)});
+ document.querySelectorAll('[data-acc="inicio"]').forEach(function(b){b.addEventListener("click",function(){cerrarGuia();irA(0,0)})});
+ document.getElementById("guia").addEventListener("click",function(e){if(e.target.id==="guia")cerrarGuia()});
  document.querySelectorAll('[data-acc="borrarReg"]').forEach(function(b){b.addEventListener("click",function(){guarda("sos_omni_reg",[]);pintaRegistros()})});
  document.querySelectorAll('[data-acc="guardarCt"]').forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById("ctTel").value;guarda("sos_omni_ct",{n:document.getElementById("ctNom").value,t:t});actualizaSMS(t);b.textContent="Contacto guardado"})});
  document.querySelectorAll("[data-ir]").forEach(function(b){b.addEventListener("click",function(){var p=b.dataset.ir.split(",");irA(+p[0],+p[1])})});
@@ -651,6 +694,11 @@ function disparar(prueba){if(alarmaOn)return;alarmaOn=true;var g=numPais();var a
  a.classList.add("ver");registra(prueba?"Prueba de palabra clave":"Emergencia por palabra clave");tono([1,1,1,0,3,3,3,0,1,1,1]);hablar();
  if(!prueba)setTimeout(function(){try{location.href="tel:"+g}catch(e){}},600)}
 function cerrarAlarma(){alarmaOn=false;clearTimeout(hablaT);try{speechSynthesis.cancel()}catch(e){}document.getElementById("alarma").classList.remove("ver")}
+function abrirGuia(){var m=document.getElementById("guiaMapa");
+ m.innerHTML=CUBOS.map(function(c,i){return '<button data-cubo="'+i+'"><b>Cubo '+(i+1)+'</b>'+esc(c.nombre||c.t||"")+'</button>'}).join("");
+ m.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){cerrarGuia();irA(+b.dataset.cubo,0)})});
+ document.getElementById("guia").classList.add("ver");setTimeout(function(){var x=document.querySelector('#guia [data-acc="cerrarGuia"]');if(x)x.focus()},50)}
+function cerrarGuia(){document.getElementById("guia").classList.remove("ver");guarda("sos_omni_guia",1)}
 var toques=[];
 function sosToque(){var t=Date.now();toques.push(t);toques=toques.filter(function(x){return t-x<1500});
  if(!sens.activo){toques=[];encender(["voz","sismo","giro","brujula","gps"],"SOS Terminal activado");return}
