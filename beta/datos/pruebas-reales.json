@@ -1,11 +1,11 @@
 {
  "reporte": "pruebas-reales",
  "sitio": "https://sosistem.com",
- "fecha": "2026-12-13T23:10:35.552Z",
+ "fecha": "2026-12-13T23:15:14.644Z",
  "version_repositorio": "8.4.2",
  "version_publicada": "8.4.2",
  "propagacion_s": 0,
- "duracion_s": 34,
+ "duracion_s": 35,
  "total": 20,
  "correctas": 20,
  "fallas": 0,
@@ -21,43 +21,43 @@
    "prueba": "Abre / · iPhone",
    "ok": true,
    "detalle": "sin errores",
-   "ms": 3358
+   "ms": 3210
   },
   {
    "prueba": "Abre /terminal.html · iPhone",
    "ok": true,
    "detalle": "sin errores",
-   "ms": 2901
+   "ms": 3342
   },
   {
    "prueba": "Abre /admin.html · iPhone",
    "ok": true,
    "detalle": "sin errores",
-   "ms": 2293
+   "ms": 2391
   },
   {
    "prueba": "Abre /verificar.html · iPhone",
    "ok": true,
    "detalle": "sin errores",
-   "ms": 2855
+   "ms": 2685
   },
   {
    "prueba": "Abre / · computadora",
    "ok": true,
    "detalle": "sin errores",
-   "ms": 2986
+   "ms": 3121
   },
   {
    "prueba": "Abre /terminal.html · computadora",
    "ok": true,
    "detalle": "sin errores",
-   "ms": 2783
+   "ms": 2781
   },
   {
    "prueba": "Abre /admin.html · computadora",
    "ok": true,
    "detalle": "sin errores",
-   "ms": 2131
+   "ms": 2343
   },
   {
    "prueba": "Abre /verificar.html · computadora",
@@ -69,43 +69,43 @@
    "prueba": "PDF carta",
    "ok": true,
    "detalle": "3.6 MB",
-   "ms": 217
+   "ms": 312
   },
   {
    "prueba": "PDF oficio",
    "ok": true,
    "detalle": "3.6 MB",
-   "ms": 255
+   "ms": 657
   },
   {
    "prueba": "PDF doble-carta",
    "ok": true,
    "detalle": "3.7 MB",
-   "ms": 158
+   "ms": 230
   },
   {
    "prueba": "PDF a4",
    "ok": true,
    "detalle": "3.6 MB",
-   "ms": 158
+   "ms": 162
   },
   {
    "prueba": "PDF gigante-carta",
    "ok": true,
    "detalle": "1.1 MB",
-   "ms": 163
+   "ms": 83
   },
   {
    "prueba": "Terminal · temperatura exterior real (Open-Meteo, Ensenada)",
    "ok": true,
-   "detalle": "Exterior · 20.6 °C · 19 % HR · sensación 16.6 °C · pantalla «🌡 Ext 20.6 °C»",
-   "ms": 55
+   "detalle": "Exterior · 19.9 °C · 20 % HR · sensación 15.6 °C · pantalla «🌡 Ext 19.9 °C»",
+   "ms": 166
   },
   {
    "prueba": "Terminal · Morse con audio bloqueado no se pierde (#133)",
    "ok": true,
-   "detalle": "pendiente al inicio: false · sonó a los 116 ms",
-   "ms": 6231
+   "detalle": "pendiente al inicio: false · sonó a los 102 ms",
+   "ms": 6238
   },
   {
    "prueba": "Terminal · disparo descartado queda registrado (#135)",
@@ -123,13 +123,13 @@
    "prueba": "Beta · datos/mundo.json",
    "ok": true,
    "detalle": "válido",
-   "ms": 125
+   "ms": 166
   },
   {
    "prueba": "Beta · datos/idiomas.json",
    "ok": true,
    "detalle": "válido",
-   "ms": 112
+   "ms": 114
   }
  ]
 }
