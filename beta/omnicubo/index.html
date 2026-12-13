@@ -139,6 +139,9 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
 .flash{position:fixed;inset:0;z-index:40;background:#FFF2C4;opacity:0;pointer-events:none}
 /* pantallas de reloj (≤ 300 px): solo lo esencial, funciona aun sin JavaScript */
 .reloj{display:none}
+.foto{margin:16px 0 8px;max-width:620px}.foto img{display:block;width:100%;height:auto;border-radius:14px;border:2px solid var(--industrial);background:var(--beige2);aspect-ratio:auto}
+.foto video{display:block;width:100%;height:auto;border-radius:14px;border:2px solid var(--industrial);background:var(--beige2)}
+.foto figcaption{font-size:13.5px;color:var(--tinta2);margin-top:6px}
 #frIdi,#pais{max-width:none!important;min-width:220px}
 .frases{display:grid;gap:8px;margin:10px 0}
 .frases .fr{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:2px solid var(--industrial);border-radius:12px;padding:8px 10px;background:var(--concha)}
@@ -326,6 +329,8 @@ var CUBOS=[
   '<div class="lecturas" style="grid-template-columns:1fr 1fr;max-width:250px"><div class="lec" data-l="voz"><span>Voz · dB</span><b data-v="db">—</b></div><div class="lec" data-l="sis"><span>Sismo · m/s²</span><b data-v="ac">—</b></div></div></div>'+
   '<div><h2>Cada segundo cuenta.</h2><p class="lead">'+marca+' detecta caídas, sismos, gases y voces de auxilio en recintos cerrados, y avisa al responsable y al 911, sin cámaras ni grabaciones. Al tocar SOS se encienden los sensores básicos de su celular.</p>'+
   '<div class="acciones"><a class="btn rojo" href="tel:911">Llamar al 911</a><button class="btn" data-ir="5,0">Abrir la Terminal</button></div>'+
+  '<figure class="foto demo"><video autoplay muted loop playsinline preload="metadata" poster="../../assets/video/sosistem-omnicubo-navegar-10s.jpg" aria-label="Demostración de 10 segundos: qué es SOSistem y cómo navegar el Omnicubo"><source src="../../assets/video/sosistem-omnicubo-navegar-10s.mp4" type="video/mp4"></video><figcaption>Demostración (10 s): a la izquierda, qué es '+marca+'; a la derecha, cómo se navega el cubo.</figcaption></figure>'+
+  '<p class="nota"><b>Video promocional (1 min):</b></p>'+
   '<video controls playsinline preload="none" poster="../../assets/video/sosistem-promo-60s.jpg"><source src="../../assets/video/sosistem-promo-60s.mp4" type="video/mp4"></video>'+
   '<div class="indice" id="indice1"></div></div></div>'},
  {t:"Sismo",h:'<div class="codigo"><span class="m">··· ·· ··· —— ———</span></div><h2>Sismo</h2>'+
@@ -422,6 +427,23 @@ var CUBOS=[
   '<p class="nota" id="palEstado"></p>'+
   '<p class="nota">Los ajustes se guardan en este equipo sin clave. La licencia se pedirá al instalar el sistema en un recinto.</p>'}
 ]}];
+var IMG="../../assets/img/",FOTOS={
+ "Sismo":["v3-sim-sismo.webp","Pantalla del recinto durante un sismo: ruta de salida y personas por área."],
+ "Voz de auxilio":["fotos/sanitarios.jpg","Sanitarios: el sistema escucha el nivel de voz sin grabar ni usar cámaras."],
+ "Paso a paso":["v3-infografia.webp","Cómo viaja una alerta, del sensor a las personas responsables."],
+ "Red de sensores":["arquitectura-sensores.png","Arquitectura: chip portátil, nodo de techo y sensores del recinto."],
+ "Desastres naturales":["franja/desastres.webp","Aviso de evacuación por sismo en la pantalla del recinto."],
+ "Personas que necesitan apoyo":["fotos/hogar.jpg","Hogar: monitoreo de una persona que vive sola, sin cámaras."],
+ "Aforos grandes":["franja/aforos.webp","Control de aforo por área en un restaurante."],
+ "Industria":["fotos/confinados.jpg","Espacios confinados e industriales."],
+ "Autoridades":["franja/autoridades.webp","Información en tiempo real para Protección Civil y servicios de emergencia."],
+ "Regulación y trabajo seguro":["franja/normatividad.webp","Registros de cada evento para la seguridad en el trabajo."],
+ "Hipersensor":["ref-equipo-frontal.webp","Hipersensor: equipo frontal con pantalla de estado. Imagen de referencia del prototipo."],
+ "Instalación":["ref-despiece.webp","Despiece del equipo para su instalación. Imagen de referencia."],
+ "Reloj HiperTopía T³©":["reloj/reloj-frente.webp","Reloj HiperTopía T³©: botón S.O.S., hora y lecturas. Imagen de referencia."],
+ "Pantallas del recinto":["v3-pantalla-sanitarios-caida.webp","Pantalla de sanitarios: aviso de persona en el suelo y llamada al 911."],
+ "Autor":["fotos/puerto-vhrs.jpg","Puerto de Ensenada, B. C., donde nació el proyecto."]};
+CUBOS.forEach(function(c){c.aristas.forEach(function(a){var f=FOTOS[a.t];if(f)a.h+='<figure class="foto"><img src="'+IMG+f[0]+'" alt="'+f[1]+'" loading="lazy" decoding="async"><figcaption>'+f[1]+'</figcaption></figure>'})});
 var CEL=[["voz","Voz de auxilio","micrófono por decibeles, sin grabar"],["sismo","Sismo","acelerómetro"],["caida","Caída","acelerómetro y tiempo sin movimiento"],["giro","Giro","giroscopio"],
  ["brujula","Brújula","orientación"],["gps","Ubicación GPS","redondeada a 110 m"],["bat","Batería","nivel y carga"],["red","Conexión","Wi-Fi o datos"],
  ["ondas","Analizador de ondas","sonido grave y agudo"],["morse","Morse por toque","tocar la pantalla o la parte de atrás"],["luz","Luz ambiental","según el modelo de teléfono"],
