@@ -139,6 +139,11 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
 .flash{position:fixed;inset:0;z-index:40;background:#FFF2C4;opacity:0;pointer-events:none}
 /* pantallas de reloj (≤ 300 px): solo lo esencial, funciona aun sin JavaScript */
 .reloj{display:none}
+.dirPais{display:grid;gap:10px;margin:12px 0}
+.dirPais .sit{border:2px solid var(--industrial);border-radius:14px;padding:10px 12px;background:var(--concha)}
+.dirPais .sit b{display:block;margin-bottom:6px}
+.dirPais .sit .acciones{margin:0;flex-wrap:wrap}
+.dirPais .sit .btn{min-height:44px}
 @media (max-width:300px){.barra,.donde,.vivo,.marco,.agua,.hiper,#niveles{display:none!important}
  .reloj{display:flex;flex-direction:column;gap:8px;padding:10px;min-height:100%;justify-content:center;text-align:center;background:var(--beige)}
  .reloj b{font-size:17px}.reloj small{font-size:10px;color:var(--tinta2)}
@@ -278,11 +283,11 @@ var CUBOS=[
   '<p class="lead">Solo un grito fuerte (90 a 100 dB), como «auxilio» o «S.O.S.», o una explosión activan el aviso. Una conversación normal no lo hace. Nada se graba.</p>'+
   '<div class="medidor" data-m="voz"><i></i></div><p class="nota" data-v="db2">Active SOS Terminal para ver el nivel de sonido.</p>'},
  {t:"Llamar y avisar",h:'<div class="codigo"><span class="m">—·—· ·— ·—·· ·—··</span></div><h2>Llamar y avisar</h2>'+
-  '<p class="lead">Llame al 911 o mande un mensaje a un familiar con un toque. Sus contactos se guardan en el Núcleo, solo en su equipo.</p>'+
-  '<div class="acciones"><a class="btn rojo" href="tel:911">Llamar al 911</a><a class="btn" href="tel:+526461759090">Cruz Roja Ensenada</a><a class="btn prim" data-v="smsLink" href="sms:?&body=S.O.S.%20Necesito%20ayuda.">Mensaje a un familiar</a></div>'+
-  '<p class="nota">Cruz Roja Mexicana, delegación Ensenada: (646) 175 9090. Fuera de Ensenada, llame al 911.</p>'+
-  '<p class="nota"><b>Fuga de gas o de químicos (por ejemplo, amoníaco):</b> aléjese del lugar con el viento a favor, llame al 911 y, si es una sustancia industrial o de transporte, a SETIQ, servicio de emergencias químicas de la ANIQ, 24 horas: 800 002 1400.</p>'+
-  '<div class="acciones"><a class="btn" href="tel:8000021400">SETIQ · fuga química</a></div>'},
+  '<p class="lead">Elija su país y llame según la situación. El mensaje a un familiar sale con su ubicación; sus contactos se guardan solo en su equipo.</p>'+
+  '<label class="nota" for="pais"><b>País</b></label> <select class="idioma" id="pais" aria-label="País para los números de emergencia"></select>'+
+  '<div id="dirPais" class="dirPais"></div>'+
+  '<div class="acciones"><a class="btn prim" data-v="smsLink" href="sms:?&body=S.O.S.%20Necesito%20ayuda.">Mensaje a un familiar</a></div>'+
+  '<p class="nota">Fuentes: números nacionales según la lista de números de emergencia de Wikipedia (consulta: 13 dic 2026); SETIQ según la Guía de Respuesta en caso de Emergencia 2024; Capitanía de Puerto según el directorio de la SEMAR. Verifique los números locales en su ciudad.</p>'},
  {t:"Señales",h:'<div class="codigo"><span class="m">··· · —— —· ·— ·—·· · ···</span></div><h2>S.O.S. en todos los códigos</h2>'+
   '<ul class="lista"><li>Morse<em class="morseG">··· ——— ···</em></li><li>Braille<em class="morseG">⠎⠕⠎</em></li><li>Banderas de señales<em>'+band()+'</em></li></ul>'+
   '<div class="acciones" style="margin-top:16px"><button class="btn chico" data-acc="oir">Oír en Morse</button><button class="btn chico" data-acc="luz">Luz SOS</button></div>'+
@@ -387,7 +392,7 @@ function construir(){
   d.appendChild(cu);cont.appendChild(d);pos(i);
  });
  document.getElementById("indice1").innerHTML=CUBOS.slice(1).map(function(cb,j){var i=j+1;return '<button class="'+(cb.nucleo?"nu":"")+'" data-ir="'+i+',0"><b>'+(cb.nucleo?"N":i+1)+'</b>'+esc(cb.nombre)+'</button>'}).join("");
- llenaSel();pintaRegistros();cargaContacto();cargaAjustes();pintaPasos("caida");enlazar();marcaActiva();
+ llenaSel();pintaDir();pintaRegistros();cargaContacto();cargaAjustes();pintaPasos("caida");enlazar();marcaActiva();
 }
 function pos(i){var c=cont.children[i]&&cont.children[i].firstChild;if(!c)return;var k=cara[i],lado=(k>=4)?innerHeight:innerWidth;c.style.transform="translateZ("+(-lado/2)+"px) "+ROT[k]}
 function nombreCubo(i){return CUBOS[i].nucleo?"Núcleo":"Cubo "+(i+1)}
@@ -585,6 +590,29 @@ function apagar(){sens.activo=false;sens.on={};micOn=false;
  setV("estado","SOS Terminal apagado.");registra("SOS Terminal apagado (3 toques)");
  clearInterval(reloj);reloj=null;clearTimeout(alertaT);document.getElementById("vivo").classList.remove("alerta");document.getElementById("vivoMsg").classList.remove("ver");
  if(lock){try{lock.release()}catch(e){}lock=null}tono([1])}
+var PAISES=[["MX","México","911","911","911","911"],["US","Estados Unidos","911","911","911","911"],["CA","Canadá","911","911","911","911"],
+ ["BZ","Belice","911","911","911","911"],["CR","Costa Rica","911","911","911","911"],["SV","El Salvador","911","911","132","913"],["GT","Guatemala","110","110","122","110"],
+ ["HN","Honduras","911","911","195","198"],["NI","Nicaragua","118","118","128","115"],["PA","Panamá","911","911","911","103"],
+ ["CU","Cuba","106","106","104","105"],["DO","República Dominicana","911","911","911","911"],["HT","Haití","114","114","116","115"],["JM","Jamaica","119","119","110","119"],
+ ["PR","Puerto Rico","911","911","911","911"],["TT","Trinidad y Tobago","999","999","811","990"],["BS","Bahamas","911","911","911","911"],["BB","Barbados","211","211","511","311"],
+ ["AR","Argentina","911","101","107","100"],["BO","Bolivia","911","110","118","119"],["BR","Brasil","190","190","192","193"],["CL","Chile","133","133","131","132"],
+ ["CO","Colombia","123","112","125","119"],["EC","Ecuador","911","101","131","102"],["GY","Guyana","911","911","913","912"],["PY","Paraguay","911","912","141","132"],
+ ["PE","Perú","911","105","106","116"],["SR","Surinam","115","115","113","110"],["UY","Uruguay","911","109","105","104"],["VE","Venezuela","911","911","911","911"]];
+var LOCAL_MX=[["Herido o emergencia médica",[["Cruz Roja Ensenada","+526461759090"]]],["Incendio",[["Bomberos Ensenada (Valle Dorado)","+526461776016"]]],
+ ["Fuga de gas o de químicos (amoníaco)",[["SETIQ · 24 h","8000021400"]],"Aléjese con el viento a favor y no encienda nada."],["Emergencia en el mar",[["Capitanía de Puerto Ensenada","+526469771208"]]]];
+function bt(n,t,cls){return '<a class="btn'+(cls?" "+cls:"")+'" href="tel:'+t+'">'+n+' · '+fmt(t)+'</a>'}
+function fmt(t){var d=t.replace(/^\+52/,"");return d.length===10?d.slice(0,3)+" "+d.slice(3,6)+" "+d.slice(6):d}
+function pintaDir(){var sel=document.getElementById("pais"),dir=document.getElementById("dirPais");if(!sel||!dir)return;
+ var cod=lee("sos_omni_pais","MX"),p=PAISES.filter(function(x){return x[0]===cod})[0]||PAISES[0];
+ if(!sel.options.length){sel.innerHTML=PAISES.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join("");sel.onchange=function(){guarda("sos_omni_pais",sel.value);pintaDir()}}
+ sel.value=p[0];var g=p[2],h="";
+ h+='<div class="sit"><b>Cualquier emergencia</b><div class="acciones">'+bt("Emergencias",g,"rojo")+'</div></div>';
+ var esp=[["Policía",p[3]],["Ambulancia",p[4]],["Bomberos",p[5]]].filter(function(x){return x[1]!==g});
+ if(esp.length)h+='<div class="sit"><b>Números directos</b><div class="acciones">'+esp.map(function(x){return bt(x[0],x[1])}).join("")+'</div></div>';
+ if(p[0]==="MX")LOCAL_MX.forEach(function(L){h+='<div class="sit"><b>'+L[0]+'</b><div class="acciones">'+bt("Emergencias",g,"rojo")+L[1].map(function(x){return bt(x[0],x[1])}).join("")+'</div>'+(L[2]?'<p class="nota">'+L[2]+'</p>':'')+'</div>'});
+ dir.innerHTML=h;
+ document.querySelectorAll('#vivo a[href^="tel:"].rojo,.reloj .rb.rojo').forEach(function(a){a.href="tel:"+g;a.textContent=a.classList.contains("rb")?"Llamar al "+g:g});
+ document.querySelectorAll("#vivo .cr,.reloj .rb.gris").forEach(function(a){a.style.display=p[0]==="MX"?"":"none"})}
 var toques=[];
 function sosToque(){var t=Date.now();toques.push(t);toques=toques.filter(function(x){return t-x<1500});
  if(!sens.activo){toques=[];encender(["voz","sismo","giro","brujula","gps"],"SOS Terminal activado");return}
