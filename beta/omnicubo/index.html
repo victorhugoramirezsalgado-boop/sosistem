@@ -139,6 +139,21 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
 .flash{position:fixed;inset:0;z-index:40;background:#FFF2C4;opacity:0;pointer-events:none}
 /* pantallas de reloj (≤ 300 px): solo lo esencial, funciona aun sin JavaScript */
 .reloj{display:none}
+/* colores de seguridad ISO 3864: rojo emergencia, verde seguro/salida, amarillo precaución, azul información */
+:root{--isoR:#B71C1C;--isoV:#2E7D52;--isoA:#C99A12;--isoAz:#1F4E6B}
+@keyframes hsPulso{0%,100%{box-shadow:0 0 0 0 var(--hsc),0 6px 0 rgba(43,46,49,.35);transform:translateY(-3px) scale(1.02)}50%{box-shadow:0 0 0 9px transparent,0 9px 0 rgba(43,46,49,.25);transform:translateY(-6px) scale(1.04)}}
+.hs{position:relative;animation:hsPulso 1.3s ease-in-out infinite;outline:3px solid var(--hsc);outline-offset:3px;z-index:2}
+.hs::after{content:attr(data-hs);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;font:800 12px/1 Inter,system-ui,sans-serif;
+ padding:5px 8px;border-radius:8px;background:var(--hsc);color:#FFF6F2;pointer-events:none;box-shadow:0 3px 8px rgba(43,46,49,.25)}
+@media (prefers-reduced-motion:reduce){.hs{animation:none;transform:translateY(-3px)}}
+.ruta{position:fixed;z-index:28;left:clamp(6px,2vw,18px);bottom:max(10px,env(safe-area-inset-bottom));max-width:min(330px,calc(100vw - 200px));background:rgba(250,246,238,.96);
+ border:2px solid var(--industrial);border-radius:14px;padding:8px 10px 8px 8px;display:grid;grid-template-columns:22px 1fr;gap:2px 8px;box-shadow:0 6px 16px rgba(43,46,49,.15);font-size:12.5px;line-height:1.3}
+.ruta svg{grid-row:1 / span 3;width:22px;height:100%;min-height:58px}
+.ruta .r1{color:var(--gris)}.ruta .r2{color:var(--tinta);font-weight:800}.ruta .r3{color:var(--isoV);font-weight:800}
+.ruta button{all:unset;cursor:pointer;color:var(--gris);font-size:11px;grid-column:2;justify-self:end}
+.ruta.min{grid-template-columns:auto}.ruta.min>*:not(.abrir){display:none}.ruta .abrir{display:none}.ruta.min .abrir{display:block;font-weight:800;color:var(--isoAz);font-size:12px}
+@media (max-width:300px){.ruta{display:none}}
+@media (max-width:640px){.ruta{grid-template-columns:14px 1fr;padding:6px 8px;max-width:calc(100vw - 196px)}.ruta .r1,.ruta .r2{display:none}.ruta svg{grid-row:1 / span 2;min-height:34px;width:14px}.ruta button[data-acc="rutaMin"]:not(.abrir){font-size:10px}}
 .foto{margin:16px 0 8px;max-width:620px}.foto img{display:block;width:100%;height:auto;border-radius:14px;border:2px solid var(--industrial);background:var(--beige2);aspect-ratio:auto}
 .foto video{display:block;width:100%;height:auto;border-radius:14px;border:2px solid var(--industrial);background:var(--beige2)}
 .foto figcaption{font-size:13.5px;color:var(--tinta2);margin-top:6px}
@@ -284,6 +299,11 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
  <span class="ayuda" id="hiperAyuda">Toque para entrar · arrastre para mover</span>
 </div>
 <div class="flash" id="flash"></div>
+<nav class="ruta" id="ruta" aria-label="Su recorrido y siguiente paso sugerido">
+ <svg viewBox="0 0 22 60" aria-hidden="true"><polyline points="11,6 11,30 11,54" fill="none" stroke="#8A9097" stroke-width="2.5" stroke-dasharray="0"/><polyline points="11,30 11,54" fill="none" stroke="#2E7D52" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="11" cy="6" r="4" fill="#8A9097"/><circle cx="11" cy="30" r="5.5" fill="#1F4E6B"/><circle cx="11" cy="54" r="4.5" fill="none" stroke="#2E7D52" stroke-width="2.5"/></svg>
+ <span class="r1" id="ruta1">Hizo: abrir SOSistem</span><span class="r2" id="ruta2">Está: inicio</span><span class="r3" id="ruta3">Siga: toque SOS</span>
+ <button data-acc="rutaMin" aria-label="Ocultar el recorrido">ocultar</button><button class="abrir" data-acc="rutaMin">Ruta ▸</button>
+</nav>
 <div class="guia" id="guia" role="dialog" aria-modal="true" aria-labelledby="guiaT"><div class="caja">
  <h2 id="guiaT">Cómo navegar</h2>
  <p class="nota">Toda la página es un cubo con otros cubos adentro. Cada cubo tiene 6 aristas, una por tema.</p>
@@ -407,7 +427,14 @@ var CUBOS=[
   '<p class="lead">Elija todos los que quiera y póngalos en el orden en que deben mostrarse. Se guardan en este equipo.</p><div class="dos"><ul class="sel" id="selCel1"></ul><ul class="sel" id="selCel2"></ul></div>'+
   '<div class="acciones" style="margin-top:16px"><button class="btn prim" data-acc="encenderSel">Encender los seleccionados</button></div>'},
  {t:"Hipersensor · reloj · estático",h:'<div class="codigo"><span class="m">···· ·· ·——·</span></div><h2>Hipersensor, reloj y sensor estático</h2>'+
-  '<p class="lead">Elija los sensores de cada equipo que tiene instalados.</p><div class="tres"><div class="col"><h3>Hipersensor</h3><ul class="sel" id="selHip"></ul></div><div class="col"><h3>Reloj HiperTopía T³©</h3><ul class="sel" id="selRel"></ul></div><div class="col"><h3>Sensor estático</h3><ul class="sel" id="selEst"></ul></div></div>'},
+  '<p class="lead">Elija los sensores de cada equipo que tiene instalados.</p><div class="tres"><div class="col"><h3>Hipersensor</h3><ul class="sel" id="selHip"></ul></div><div class="col"><h3>Reloj HiperTopía T³©</h3><ul class="sel" id="selRel"></ul></div><div class="col"><h3>Sensor estático</h3><ul class="sel" id="selEst"></ul></div></div>'+
+  '<h3>Vincular un sensor por RFID / NFC o código</h3>'+
+  '<p class="nota">Acerque el celular a la etiqueta del sensor (hipersensor, reloj, sensor estático o chip portátil) para vincularlo. En celulares Android con Chrome se lee la etiqueta NFC; en iPhone, o si su celular no lo permite, escriba el código impreso en el sensor. Si la etiqueta o el código QR del sensor trae el enlace de SOSistem, basta con acercar el celular o escanearlo con la cámara: el sensor se vincula solo.</p>'+
+  '<p><select class="idioma" id="rfTipo" aria-label="Tipo de sensor"><option>Hipersensor</option><option>Reloj HiperTopía T³©</option><option>Sensor estático</option><option>Chip SOS portátil</option></select></p>'+
+  '<div class="acciones"><button class="btn prim" data-acc="rfLeer">Acercar etiqueta (NFC)</button></div>'+
+  '<p><input type="text" id="rfCod" placeholder="Código del sensor, por ejemplo HS-0001" aria-label="Código del sensor" autocomplete="off"></p>'+
+  '<div class="acciones"><button class="btn" data-acc="rfGuardar">Vincular con el código</button></div>'+
+  '<p class="nota" id="rfEstado"></p><ul class="lista" id="rfLista"></ul>'},
  {t:"Mis registros",h:'<div class="codigo"><span class="m">·—· · ——· ·· ··· — ·—· ——— ···</span></div><h2>Mis registros</h2>'+
   '<p class="lead">Cada vez que activa la Terminal aquí queda un registro en este equipo. Sin voz, audio ni imágenes.</p><ul class="lista" id="registros"></ul>'+
   '<div class="acciones" style="margin-top:14px"><button class="btn chico" data-acc="borrarReg">Borrar registros de este equipo</button></div>'},
@@ -442,8 +469,8 @@ var IMG="../../assets/img/",FOTOS={
  "Instalación":["ref-despiece.webp","Despiece del equipo para su instalación. Imagen de referencia."],
  "Reloj HiperTopía T³©":["reloj/reloj-frente.webp","Reloj HiperTopía T³©: botón S.O.S., hora y lecturas. Imagen de referencia."],
  "Pantallas del recinto":["v3-pantalla-sanitarios-caida.webp","Pantalla de sanitarios: aviso de persona en el suelo y llamada al 911."],
- "Autor":["fotos/puerto-vhrs.jpg","Puerto de Ensenada, B. C., donde nació el proyecto."]};
-CUBOS.forEach(function(c){c.aristas.forEach(function(a){var f=FOTOS[a.t];if(f)a.h+='<figure class="foto"><img src="'+IMG+f[0]+'" alt="'+f[1]+'" loading="lazy" decoding="async"><figcaption>'+f[1]+'</figcaption></figure>'})});
+ "Autor":["fotos/puerto-vhrs.jpg","Terminal de contenedores del puerto de Ensenada, B. C., donde nació el proyecto."]};
+CUBOS.forEach(function(c){c.aristas.forEach(function(a){var f=FOTOS[a.t];if(f){var pie=f[1].replace(/ Imagen de referencia( del prototipo)?\./,"")+(f[0]==="fotos/puerto-vhrs.jpg"?" Fotografía: © Víctor Hugo Ramírez Salgado.":" Imagen de referencia.");a.h+='<figure class="foto"><img src="'+IMG+f[0]+'" alt="'+f[1]+'" loading="lazy" decoding="async"><figcaption>'+pie+'</figcaption></figure>'}})});
 var CEL=[["voz","Voz de auxilio","micrófono por decibeles, sin grabar"],["sismo","Sismo","acelerómetro"],["caida","Caída","acelerómetro y tiempo sin movimiento"],["giro","Giro","giroscopio"],
  ["brujula","Brújula","orientación"],["gps","Ubicación GPS","redondeada a 110 m"],["bat","Batería","nivel y carga"],["red","Conexión","Wi-Fi o datos"],
  ["ondas","Analizador de ondas","sonido grave y agudo"],["morse","Morse por toque","tocar la pantalla o la parte de atrás"],["luz","Luz ambiental","según el modelo de teléfono"],
@@ -490,6 +517,7 @@ function marcaActiva(){
  document.getElementById("hiperAyuda").textContent=sig?("Toque para entrar al "+(sig.nucleo?"Núcleo":"cubo "+(nivel+2))):"Está en el Núcleo · ▲ para salir";
  if(sig){document.getElementById("aguaG").innerHTML=caras6(function(j){return sig.aristas[j].t});ag.style.display=""}else ag.style.display="none";
  dibujaMarco();
+ if(typeof rutaAgrega==="function")setTimeout(function(){rutaAgrega(esc(cb.aristas[cara[nivel]].t),"nav");sugerir()},60);
 }
 function girarA(k){cara[nivel]=k;if(k<4)ultimoLado[nivel]=k;pos(nivel);marcaActiva()}
 function flecha(dir){var k=cara[nivel],base=k<4?k:ultimoLado[nivel];
@@ -577,7 +605,7 @@ function llenaSel(){
 function registra(tipo){var r=lee("sos_omni_reg",[]);r.unshift({t:new Date().toISOString(),tipo:tipo});guarda("sos_omni_reg",r.slice(0,200));pintaRegistros()}
 function pintaRegistros(){var r=lee("sos_omni_reg",[]),ul=document.getElementById("registros");if(!ul)return;
  ul.innerHTML=r.length?r.slice(0,30).map(function(x){var d=new Date(x.t);return "<li>"+esc(x.tipo)+"<em>"+d.toLocaleDateString("es-MX")+" "+d.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})+"</em></li>"}).join(""):'<li>Sin registros todavía. Active la Terminal para crear el primero.<em></em></li>'}
-function encender(lista,motivo){sens.activo=true;document.body.classList.add('sosActivo');
+function encender(lista,motivo){sens.activo=true;setTimeout(function(){accion("Activó la Terminal")},50);document.body.classList.add('sosActivo');
  lista.forEach(function(id){if(sens.on[id])return;sens.on[id]=true;
   if(id==="voz")micro();
   if(id==="sismo"||id==="caida"||id==="giro")movimiento();
@@ -659,15 +687,23 @@ function enlazar(){
  document.querySelectorAll('[data-acc="encenderSel"]').forEach(function(b){b.addEventListener("click",function(){encender(selec().filter(function(x){return x.on}).map(function(x){return x.id}),"Sensores seleccionados encendidos");irA(NUCLEO,0)})});
  document.querySelectorAll('[data-acc="oir"]').forEach(function(b){b.addEventListener("click",oirMorse)});
  document.querySelectorAll('[data-acc="luz"]').forEach(function(b){b.addEventListener("click",luzSOS)});
- document.querySelectorAll('[data-acc="guardarPal"]').forEach(function(b){b.addEventListener("click",function(){guarda("sos_omni_pal",{w:document.getElementById("palabra").value.trim(),m:document.getElementById("palMsg").value.trim(),on:document.getElementById("palOn").checked});cargaPal();b.textContent="Palabra guardada";if(sens.activo){dejarEscuchar();escuchar()}})});
+ document.querySelectorAll('[data-acc="guardarPal"]').forEach(function(b){b.addEventListener("click",function(){guarda("sos_omni_pal",{w:document.getElementById("palabra").value.trim(),m:document.getElementById("palMsg").value.trim(),on:document.getElementById("palOn").checked});cargaPal();b.textContent="Palabra guardada";accion("Guardó su palabra clave");if(sens.activo){dejarEscuchar();escuchar()}})});
  document.querySelectorAll('[data-acc="probarPal"]').forEach(function(b){b.addEventListener("click",function(){disparar(true)})});
  document.querySelectorAll('[data-acc="cerrarAlarma"]').forEach(function(b){b.addEventListener("click",cerrarAlarma)});
+ document.querySelectorAll('[data-acc="rfLeer"]').forEach(function(b){b.addEventListener("click",leeNFC)});
+ document.querySelectorAll('[data-acc="rfGuardar"]').forEach(function(b){b.addEventListener("click",function(){vinculaRF(document.getElementById("rfCod").value,"código");document.getElementById("rfCod").value=""})});
+ pintaRF();
+ try{var qs=new URLSearchParams(location.search),sid=qs.get("sensor");if(sid){var tp=qs.get("tipo");if(tp){var o=[].slice.call(document.getElementById("rfTipo").options).filter(function(x){return x.text.toLowerCase().indexOf(tp.toLowerCase())===0})[0];if(o)document.getElementById("rfTipo").value=o.value}
+  vinculaRF(sid.slice(0,40),"etiqueta con enlace");irA(NUCLEO,2);history.replaceState(null,"",location.pathname)}}catch(e){}
+ document.querySelectorAll('[data-acc="rutaMin"]').forEach(function(b){b.addEventListener("click",function(){var r=document.getElementById("ruta");r.classList.toggle("min");guarda("sos_omni_rmin",r.classList.contains("min")?1:0)})});
+ if(lee("sos_omni_rmin",0))document.getElementById("ruta").classList.add("min");
+ document.getElementById("ctTel").addEventListener("input",function(){if(this.value.replace(/\D/g,"").length>=10)hsMarca(document.querySelector('[data-acc="guardarCt"]'),"Guardar",getComputedStyle(document.documentElement).getPropertyValue("--isoV"))});
  document.querySelectorAll('[data-acc="guia"]').forEach(function(b){b.addEventListener("click",abrirGuia)});
  document.querySelectorAll('[data-acc="cerrarGuia"]').forEach(function(b){b.addEventListener("click",cerrarGuia)});
  document.querySelectorAll('[data-acc="inicio"]').forEach(function(b){b.addEventListener("click",function(){cerrarGuia();irA(0,0)})});
  document.getElementById("guia").addEventListener("click",function(e){if(e.target.id==="guia")cerrarGuia()});
  document.querySelectorAll('[data-acc="borrarReg"]').forEach(function(b){b.addEventListener("click",function(){guarda("sos_omni_reg",[]);pintaRegistros()})});
- document.querySelectorAll('[data-acc="guardarCt"]').forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById("ctTel").value;guarda("sos_omni_ct",{n:document.getElementById("ctNom").value,t:t});actualizaSMS(t);b.textContent="Contacto guardado"})});
+ document.querySelectorAll('[data-acc="guardarCt"]').forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById("ctTel").value;guarda("sos_omni_ct",{n:document.getElementById("ctNom").value,t:t});actualizaSMS(t);b.textContent="Contacto guardado";accion("Guardó un contacto")})});
  document.querySelectorAll("[data-ir]").forEach(function(b){b.addEventListener("click",function(){var p=b.dataset.ir.split(",");irA(+p[0],+p[1])})});
 }
 
@@ -677,7 +713,7 @@ function apagar(){sens.activo=false;sens.on={};micOn=false;
  document.querySelectorAll('[data-acc="sosToggle"],[data-acc="activarPantalla"]').forEach(function(b){b.classList.remove("on")});
  ["db","ac","giro","brujula"].forEach(function(k){setV(k,"—")});
  document.querySelectorAll(".lec").forEach(function(e){e.classList.remove("alerta")});
- setV("estado","SOS Terminal apagado.");registra("SOS Terminal apagado (3 toques)");
+ setV("estado","SOS Terminal apagado.");registra("SOS Terminal apagado (3 toques)");setTimeout(function(){accion("Apagó la Terminal")},50);
  clearInterval(reloj);reloj=null;clearTimeout(alertaT);document.getElementById("vivo").classList.remove("alerta");document.getElementById("vivoMsg").classList.remove("ver");
  if(lock){try{lock.release()}catch(e){}lock=null}tono([1]);dejarEscuchar()}
 var PAISES=[["MX","México","911","911","911","911"],["US","Estados Unidos","911","911","911","911"],["CA","Canadá","911","911","911","911"],
@@ -694,7 +730,7 @@ function bt(n,t,cls){return '<a class="btn'+(cls?" "+cls:"")+'" href="tel:'+t+'"
 function fmt(t){var d=t.replace(/^\+52/,"");return d.length===10?d.slice(0,3)+" "+d.slice(3,6)+" "+d.slice(6):d}
 function pintaDir(){var sel=document.getElementById("pais"),dir=document.getElementById("dirPais");if(!sel||!dir)return;
  var cod=lee("sos_omni_pais","MX"),p=PAISES.filter(function(x){return x[0]===cod})[0]||PAISES[0];
- if(!sel.options.length){sel.innerHTML=PAISES.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join("");sel.onchange=function(){guarda("sos_omni_pais",sel.value);pintaDir()}}
+ if(!sel.options.length){sel.innerHTML=PAISES.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join("");sel.onchange=function(){guarda("sos_omni_pais",sel.value);pintaDir();accion("Eligió país: "+sel.options[sel.selectedIndex].text)}}
  sel.value=p[0];var g=p[2],h="";
  h+='<div class="sit"><b>Cualquier emergencia</b><div class="acciones">'+bt("Emergencias",g,"rojo")+'</div></div>';
  var esp=[["Policía",p[3]],["Ambulancia",p[4]],["Bomberos",p[5]]].filter(function(x){return x[1]!==g});
@@ -740,10 +776,40 @@ var FRASES={es:["Español","es-MX"],en:["English · inglés","en-US",["Help!","I
 var FR_ES=["¡Auxilio!","Necesito ayuda.","Llame a una ambulancia.","Hay una fuga de gas.","Llame al 911."];
 function oirFrase(t,l){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.9;speechSynthesis.speak(u)}
 function pintaFrases(){var sel=document.getElementById("frIdi"),box=document.getElementById("frases");if(!sel||!box)return;
- if(!sel.options.length){sel.innerHTML=Object.keys(FRASES).filter(function(k){return k!=="es"}).map(function(k){return '<option value="'+k+'">'+FRASES[k][0]+'</option>'}).join("");sel.value=lee("sos_omni_fr","en");sel.onchange=function(){guarda("sos_omni_fr",sel.value);pintaFrases()}}
+ if(!sel.options.length){sel.innerHTML=Object.keys(FRASES).filter(function(k){return k!=="es"}).map(function(k){return '<option value="'+k+'">'+FRASES[k][0]+'</option>'}).join("");sel.value=lee("sos_omni_fr","en");sel.onchange=function(){guarda("sos_omni_fr",sel.value);pintaFrases();accion("Eligió idioma: "+sel.options[sel.selectedIndex].text)}}
  var f=FRASES[sel.value]||FRASES.en;
  box.innerHTML=f[2].map(function(t,i){return '<div class="fr"><div><small>'+FR_ES[i]+'</small><b lang="'+f[1]+'"'+(sel.value==="ar"?' dir="rtl"':'')+'>'+t+'</b></div><button class="btn chico" data-fr="'+i+'">Oír</button></div>'}).join("");
  box.querySelectorAll("[data-fr]").forEach(function(b){b.addEventListener("click",function(){oirFrase(f[2][+b.dataset.fr],f[1])})})}
+var ruta=[{t:"abrir SOSistem"}],ultimaAccion="";
+function rutaAgrega(t,tipo){if(!t)return;var u=ruta[ruta.length-1];if(u&&u.t===t)return;ruta.push({t:t,tipo:tipo});if(ruta.length>12)ruta.shift()}
+function accion(t){ultimaAccion=t;rutaAgrega(t,"acc");sugerir()}
+function caraActiva(){var d=cont.children[nivel];return d?d.querySelectorAll(".cara")[cara[nivel]]:null}
+function limpiaHS(){document.querySelectorAll(".hs").forEach(function(e){e.classList.remove("hs");e.removeAttribute("data-hs");e.style.removeProperty("--hsc")})}
+function hsMarca(el,txt,color){if(!el||el.offsetParent===null)return false;el.classList.add("hs");el.setAttribute("data-hs",txt);el.style.setProperty("--hsc",color);return true}
+function sugerir(){limpiaHS();var c=caraActiva();if(!c)return;var t=CUBOS[nivel].aristas[cara[nivel]].t,q=function(s){return c.querySelector(s)},sig="",R="var(--isoR)",V="var(--isoV)",A="var(--isoA)",Z="var(--isoAz)";
+ var activo=sens.activo,ct=lee("sos_omni_ct",null),pal=lee("sos_omni_pal",{});
+ if(activo){hsMarca(document.querySelector('#vivo .b.rojo'),"Llamar",R);if(ct&&ct.t)hsMarca(document.querySelector('#vivo [data-v="smsLink"]'),"Avisar",Z);sig="Siga: 911 o Avisar si lo necesita"}
+ else if(nivel===0&&cara[0]===0){hsMarca(q(".sosBtn"),"Empiece aquí",R);hsMarca(q(".guiaGrande"),"¿Dudas?",Z);sig="Siga: toque SOS para activar"}
+ else if(t==="Llamar y avisar"){var e=q('#dirPais .btn.rojo');hsMarca(e,"Emergencias",R);sig=ultimaAccion.indexOf("país")>=0?"Siga: llame según la situación":"Siga: elija su país y la situación";if(ultimaAccion.indexOf("país")<0)hsMarca(q("#pais"),"Su país",Z)}
+ else if(t==="Señales e idiomas"){if(ultimaAccion.indexOf("idioma")>=0){hsMarca(q('[data-fr="0"]'),"Oír",V);sig="Siga: toque Oír para escuchar la frase"}else{hsMarca(q("#frIdi"),"Elija idioma",Z);sig="Siga: elija el idioma de la traducción"}}
+ else if(t==="Contactos"){if(ct&&ct.t){hsMarca(q("#ctAvisar"),"Probar aviso",V);sig="Siga: active la Terminal en el Núcleo"}else{hsMarca(q("#ctTel"),"Escriba el teléfono",Z);hsMarca(q('[data-acc="guardarCt"]'),"Guardar",V);sig="Siga: guarde un contacto"}}
+ else if(t==="Ajustes"){if(pal.w){hsMarca(q('[data-acc="probarPal"]'),"Probar",A);sig="Siga: pruebe el aviso sin llamar"}else{hsMarca(q("#palabra"),"Su palabra",Z);sig="Siga: registre su palabra clave"}}
+ else if(t==="Terminal"){hsMarca(q('[data-acc="activarPantalla"]'),"Activar",R);sig="Siga: active la pantalla"}
+ else if(t==="Hipersensor · reloj · estático"){if(lee("sos_omni_rfid",[]).length){hsMarca(document.getElementById("hiperBtn")||null,"Siguiente",V);sig="Siga: revise Mis registros"}else{hsMarca(q('[data-acc="rfLeer"]'),"Vincular sensor",Z);sig="Siga: vincule un sensor por NFC o código"}}
+ else if(t==="Sensores del celular"){hsMarca(q('[data-acc="encenderSel"]'),"Encender",V);sig="Siga: marque y encienda sensores"}
+ else{var hb=document.querySelector('.hiper [data-h="rt"]');if(cara[nivel]===5&&CUBOS[nivel+1]){hb=document.getElementById("hiperBtn");sig="Siga: entre al cubo "+(CUBOS[nivel+1].nucleo?"Núcleo":nivel+2)}else sig="Siga: ▶ siguiente tema";hsMarca(hb,"Siguiente",V)}
+ var prev="abrir SOSistem";for(var i=ruta.length-1;i>=0;i--){if(ruta[i].t!==t){prev=ruta[i].t;break}}document.getElementById("ruta1").textContent="Hizo: "+prev;
+ document.getElementById("ruta2").textContent="Está: "+(activo?"Terminal activa · ":"")+t;document.getElementById("ruta3").textContent=sig}
+function pintaRF(){var l=lee("sos_omni_rfid",[]),ul=document.getElementById("rfLista");if(!ul)return;
+ ul.innerHTML=l.length?l.map(function(x,i){return '<li>'+esc(x.tipo)+' · '+esc(x.id)+'<em>'+esc(x.via)+' · '+new Date(x.t).toLocaleDateString("es-MX")+' <button class="btn chico" data-rfq="'+i+'">Quitar</button></em></li>'}).join(""):'<li>Sin sensores vinculados todavía.<em></em></li>';
+ ul.querySelectorAll("[data-rfq]").forEach(function(b){b.addEventListener("click",function(){var l=lee("sos_omni_rfid",[]);l.splice(+b.dataset.rfq,1);guarda("sos_omni_rfid",l);pintaRF()})});
+ var e=document.getElementById("rfEstado");if(e&&!e.textContent)e.textContent=("NDEFReader" in window)?"Su navegador puede leer etiquetas NFC.":"Su navegador no lee NFC: use el código del sensor."}
+function vinculaRF(id,via){id=(id||"").trim();if(!id)return;var l=lee("sos_omni_rfid",[]),tipo=document.getElementById("rfTipo").value;
+ if(l.some(function(x){return x.id===id})){document.getElementById("rfEstado").textContent="Ese sensor ya estaba vinculado.";return}
+ l.push({id:id,tipo:tipo,via:via,t:new Date().toISOString()});guarda("sos_omni_rfid",l);document.getElementById("rfEstado").textContent=tipo+" vinculado: "+id;tono([1,0,1]);registra("Sensor vinculado ("+via+"): "+tipo+" "+id);pintaRF();accion("Vinculó un sensor")}
+function leeNFC(){var e=document.getElementById("rfEstado");if(!("NDEFReader" in window)){e.textContent="Este celular o navegador no permite leer NFC. Escriba el código impreso en el sensor.";document.getElementById("rfCod").focus();return}
+ try{var r=new NDEFReader();e.textContent="Acerque la etiqueta del sensor a la parte trasera del celular…";
+  r.scan().then(function(){r.onreading=function(ev){var txt="";try{(ev.message.records||[]).forEach(function(rc){if(rc.recordType==="text"){txt=new TextDecoder(rc.encoding||"utf-8").decode(rc.data)}})}catch(x){}vinculaRF(txt||ev.serialNumber,"NFC")};r.onreadingerror=function(){e.textContent="No se pudo leer la etiqueta. Intente de nuevo o escriba el código."}}).catch(function(err){e.textContent="Permiso de NFC negado o no disponible. Escriba el código del sensor."})}catch(x){e.textContent="No se pudo iniciar la lectura NFC."}}
 var toques=[];
 function sosToque(){var t=Date.now();toques.push(t);toques=toques.filter(function(x){return t-x<1500});
  if(!sens.activo){toques=[];encender(["voz","sismo","giro","brujula","gps"],"SOS Terminal activado");return}
