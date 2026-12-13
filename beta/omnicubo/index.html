@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--beige:#E9DFCB;--beige2:#F4EEE2;--concha:#FAF6EE;--tinta:#2B2E31;--tinta2:#4A4F55;--industrial:#5B6168;--gris:#8A9097;
+:root{--beige:#E9DFCB;--beige2:#F4EEE2;--concha:#FAF6EE;--tinta:#2B2E31;--tinta2:#4A4F55;--industrial:#5B6168;--gris:#666C73;
  --azul:#1F4E6B;--azul2:#2F6A8E;--verde:#2E7D52;--amarillo:#C99A12;--rojo:#B71C1C;--naranja:#D2600F;--linea:rgba(31,78,107,.55);--w:100vw;--h:100vh}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--beige);color:var(--tinta);
@@ -507,7 +507,7 @@ function construir(){
 function pos(i){var c=cont.children[i]&&cont.children[i].firstChild;if(!c)return;var k=cara[i],lado=(k>=4)?innerHeight:innerWidth;c.style.transform="translateZ("+(-lado/2)+"px) "+ROT[k]}
 function nombreCubo(i){return CUBOS[i].nucleo?"Núcleo":"Cubo "+(i+1)}
 function marcaActiva(){
- Array.prototype.forEach.call(cont.children,function(d,i){d.querySelectorAll(".cara").forEach(function(s,k){var a=(i===nivel&&k===cara[i]);s.classList.toggle("activa",a);s.setAttribute("aria-hidden",a?"false":"true")})});
+ Array.prototype.forEach.call(cont.children,function(d,i){d.querySelectorAll(".cara").forEach(function(s,k){var a=(i===nivel&&k===cara[i]);s.classList.toggle("activa",a);s.setAttribute("aria-hidden",a?"false":"true");s.inert=!a})});
  var cb=CUBOS[nivel];
  document.getElementById("donde").innerHTML='<b>'+esc(nombreCubo(nivel))+(cb.nucleo?"":" · "+esc(cb.nombre))+'</b> · Arista '+(cara[nivel]+1)+' de 6 · '+esc(cb.aristas[cara[nivel]].t);
  document.getElementById("hiperNum").textContent=cb.nucleo?"N":String(nivel+1);
