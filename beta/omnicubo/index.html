@@ -137,6 +137,13 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
 .pie{margin-top:24px;padding-top:12px;border-top:1px solid rgba(91,97,104,.3);color:var(--gris);font-size:14px}
 .pie p{text-align:left;margin:4px 0}
 .flash{position:fixed;inset:0;z-index:40;background:#FFF2C4;opacity:0;pointer-events:none}
+/* pantallas de reloj (≤ 300 px): solo lo esencial, funciona aun sin JavaScript */
+.reloj{display:none}
+@media (max-width:300px){.barra,.donde,.vivo,.marco,.agua,.hiper,#niveles{display:none!important}
+ .reloj{display:flex;flex-direction:column;gap:8px;padding:10px;min-height:100%;justify-content:center;text-align:center;background:var(--beige)}
+ .reloj b{font-size:17px}.reloj small{font-size:10px;color:var(--tinta2)}
+ .rb{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px}
+ .rb.rojo{background:var(--rojo);color:#FFF6F2;border:2px solid #7F1010}.rb.azul{background:var(--azul);color:#F4EEE2;border:2px solid #123447}.rb.gris{background:var(--concha);color:var(--tinta);border:2px solid var(--tinta)}}
 /* panel en vivo de la Terminal: visible en todas las aristas mientras está activa */
 .vivo{position:fixed;z-index:31;left:50%;transform:translateX(-50%);top:calc(54px + env(safe-area-inset-top));display:none;align-items:center;gap:8px;
  padding:6px 8px 6px 12px;border-radius:16px;background:var(--concha);border:2.5px solid var(--rojo);box-shadow:0 6px 18px rgba(43,46,49,.18);max-width:calc(100vw - 12px)}
@@ -154,6 +161,7 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
 .vivo .msg{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;max-width:92vw;text-align:center;font-size:13.5px;font-weight:700;
  background:var(--tinta);color:var(--concha);border-radius:10px;padding:5px 10px;display:none;white-space:normal;width:max-content}
 .vivo .msg.ver{display:block}
+@media (max-width:540px){.vivo .cr{display:none}}
 @media (max-width:440px){.vivo .r2,.vivo .luz{display:none}.vivo{gap:6px;padding-left:10px}}
 
 /* las aristas del cubo en perspectiva (siempre: está dentro de un cubo) */
@@ -217,6 +225,7 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
  <span class="pt" aria-hidden="true"></span><span class="t" id="vivoT">00:00</span>
  <span class="r"><span data-v="db">—</span> dB</span><span class="r r2">Vib. <span data-v="ac">—</span></span>
  <a class="b rojo" href="tel:911" aria-label="Llamar al 911">911</a>
+ <a class="b cr" href="tel:+526461759090" aria-label="Llamar a Cruz Roja Ensenada">Cruz Roja</a>
  <a class="b azul" data-v="smsLink" href="sms:?&amp;body=S.O.S.%20Necesito%20ayuda." aria-label="Enviar mensaje de auxilio a mi contacto">Avisar</a>
  <button class="b luz" data-acc="luz" aria-label="Luz SOS en la pantalla">Luz</button>
  <span class="msg" id="vivoMsg"></span>
@@ -238,6 +247,13 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
  <span class="ayuda" id="hiperAyuda">Toque para entrar · arrastre para mover</span>
 </div>
 <div class="flash" id="flash"></div>
+<div class="reloj" aria-label="SOSistem en reloj">
+ <b><span class="sos">SOS</span>istem</b>
+ <a class="rb rojo" href="tel:911">Llamar al 911</a>
+ <a class="rb gris" href="tel:+526461759090">Cruz Roja</a>
+ <a class="rb azul" href="sms:?&amp;body=S.O.S.%20Necesito%20ayuda.">Mensaje S.O.S.</a>
+ <small>Versión de reloj · © 2026 V. H. Ramírez Salgado</small>
+</div>
 <script>
 (function(){
 "use strict";
@@ -263,7 +279,10 @@ var CUBOS=[
   '<div class="medidor" data-m="voz"><i></i></div><p class="nota" data-v="db2">Active SOS Terminal para ver el nivel de sonido.</p>'},
  {t:"Llamar y avisar",h:'<div class="codigo"><span class="m">—·—· ·— ·—·· ·—··</span></div><h2>Llamar y avisar</h2>'+
   '<p class="lead">Llame al 911 o mande un mensaje a un familiar con un toque. Sus contactos se guardan en el Núcleo, solo en su equipo.</p>'+
-  '<div class="acciones"><a class="btn rojo" href="tel:911">Llamar al 911</a><a class="btn prim" data-v="smsLink" href="sms:?&body=S.O.S.%20Necesito%20ayuda.">Mensaje a un familiar</a></div>'},
+  '<div class="acciones"><a class="btn rojo" href="tel:911">Llamar al 911</a><a class="btn" href="tel:+526461759090">Cruz Roja Ensenada</a><a class="btn prim" data-v="smsLink" href="sms:?&body=S.O.S.%20Necesito%20ayuda.">Mensaje a un familiar</a></div>'+
+  '<p class="nota">Cruz Roja Mexicana, delegación Ensenada: (646) 175 9090. Fuera de Ensenada, llame al 911.</p>'+
+  '<p class="nota"><b>Fuga de gas o de químicos (por ejemplo, amoníaco):</b> aléjese del lugar con el viento a favor, llame al 911 y, si es una sustancia industrial o de transporte, a SETIQ, servicio de emergencias químicas de la ANIQ, 24 horas: 800 002 1400.</p>'+
+  '<div class="acciones"><a class="btn" href="tel:8000021400">SETIQ · fuga química</a></div>'},
  {t:"Señales",h:'<div class="codigo"><span class="m">··· · —— —· ·— ·—·· · ···</span></div><h2>S.O.S. en todos los códigos</h2>'+
   '<ul class="lista"><li>Morse<em class="morseG">··· ——— ···</em></li><li>Braille<em class="morseG">⠎⠕⠎</em></li><li>Banderas de señales<em>'+band()+'</em></li></ul>'+
   '<div class="acciones" style="margin-top:16px"><button class="btn chico" data-acc="oir">Oír en Morse</button><button class="btn chico" data-acc="luz">Luz SOS</button></div>'+
@@ -483,17 +502,21 @@ function encender(lista,motivo){sens.activo=true;document.body.classList.add('so
  setV("estado","Sensores encendidos. Lectura en vivo; nada se graba. Para el aviso completo al 911 y a sus contactos, use la Terminal completa.");
  registra(motivo);
  if(!reloj){t0=Date.now();reloj=setInterval(pintaReloj,1000);pintaReloj()}
- vibra(120);pideLuz();
+ tono([1,1,1]);pideLuz();
  aviso("Terminal activa. Para apagar: 3 toques seguidos en SOS Terminal.",4500);
 }
 var t0=0,reloj=null,lock=null,msgT=null,alertaT=null,ultimaAlerta=0;
 function pintaReloj(){var s=Math.floor((Date.now()-t0)/1000);document.getElementById("vivoT").textContent=("0"+Math.floor(s/60)).slice(-2)+":"+("0"+s%60).slice(-2)}
-function vibra(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+var acT=null;
+function tono(seq){try{if(lee("sos_omni_aj",{}).s)return;var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ if(!acT)acT=new AC();if(acT.state==="suspended")acT.resume();var t=acT.currentTime+.03,u=.07;
+ seq.forEach(function(d){if(!d){t+=u*2;return}var o=acT.createOscillator(),g=acT.createGain();o.type="sine";o.frequency.value=1046;o.connect(g);g.connect(acT.destination);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.008);g.gain.setValueAtTime(.05,t+d*u-.008);g.gain.linearRampToValueAtTime(0,t+d*u);o.start(t);o.stop(t+d*u+.02);t+=d*u+u})}catch(e){}}
 function pideLuz(){try{if(navigator.wakeLock&&!lock)navigator.wakeLock.request("screen").then(function(l){lock=l;l.addEventListener("release",function(){lock=null})}).catch(function(){})}catch(e){}}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&sens.activo)pideLuz()});
 function aviso(txt,ms){var m=document.getElementById("vivoMsg");m.textContent=txt;m.classList.add("ver");clearTimeout(msgT);msgT=setTimeout(function(){m.classList.remove("ver")},ms||3500)}
 function posibleEmergencia(tipo){var t=Date.now(),v=document.getElementById("vivo");v.classList.add("alerta");clearTimeout(alertaT);alertaT=setTimeout(function(){v.classList.remove("alerta")},8000);
- if(t-ultimaAlerta<10000)return;ultimaAlerta=t;vibra([300,150,300]);aviso("Posible emergencia ("+tipo+"). Toque 911 o Avisar.",8000);registra("Posible emergencia: "+tipo)}
+ if(t-ultimaAlerta<10000)return;ultimaAlerta=t;tono([1,1,1,0,3,3,3,0,1,1,1]);aviso("Posible emergencia ("+tipo+"). Toque 911 o Avisar.",8000);registra("Posible emergencia: "+tipo)}
 var movOn=false,picos=[];
 function movimiento(){if(movOn)return;movOn=true;
  var p=(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==="function")?DeviceMotionEvent.requestPermission():Promise.resolve("granted");
@@ -561,7 +584,7 @@ function apagar(){sens.activo=false;sens.on={};micOn=false;
  document.querySelectorAll(".lec").forEach(function(e){e.classList.remove("alerta")});
  setV("estado","SOS Terminal apagado.");registra("SOS Terminal apagado (3 toques)");
  clearInterval(reloj);reloj=null;clearTimeout(alertaT);document.getElementById("vivo").classList.remove("alerta");document.getElementById("vivoMsg").classList.remove("ver");
- if(lock){try{lock.release()}catch(e){}lock=null}vibra(60)}
+ if(lock){try{lock.release()}catch(e){}lock=null}tono([1])}
 var toques=[];
 function sosToque(){var t=Date.now();toques.push(t);toques=toques.filter(function(x){return t-x<1500});
  if(!sens.activo){toques=[];encender(["voz","sismo","giro","brujula","gps"],"SOS Terminal activado");return}
