@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#25282B">
+<title>SOSistem™ · Beta · Todo en un cubo</title>
+<!-- SOSistem™ Beta · propuesta «Todo en un cubo» (sosistem.com/beta/cubo/)
+     © 2026 Víctor Hugo Ramírez Salgado (VHRS), autor y titular 100 %. Asistencia-IA.
+     Sin enlace desde el sitio oficial; oculta a buscadores (noindex). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --grafito:#25282B;      /* negro no tan negro (base) */
+ --grafito2:#2F3337;
+ --industrial:#5B6168;   /* gris industrial */
+ --gris:#9AA0A6;
+ --concha:#EFE9DD;       /* blanco concha, nunca blanco puro */
+ --beige:#D9CCB4;
+ --naranja:#E8650F;      /* naranja de seguridad (ISO 7010) */
+ --azul:#1F4E6B;         /* azul mar: planos */
+ --verde:#2E8B57;        /* condición segura */
+ --amarillo:#F2C230;     /* advertencia */
+ --rojo:#C62828;         /* solo alertas */
+ --w:100vw;--h:100vh;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--grafito);color:var(--concha);
+ font:400 17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,select,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px}
+.sos{color:var(--naranja);font-weight:800}
+.marca{font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.marca i{font-style:normal}
+.marca sup{font-size:.45em;font-weight:600;color:var(--gris)}
+
+/* ---------- barra superior ---------- */
+.barra{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;
+ padding:max(10px,env(safe-area-inset-top)) clamp(12px,3vw,28px) 10px;background:linear-gradient(var(--grafito) 60%,transparent)}
+.barra .marca{font-size:24px}
+.beta{font-size:12px;font-weight:700;color:var(--grafito);background:var(--beige);padding:3px 8px;border-radius:6px}
+.esp{flex:1}
+.idioma{min-height:44px;background:var(--grafito2);color:var(--concha);border:2px solid var(--industrial);border-radius:10px;padding:0 10px;font-weight:600}
+
+/* botones «cubo sin esquinas»: cuadrados redondeados con borde marcado y relieve */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;
+ border-radius:14px;border:2.5px solid var(--concha);background:transparent;font-weight:700;font-size:17px;
+ text-decoration:none;cursor:pointer;box-shadow:0 5px 0 #15171A;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #15171A}
+.btn.prim{background:var(--naranja);border-color:#FFB27A;color:#1A1208}
+.btn.chico{min-height:44px;padding:0 14px;font-size:15px;border-width:2px}
+
+/* ---------- escenario 3D ---------- */
+.escena{position:fixed;inset:0;perspective:calc(var(--w)*2.2);perspective-origin:50% 50%}
+.cubo{position:absolute;inset:0;transform-style:preserve-3d;
+ transition:transform .95s cubic-bezier(.62,0,.22,1)}
+.cara{position:absolute;inset:0;width:var(--w);height:var(--h);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ background-color:var(--grafito);
+ background-image:linear-gradient(rgba(31,78,107,.32) 1px,transparent 1px),linear-gradient(90deg,rgba(31,78,107,.32) 1px,transparent 1px);
+ background-size:36px 36px;outline:2px solid rgba(232,101,15,.55);outline-offset:-2px;overflow:hidden}
+.c1{transform:rotateY(0deg) translateZ(calc(var(--w)/2))}
+.c2{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+.c3{transform:rotateY(180deg) translateZ(calc(var(--w)/2))}
+.c4{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.c5{transform:rotateX(90deg) translateZ(calc(var(--h)/2))}
+.c6{transform:rotateX(-90deg) translateZ(calc(var(--h)/2))}
+.cara:not(.activa) .contenido{pointer-events:none}
+.contenido{height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+ padding:calc(84px + env(safe-area-inset-top)) clamp(18px,6vw,72px) calc(120px + env(safe-area-inset-bottom))}
+.ancho{max-width:1080px;margin:0 auto}
+
+
+/* encabezado de cara: banderas + Morse del nombre */
+.codigo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--gris);font-size:15px;margin-bottom:18px}
+.codigo .m{color:var(--naranja);letter-spacing:.12em;font-weight:700}
+.band{display:inline-flex;gap:3px}
+.band svg{width:26px;height:20px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+h1{margin:0 0 18px;font-weight:900;font-size:clamp(44px,7.4vw,104px);line-height:.92;letter-spacing:-.045em}
+h2.t{margin:0 0 14px;font-weight:800;font-size:clamp(32px,5.4vw,64px);line-height:1;letter-spacing:-.03em}
+.lead{font-size:clamp(18px,2.1vw,23px);max-width:40ch;color:#E3DCCD;text-align:justify;margin:0 0 28px}
+p{text-align:justify}
+.acciones{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+
+/* ---- cara 1: SOS ---- */
+.frente{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(20px,4vw,56px);align-items:center}
+.cubito{width:min(26vw,260px);aspect-ratio:1;margin:auto;perspective:1800px}
+.cubito .g{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:gira 14s linear infinite}
+.cubito .f{position:absolute;inset:0;border-radius:10%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ background:linear-gradient(145deg,#F07A2B,#C8550B);border:3px solid #FFB27A;color:#1A1208;font-weight:800;backface-visibility:hidden}
+.cubito .f b{font-size:clamp(20px,3vw,34px)}.cubito .f span{font-size:clamp(14px,1.8vw,20px);letter-spacing:.1em}
+.cubito .a{transform:translateZ(calc(min(26vw,260px)/2))}
+.cubito .b{transform:rotateY(90deg) translateZ(calc(min(26vw,260px)/2))}
+.cubito .c{transform:rotateY(180deg) translateZ(calc(min(26vw,260px)/2))}
+.cubito .d{transform:rotateY(-90deg) translateZ(calc(min(26vw,260px)/2))}
+@keyframes gira{to{transform:rotateX(-14deg) rotateY(360deg)}}
+.cinta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;padding:16px 18px;border:2px solid var(--industrial);border-radius:16px;background:rgba(37,40,43,.85)}
+.cinta .bloque{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--gris)}
+.cinta .grande{font-size:26px;color:var(--concha);letter-spacing:.1em;line-height:1}
+.cinta .grande.n{color:var(--naranja)}
+.punto{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--naranja);margin:0 3px}
+.raya{display:inline-block;width:34px;height:12px;border-radius:6px;background:var(--naranja);margin:0 3px}
+.luz{animation:luz .2s}
+@keyframes luz{from{filter:brightness(2.2)}}
+
+/* ---- cara 2: cómo funciona ---- */
+.eventos{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 22px}
+.eventos .btn{min-height:46px}
+.eventos .btn[aria-pressed="true"]{background:var(--concha);color:var(--grafito);border-color:var(--concha)}
+.funciona{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);align-items:start}
+.plano{width:100%;height:auto;border:2px solid var(--azul);border-radius:16px;background:rgba(31,78,107,.14)}
+.plano .sala{fill:rgba(31,78,107,.25);stroke:#5C8FB0;stroke-width:2}
+.plano .sala.alerta{fill:rgba(198,40,40,.45);stroke:#FF8A80}
+.plano text{fill:var(--concha);font:600 15px Inter,sans-serif}
+.plano .sensor{fill:var(--naranja)}
+.pasos{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:p}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;
+ padding:14px 16px;border-left:4px solid var(--industrial);background:rgba(47,51,55,.85);border-radius:0 14px 14px 0}
+.pasos li::before{content:counter(p);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;
+ background:var(--concha);color:var(--grafito);font-weight:900;font-size:20px}
+.pasos li.fin{border-left-color:var(--rojo)}
+.pasos b{display:block;font-size:18px}.pasos span{color:#D3CBBB;font-size:15.5px}
+
+/* ---- cara 3: sensores ---- */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px)}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(154,160,166,.35);font-size:17px}
+.lista li em{font-style:normal;color:var(--gris);font-size:14.5px;margin-left:auto;text-align:right}
+.tipo{display:inline-block;font-weight:800;font-size:15px;padding:4px 10px;border-radius:8px;margin-bottom:6px}
+.tipo.fis{background:var(--verde);color:#F1FFF6}.tipo.cal{background:var(--amarillo);color:#2A2205}
+.formula{margin-top:30px;padding:20px;border:2px dashed var(--naranja);border-radius:16px;font-size:clamp(20px,3vw,32px);font-weight:800;text-align:center}
+.formula small{display:block;font-size:15px;font-weight:500;color:#D3CBBB;margin-top:8px}
+
+/* ---- cara 4: para quién ---- */
+.campos{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(18px,3vw,44px)}
+.campo{display:grid;grid-template-columns:62px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid rgba(154,160,166,.35)}
+.icono{width:56px;height:56px;border-radius:14px;border:3px solid var(--concha);display:flex;align-items:center;justify-content:center;background:var(--verde)}
+.icono svg{width:32px;height:32px;fill:none;stroke:var(--concha);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.campo h3{margin:2px 0 4px;font-size:19px}.campo p{margin:0;color:#D3CBBB;font-size:15.5px}
+
+/* ---- cara 5: evidencia ---- */
+.cifra{font-weight:900;font-size:clamp(64px,12vw,150px);line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.meta{margin:18px 0 8px;height:22px;border-radius:11px;background:var(--grafito2);border:2px solid var(--industrial);overflow:hidden}
+.meta i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--naranja) 0 12px,#F2873F 12px 24px)}
+.reg{margin-top:28px}
+.reg li{font-size:16.5px}
+
+/* ---- cara 6: privacidad ---- */
+.sin{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 26px}
+.sin span{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;border:2px solid var(--verde);font-weight:700}
+.sin svg{width:20px;height:20px;stroke:var(--verde);stroke-width:3;fill:none}
+.pie{margin-top:36px;padding-top:18px;border-top:1px solid rgba(154,160,166,.35);color:var(--gris);font-size:14px}
+.pie p{margin:4px 0;text-align:left}
+
+/* ---------- vista del cubo completo ---------- */
+.escena{transition:opacity .45s,filter .45s}
+.vista .escena{opacity:.12;filter:blur(3px);pointer-events:none}
+.mini{--s:min(52vw,52vh,420px);position:fixed;z-index:15;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+ opacity:0;pointer-events:none;transition:opacity .45s}
+.vista .mini{opacity:1;pointer-events:auto}
+.mini .esc{--s:min(52vw,52vh,420px);width:var(--s);height:var(--s);perspective:calc(var(--s)*4)}
+.mini .g{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-30deg)}
+.mini .f{position:absolute;inset:0;border-radius:6%;border:3px solid #FFB27A;background:linear-gradient(145deg,#F07A2B,#C8550B);
+ color:#1A1208;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;text-align:center;padding:8%;
+ backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mini .f b{font-weight:900;font-size:calc(var(--s)*.11);line-height:1}
+.mini .f span{font-weight:700;font-size:calc(var(--s)*.06);letter-spacing:.08em}
+.mini .f small{font-weight:800;font-size:calc(var(--s)*.05);opacity:.75}
+.mini .f1{transform:translateZ(calc(var(--s)/2))}.mini .f2{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.mini .f3{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}.mini .f4{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.mini .f5{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.mini .f6{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.mini p{margin:calc(var(--s,200px)*.25) 0 0;color:var(--beige);font-weight:600;text-align:center}
+
+/* ---------- dock de caras ---------- */
+.dock{position:fixed;z-index:20;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);
+ display:flex;gap:8px;padding:8px;border-radius:20px;background:rgba(37,40,43,.92);border:2px solid var(--industrial);
+ max-width:calc(100vw - 16px);overflow-x:auto}
+.dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:64px;min-height:58px;padding:4px 8px;
+ border-radius:14px;border:2px solid var(--industrial);background:var(--grafito2);cursor:pointer;font-size:12px;font-weight:700;color:var(--beige)}
+.dock button b{font-size:17px;color:var(--concha)}
+.dock button[aria-current="true"]{background:var(--naranja);border-color:#FFB27A;color:#1A1208}
+.dock button[aria-current="true"] b{color:#1A1208}
+.dock .ver{border-style:dashed}
+
+@media (max-width:820px){
+ .frente,.funciona,.dos,.campos{grid-template-columns:1fr}
+ .cubito{width:min(40vw,160px);order:-1;margin:0 0 6px}
+ .contenido p,.campo p{text-align:left}
+ .cubito .a{transform:translateZ(calc(min(40vw,160px)/2))}
+ .cubito .b{transform:rotateY(90deg) translateZ(calc(min(40vw,160px)/2))}
+ .cubito .c{transform:rotateY(180deg) translateZ(calc(min(40vw,160px)/2))}
+ .cubito .d{transform:rotateY(-90deg) translateZ(calc(min(40vw,160px)/2))}
+ .barra .marca{font-size:20px}
+ .dock{gap:5px;padding:6px}.dock button{min-width:46px;min-height:52px;padding:3px 4px;font-size:10px}.dock button b{font-size:15px}
+ .lead{text-align:left}
+}
+@media (max-width:300px){ /* reloj */
+ .dock button span{display:none}.barra .beta,.idioma{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ .cubo{transition:none}.cubito .g{animation:none;transform:rotateY(-25deg) rotateX(-12deg)}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="fS" viewBox="0 0 30 22"><rect width="30" height="22" fill="#F4F1E8"/><rect x="10" y="7" width="10" height="8" fill="#1B3F8F"/></symbol>
+  <symbol id="fO" viewBox="0 0 30 22"><rect width="30" height="22" fill="#F2C230"/><path d="M0 0H30V22Z" fill="#C62828"/></symbol>
+ </defs>
+</svg>
+
+<header class="barra">
+ <span class="marca" aria-label="SOSistem"><span class="sos">SOS</span><i>istem</i><sup>™</sup></span>
+ <span class="beta">BETA</span>
+ <span class="esp"></span>
+ <select class="idioma" id="idioma" aria-label="Idioma / Language">
+  <option value="es">Español</option><option value="en">English</option>
+ </select>
+</header>
+
+<main class="escena" id="escena">
+ <div class="cubo" id="cubo">
+
+  <!-- 1 · FRENTE · S.O.S. -->
+  <section class="cara c1" data-cara="1" aria-labelledby="t1">
+   <div class="contenido"><div class="ancho">
+    <div class="frente">
+     <div>
+      <div class="codigo"><span class="band"><svg><use href="#fS"/></svg><svg><use href="#fO"/></svg><svg><use href="#fS"/></svg></span><span class="m">··· ——— ···</span></div>
+      <h1 id="t1" data-t="h1">Cada segundo cuenta.</h1>
+      <p class="lead" data-t="lead1"><span class="marca"><span class="sos">SOS</span>istem™</span> detecta caídas, sismos, gases y voces de auxilio en recintos cerrados, y avisa al responsable y al 911. Sin cámaras ni grabaciones.</p>
+      <div class="acciones">
+       <a class="btn prim" href="../../sos/" data-t="activar">Activar SOS</a>
+       <a class="btn" href="../../terminal.html" data-t="probar">Probar la Terminal</a>
+      </div>
+      <div class="cinta" id="cinta">
+       <div class="bloque"><span data-t="morse">Morse</span><span class="grande" id="morseVis" aria-label="S O S en Morse"><i class="punto"></i><i class="punto"></i><i class="punto"></i>&nbsp;<i class="raya"></i><i class="raya"></i><i class="raya"></i>&nbsp;<i class="punto"></i><i class="punto"></i><i class="punto"></i></span></div>
+       <div class="bloque"><span data-t="braille">Braille</span><span class="grande">⠎⠕⠎</span></div>
+       <div class="bloque"><span data-t="banderas">Banderas de señales</span><span class="band"><svg style="width:36px;height:26px"><use href="#fS"/></svg><svg style="width:36px;height:26px"><use href="#fO"/></svg><svg style="width:36px;height:26px"><use href="#fS"/></svg></span></div>
+       <button class="btn chico" id="oir" data-t="oir">Oír en Morse</button>
+      </div>
+     </div>
+     <div class="cubito" aria-hidden="true"><div class="g">
+      <div class="f a"><b>S.O.S.</b><span>··· ——— ···</span></div>
+      <div class="f b"><b>SOSistem™</b><span>Cubo Morse©</span></div>
+      <div class="f c"><b>911</b><span>⠎⠕⠎</span></div>
+      <div class="f d"><b>Cubo Morse©</b><span>—·—· ··— —··· ———</span></div>
+     </div></div>
+    </div>
+   </div></div>
+  </section>
+
+  <!-- 2 · DERECHA · CÓMO FUNCIONA -->
+  <section class="cara c2" data-cara="2" aria-labelledby="t2">
+   <div class="contenido"><div class="ancho">
+    <div class="codigo"><span class="m">—·—· —— ··—·</span><span data-t="c2">Cara 2 de 6</span></div>
+    <h2 class="t" id="t2" data-t="n2">Cómo funciona</h2>
+    <p class="lead" data-t="lead2">Elija una emergencia y vea qué hace el sistema, paso a paso.</p>
+    <div class="eventos" role="group" aria-label="Emergencia" id="eventos">
+     <button class="btn chico" data-ev="caida" aria-pressed="true" data-t="e_caida">Caída</button>
+     <button class="btn chico" data-ev="sismo" aria-pressed="false" data-t="e_sismo">Sismo</button>
+     <button class="btn chico" data-ev="gas" aria-pressed="false" data-t="e_gas">Gas o humo</button>
+     <button class="btn chico" data-ev="voz" aria-pressed="false" data-t="e_voz">Voz de auxilio</button>
+     <button class="btn chico" data-ev="aforo" aria-pressed="false" data-t="e_aforo">Aforo excedido</button>
+    </div>
+    <div class="funciona">
+     <svg class="plano" viewBox="0 0 420 300" role="img" aria-label="Plano del recinto">
+      <rect class="sala" id="s-sanitarios" x="12" y="12" width="128" height="130" rx="8"/><text x="24" y="38" data-t="r1">Sanitarios</text>
+      <rect class="sala" id="s-cocina" x="146" y="12" width="128" height="130" rx="8"/><text x="158" y="38" data-t="r2">Cocina</text>
+      <rect class="sala" id="s-oficina" x="280" y="12" width="128" height="130" rx="8"/><text x="292" y="38" data-t="r3">Oficina</text>
+      <rect class="sala" id="s-pasillo" x="12" y="150" width="262" height="138" rx="8"/><text x="24" y="176" data-t="r4">Pasillo y entrada</text>
+      <rect class="sala" id="s-bodega" x="280" y="150" width="128" height="138" rx="8"/><text x="292" y="176" data-t="r5">Bodega</text>
+      <circle class="sensor" cx="120" cy="120" r="7"/><circle class="sensor" cx="254" cy="120" r="7"/><circle class="sensor" cx="388" cy="120" r="7"/>
+      <circle class="sensor" cx="254" cy="266" r="7"/><circle class="sensor" cx="388" cy="266" r="7"/>
+     </svg>
+     <ol class="pasos" id="pasos"></ol>
+    </div>
+   </div></div>
+  </section>
+
+  <!-- 3 · ATRÁS · SENSORES -->
+  <section class="cara c3" data-cara="3" aria-labelledby="t3">
+   <div class="contenido"><div class="ancho">
+    <div class="codigo"><span class="m">··· · —· ···</span><span data-t="c3">Cara 3 de 6</span></div>
+    <h2 class="t" id="t3" data-t="n3">Sensores</h2>
+    <p class="lead" data-t="lead3">Separamos lo que el equipo mide de lo que el sistema calcula, para que cada dato sea verificable.</p>
+    <div class="dos">
+     <div><span class="tipo fis" data-t="fis">Físicos · lo que se mide</span>
+      <ul class="lista" id="lfis"></ul></div>
+     <div><span class="tipo cal" data-t="cal">Calculados · lo que se deduce</span>
+      <ul class="lista" id="lcal"></ul></div>
+    </div>
+    <div class="formula">A + B + C + D<small data-t="formula">A: Hipersensor del lugar · B: app SOSistem · C: su propio equipo (celular, tableta, TV) · D: otro celular enlazado. Juntos suman más sensores en cada recinto.</small></div>
+   </div></div>
+  </section>
+
+  <!-- 4 · IZQUIERDA · PARA QUIÉN -->
+  <section class="cara c4" data-cara="4" aria-labelledby="t4">
+   <div class="contenido"><div class="ancho">
+    <div class="codigo"><span class="m">·——· ·— ·—· ·—</span><span data-t="c4">Cara 4 de 6</span></div>
+    <h2 class="t" id="t4" data-t="n4">Para quién</h2>
+    <p class="lead" data-t="lead4">Seis campos donde la prevención, la atención y la identificación a tiempo hacen la diferencia.</p>
+    <div class="campos" id="campos"></div>
+   </div></div>
+  </section>
+
+  <!-- 5 · ARRIBA · EVIDENCIA -->
+  <section class="cara c5" data-cara="5" aria-labelledby="t5">
+   <div class="contenido"><div class="ancho">
+    <div class="codigo"><span class="m">· ···— ·· —··</span><span data-t="c5">Cara 5 de 6</span></div>
+    <h2 class="t" id="t5" data-t="n5">Evidencia</h2>
+    <div class="cifra" id="cifra">155</div>
+    <p class="lead" style="margin-bottom:6px" data-t="lead5">pruebas reales guardadas automáticamente al 13 de diciembre de 2026. La meta antes de salir al mercado, verificar y certificar es llegar a 1,000.</p>
+    <div class="meta" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="155"><i id="barra" style="width:15.5%"></i></div>
+    <p style="color:var(--gris);font-size:14px;margin:0" data-t="metaTxt">15.5 % de la meta de 1,000 pruebas reales.</p>
+    <ul class="lista reg" id="reg"></ul>
+    <p style="color:#D3CBBB;font-size:15px;margin-top:22px" data-t="error">Todo sistema tiene un margen de error. Trabajamos para que sea el mínimo y lo medimos en cada prueba.</p>
+   </div></div>
+  </section>
+
+  <!-- 6 · ABAJO · PRIVACIDAD Y CONTACTO -->
+  <section class="cara c6" data-cara="6" aria-labelledby="t6">
+   <div class="contenido"><div class="ancho">
+    <div class="codigo"><span class="m">·——· ·—· ·· ···—</span><span data-t="c6">Cara 6 de 6</span></div>
+    <h2 class="t" id="t6" data-t="n6t">Privacidad y contacto</h2>
+    <p class="lead" data-t="lead6">El sistema ayuda en el momento sin vigilar a nadie.</p>
+    <div class="sin" id="sin"></div>
+    <p data-t="priv">Cada prueba se guarda primero en el propio equipo y después se envía cifrada al administrador. La ubicación se redondea a unos 110 metros. Las alertas reales se pasan al 911 al momento.</p>
+    <div class="acciones" style="margin-top:22px">
+     <a class="btn prim" href="https://wa.me/526462270490" target="_blank" rel="noopener" data-t="wa">Escribir por WhatsApp</a>
+     <a class="btn" href="../../sos/" data-t="activar">Activar SOS</a>
+    </div>
+    <div class="pie">
+     <p>© 2026 Víctor Hugo Ramírez Salgado, autor y titular. <span class="marca"><span class="sos">SOS</span>istem™</span> y Cubo Morse© son obras registradas en Safe Creative.</p>
+     <p data-t="pie2">Página Beta de revisión: no se publica en sosistem.com hasta que el autor la autorice. Ensenada, Baja California, México.</p>
+    </div>
+   </div></div>
+  </section>
+
+ </div>
+</main>
+
+<div class="mini" id="mini" aria-label="Cubo completo">
+ <div class="esc"><div class="g" id="miniG">
+  <div class="f f1" data-ir="1" role="button" tabindex="0"><small>1</small><b>S.O.S.</b><span>··· ——— ···</span></div>
+  <div class="f f2" data-ir="2" role="button" tabindex="0"><small>2</small><b data-t="n2">Cómo funciona</b><span>—·—· —— ··—·</span></div>
+  <div class="f f3" data-ir="3" role="button" tabindex="0"><small>3</small><b data-t="n3">Sensores</b><span>··· · —· ···</span></div>
+  <div class="f f4" data-ir="4" role="button" tabindex="0"><small>4</small><b data-t="n4">Para quién</b><span>·——· ·— ·—· ·—</span></div>
+  <div class="f f5" data-ir="5" role="button" tabindex="0"><small>5</small><b data-t="n5">Evidencia</b><span>· ···— ·· —··</span></div>
+  <div class="f f6" data-ir="6" role="button" tabindex="0"><small>6</small><b data-t="n6">Privacidad</b><span>·——· ·—· ·· ···—</span></div>
+ </div></div>
+ <p data-t="toca">Toque una cara del cubo para entrar</p>
+</div>
+
+<nav class="dock" aria-label="Caras del cubo" id="dock">
+ <button data-ir="1" aria-current="true"><b>S.O.S.</b><span data-t="d1">Inicio</span></button>
+ <button data-ir="2"><b>2</b><span data-t="d2">Funciona</span></button>
+ <button data-ir="3"><b>3</b><span data-t="d3">Sensores</span></button>
+ <button data-ir="4"><b>4</b><span data-t="d4">Para quién</span></button>
+ <button data-ir="5"><b>5</b><span data-t="d5">Evidencia</span></button>
+ <button data-ir="6"><b>6</b><span data-t="d6">Privacidad</span></button>
+ <button class="ver" data-ir="0"><b>⬚</b><span data-t="d0">Ver cubo</span></button>
+</nav>
+
+<script>
+(function(){
+"use strict";
+var T={
+es:{d1:"Inicio",d2:"Funciona",d3:"Sensores",d4:"Para quién",d5:"Evidencia",d6:"Privacidad",d0:"Ver cubo",
+ activar:"Activar SOS",probar:"Probar la Terminal",oir:"Oír en Morse",morse:"Morse",braille:"Braille",banderas:"Banderas de señales",
+ n2:"Cómo funciona",n3:"Sensores",n4:"Para quién",n5:"Evidencia",n6:"Privacidad",n6t:"Privacidad y contacto",
+ c2:"Cara 2 de 6",c3:"Cara 3 de 6",c4:"Cara 4 de 6",c5:"Cara 5 de 6",c6:"Cara 6 de 6",
+ lead2:"Elija una emergencia y vea qué hace el sistema, paso a paso.",
+ lead3:"Separamos lo que el equipo mide de lo que el sistema calcula, para que cada dato sea verificable.",
+ lead4:"Seis campos donde la prevención, la atención y la identificación a tiempo hacen la diferencia.",
+ lead6:"El sistema ayuda en el momento sin vigilar a nadie.",
+ e_caida:"Caída",e_sismo:"Sismo",e_gas:"Gas o humo",e_voz:"Voz de auxilio",e_aforo:"Aforo excedido",
+ r1:"Sanitarios",r2:"Cocina",r3:"Oficina",r4:"Pasillo y entrada",r5:"Bodega",
+ fis:"Físicos · lo que se mide",cal:"Calculados · lo que se deduce",
+ formula:"A: Hipersensor del lugar · B: app SOSistem · C: su propio equipo (celular, tableta, TV) · D: otro celular enlazado. Juntos suman más sensores en cada recinto.",
+ metaTxt:"15.5 % de la meta de 1,000 pruebas reales.",
+ error:"Todo sistema tiene un margen de error. Trabajamos para que sea el mínimo y lo medimos en cada prueba.",
+ priv:"Cada prueba se guarda primero en el propio equipo y después se envía cifrada al administrador. La ubicación se redondea a unos 110 metros. Las alertas reales se pasan al 911 al momento.",
+ wa:"Escribir por WhatsApp",toca:"Toque una cara del cubo para entrar",pie2:"Página Beta de revisión: no se publica en sosistem.com hasta que el autor la autorice. Ensenada, Baja California, México.",
+ h1:"Cada segundo cuenta.",
+ lead1:'<span class="marca"><span class="sos">SOS</span>istem™</span> detecta caídas, sismos, gases y voces de auxilio en recintos cerrados, y avisa al responsable y al 911. Sin cámaras ni grabaciones.',
+ lead5:"pruebas reales guardadas automáticamente al 13 de diciembre de 2026. La meta antes de salir al mercado, verificar y certificar es llegar a 1,000.",
+ pasos:{
+  caida:{sala:"sanitarios",p:[["Detecta","El radar de presencia nota a una persona en el piso de una cabina, sin cámara."],["Valida","Espera unos segundos: si la persona no se levanta ni responde, la alerta sigue."],["Avisa al responsable","La pantalla del recinto y el celular del encargado muestran «Caída en sanitarios 2»."],["Enlaza al 911","Si nadie atiende a tiempo, el sistema pasa el aviso al 911 con la ubicación del recinto."]]},
+  sismo:{sala:"pasillo",p:[["Detecta","El acelerómetro registra un movimiento fuerte y sostenido, distinto a caminar o a mover el equipo."],["Valida","Mientras tiembla, se confirma con una red sismológica oficial; una confirmación basta."],["Avisa a todos","Suena la alarma y las pantallas muestran la salida más cercana, la magnitud y el epicentro."],["Cuenta personas","El sistema estima cuántas personas siguen dentro de cada zona para apoyar a los rescatistas."]]},
+  gas:{sala:"cocina",p:[["Detecta","El sensor de gases mide gas LP, gas natural o humo por encima del promedio del lugar."],["Valida","Compara con la lectura normal de los días anteriores para descartar una falsa alarma."],["Avisa al responsable","La pantalla de la cocina indica cerrar la llave y ventilar; el encargado recibe el aviso."],["Enlaza a emergencias","Si la concentración sigue subiendo, se avisa al 911 y a bomberos."]]},
+  voz:{sala:"oficina",p:[["Detecta","El micrófono reconoce una voz de auxilio gritada («auxilio», «S.O.S.») por decibeles y patrón, sin grabar."],["Valida","La frase debe repetirse o superar el umbral de grito para evitar disparos por conversaciones."],["Avisa al responsable","El encargado ve en qué recinto se pidió ayuda y a qué hora."],["Enlaza al 911","Con la confirmación, el aviso sale al 911 y a los contactos registrados."]]},
+  aforo:{sala:"bodega",p:[["Detecta","El radar cuenta las personas que entran y salen de la zona."],["Compara","Revisa el aforo máximo configurado para ese recinto."],["Avisa","La pantalla de la entrada indica esperar y el responsable recibe el aviso de aforo excedido."],["Registra","El evento queda en la estadística para ajustar horarios y accesos."]]}
+ },
+ fisL:[["Radar de presencia (mmWave)","personas y movimiento"],["Acelerómetro","sismo, golpe, vibración"],["Gases y humo","LP, gas natural, humo"],["Oxígeno","falta de aire"],["Temperatura y humedad","calor y frío"],["Micrófono por decibeles","grito o explosión, sin grabar"]],
+ calL:[["Caída sin respuesta","postura y tiempo en el piso"],["Aforo","entradas menos salidas"],["Inventario de personas","por zona, sin identificar"],["Tiempo de estancia","minutos por recinto"],["Voz de auxilio","frase y nivel de grito"],["Tendencia del lugar","alzas y bajas contra su promedio"]],
+ camposL:[["Desastres naturales","Aviso, comunicación e información apegada a la realidad durante sismos y emergencias."],["Personas que necesitan apoyo","Niños, adultos mayores y personas con capacidades diferentes."],["Aforos grandes","Conciertos, hoteles, plazas comerciales, teatros y cines."],["Industria","Puertos, maquiladoras, bodegas industriales y comerciales."],["Autoridades","Gobiernos municipales, estatales y federales, y organismos internacionales."],["Regulación y trabajo seguro","Apoyo a la normativa nacional e internacional para proteger a trabajadores y comunidades."]],
+ regL:[["Modelo de utilidad ante el IMPI","en trámite"],["Marca SOSistem™ ante el IMPI","expediente 3741790, en trámite"],["Registros en Safe Creative","46 constancias al 2 dic 2026"],["Sitio certificado con constancia NOM-151","sosistem.com"]],
+ sinL:["Sin cámaras","Sin grabar voz","Sin imágenes","Sin texto transcrito"]
+},
+en:{d1:"Home",d2:"How",d3:"Sensors",d4:"Who for",d5:"Evidence",d6:"Privacy",d0:"See cube",
+ activar:"Activate SOS",probar:"Try the Terminal",oir:"Hear in Morse",morse:"Morse",braille:"Braille",banderas:"Signal flags",
+ n2:"How it works",n3:"Sensors",n4:"Who it's for",n5:"Evidence",n6:"Privacy",n6t:"Privacy and contact",
+ c2:"Face 2 of 6",c3:"Face 3 of 6",c4:"Face 4 of 6",c5:"Face 5 of 6",c6:"Face 6 of 6",
+ lead2:"Choose an emergency and see what the system does, step by step.",
+ lead3:"We separate what the device measures from what the system calculates, so every reading can be verified.",
+ lead4:"Six fields where timely prevention, response and identification make the difference.",
+ lead6:"The system helps in the moment without watching anyone.",
+ e_caida:"Fall",e_sismo:"Earthquake",e_gas:"Gas or smoke",e_voz:"Call for help",e_aforo:"Over capacity",
+ r1:"Restrooms",r2:"Kitchen",r3:"Office",r4:"Hall and entrance",r5:"Storage",
+ fis:"Physical · what is measured",cal:"Calculated · what is inferred",
+ formula:"A: on-site Hypersensor · B: SOSistem app · C: your own device (phone, tablet, TV) · D: another linked phone. Together they add more sensors to every space.",
+ metaTxt:"15.5 % of the 1,000 real-test goal.",
+ error:"Every system has a margin of error. We work to keep it at a minimum and measure it in every test.",
+ priv:"Each test is saved on the device first and then sent encrypted to the administrator. Location is rounded to about 110 meters. Real alerts go to 911 immediately.",
+ wa:"Message on WhatsApp",toca:"Tap a face of the cube to enter",pie2:"Beta review page: not published on sosistem.com until the author approves it. Ensenada, Baja California, Mexico.",
+ h1:"Every second counts.",
+ lead1:'<span class="marca"><span class="sos">SOS</span>istem™</span> detects falls, earthquakes, gas leaks and calls for help in enclosed spaces, and alerts the person in charge and 911. No cameras, no recordings.',
+ lead5:"real tests saved automatically as of December 13, 2026. The goal before going to market, verification and certification is 1,000.",
+ pasos:{
+  caida:{sala:"sanitarios",p:[["Detects","The presence radar notices a person on the floor of a stall, with no camera."],["Validates","It waits a few seconds: if the person doesn't get up or respond, the alert continues."],["Alerts the person in charge","The on-site screen and the manager's phone show “Fall in restroom 2”."],["Links to 911","If no one responds in time, the system sends the alert to 911 with the location."]]},
+  sismo:{sala:"pasillo",p:[["Detects","The accelerometer records strong, sustained motion, unlike walking or moving the device."],["Validates","While shaking, it is confirmed with an official seismic network; one confirmation is enough."],["Alerts everyone","The alarm sounds and screens show the nearest exit, magnitude and epicenter."],["Counts people","The system estimates how many people remain in each zone to support rescuers."]]},
+  gas:{sala:"cocina",p:[["Detects","The gas sensor reads LP gas, natural gas or smoke above the site's average."],["Validates","It compares with the normal reading of previous days to rule out a false alarm."],["Alerts the person in charge","The kitchen screen says to close the valve and ventilate; the manager is notified."],["Links to emergency services","If concentration keeps rising, 911 and firefighters are alerted."]]},
+  voz:{sala:"oficina",p:[["Detects","The microphone recognizes a shouted call for help (“help”, “S.O.S.”) by decibels and pattern, without recording."],["Validates","The phrase must repeat or pass the shout threshold to avoid triggers from conversation."],["Alerts the person in charge","The manager sees where and when help was requested."],["Links to 911","Once confirmed, the alert goes to 911 and registered contacts."]]},
+  aforo:{sala:"bodega",p:[["Detects","The radar counts people entering and leaving the zone."],["Compares","It checks the maximum capacity set for that space."],["Alerts","The entrance screen asks people to wait and the manager is notified of over-capacity."],["Records","The event is logged in the statistics to adjust schedules and access."]]}
+ },
+ fisL:[["Presence radar (mmWave)","people and motion"],["Accelerometer","earthquake, impact, vibration"],["Gases and smoke","LP, natural gas, smoke"],["Oxygen","lack of air"],["Temperature and humidity","heat and cold"],["Decibel microphone","shout or explosion, no recording"]],
+ calL:[["Fall with no response","posture and time on the floor"],["Occupancy","entries minus exits"],["People inventory","by zone, without identifying"],["Length of stay","minutes per space"],["Call for help","phrase and shout level"],["Site trend","rises and drops against its average"]],
+ camposL:[["Natural disasters","Warning, communication and accurate information during earthquakes and emergencies."],["People who need support","Children, older adults and people with different abilities."],["Large crowds","Concerts, hotels, shopping centers, theaters and cinemas."],["Industry","Ports, maquiladoras, industrial and commercial warehouses."],["Authorities","Municipal, state and federal governments, and international organizations."],["Regulation and safe work","Support for national and international standards that protect workers and communities."]],
+ regL:[["Utility model at IMPI (Mexico)","pending"],["SOSistem™ trademark at IMPI","file 3741790, pending"],["Safe Creative registrations","46 certificates as of Dec 2, 2026"],["Site certified with NOM-151 record","sosistem.com"]],
+ sinL:["No cameras","No voice recording","No images","No transcribed text"]
+}};
+var ICON=[
+ '<path d="M3 17l4-6 4 3 4-7 6 10"/><path d="M3 21h18"/>',
+ '<circle cx="12" cy="6" r="3"/><path d="M6 21v-5a6 6 0 0 1 12 0v5"/>',
+ '<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',
+ '<path d="M3 21V10l6 3V9l6 3V7l6 3v11z"/>',
+ '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>',
+ '<path d="M9 12l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/>'];
+var lang="es",cara=1,ev="caida";
+var cubo=document.getElementById("cubo"),body=document.body;
+function tam(){document.documentElement.style.setProperty("--w",innerWidth+"px");document.documentElement.style.setProperty("--h",innerHeight+"px");pos(false)}
+var ROT={1:"rotateY(0deg)",2:"rotateY(-90deg)",3:"rotateY(-180deg)",4:"rotateY(90deg)",5:"rotateX(-90deg)",6:"rotateX(90deg)"};
+var giro=0,vista=false,anim=null;
+function pos(){
+ var lado=(cara===5||cara===6)?innerHeight:innerWidth;
+ cubo.style.transform="translateZ("+(-lado/2)+"px) "+ROT[cara];
+}
+var miniG=document.getElementById("miniG");
+function miniPos(){miniG.style.transform="rotateX(-22deg) rotateY("+giro+"deg)"}
+function ir(n){
+ if(n===0){entrarVista();return}
+ vista=false;body.classList.remove("vista");cara=n;pos();
+ document.querySelectorAll(".cara").forEach(function(c){c.classList.toggle("activa",+c.dataset.cara===n);c.setAttribute("aria-hidden",+c.dataset.cara===n?"false":"true")});
+ document.querySelectorAll("#dock button").forEach(function(b){b.setAttribute("aria-current",+b.dataset.ir===n?"true":"false")});
+ try{history.replaceState(null,"","#"+n)}catch(e){}
+}
+function entrarVista(){
+ vista=true;body.classList.add("vista");
+ document.querySelectorAll("#dock button").forEach(function(b){b.setAttribute("aria-current",b.dataset.ir==="0"?"true":"false")});
+ giro=-30-[0,0,90,180,270,0,0][cara];miniPos();
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ if(anim)cancelAnimationFrame(anim);var t0=performance.now(),g0=giro;
+ (function paso(t){if(!vista){anim=null;return}giro=g0-(t-t0)*0.03;miniPos();anim=requestAnimationFrame(paso)})(t0);
+}
+document.querySelectorAll("#mini .f").forEach(function(f){f.addEventListener("click",function(){ir(+f.dataset.ir)});
+ f.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();ir(+f.dataset.ir)}})});
+document.querySelectorAll("#dock button").forEach(function(b){b.addEventListener("click",function(){ir(+b.dataset.ir)})});
+var orden=[1,2,3,4];
+addEventListener("keydown",function(e){
+ if(e.target.tagName==="SELECT")return;
+ var i=orden.indexOf(cara);
+ if(e.key==="ArrowRight")ir(orden[(i<0?0:i+1)%4]);
+ else if(e.key==="ArrowLeft")ir(orden[(i<0?0:i+3)%4]);
+ else if(e.key==="ArrowUp")ir(5);else if(e.key==="ArrowDown")ir(6);else if(e.key==="Escape")ir(0);
+});
+var x0=null,y0=null;
+addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+addEventListener("touchend",function(e){if(x0===null||vista)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+ if(Math.abs(dx)>70&&Math.abs(dy)<45){var i=orden.indexOf(cara);if(i<0)i=0;ir(orden[(dx<0?i+1:i+3)%4])}},{passive:true});
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pintaPasos(){
+ var d=T[lang].pasos[ev],ol=document.getElementById("pasos");
+ ol.innerHTML=d.p.map(function(p,i){return '<li class="'+(i===3?"fin":"")+'"><div><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div></li>'}).join("");
+ document.querySelectorAll(".plano .sala").forEach(function(s){s.classList.toggle("alerta",s.id==="s-"+d.sala)});
+}
+document.querySelectorAll("#eventos button").forEach(function(b){b.addEventListener("click",function(){
+ ev=b.dataset.ev;document.querySelectorAll("#eventos button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});pintaPasos()})});
+function lista(id,arr){document.getElementById(id).innerHTML=arr.map(function(r){return "<li>"+esc(r[0])+"<em>"+esc(r[1])+"</em></li>"}).join("")}
+function idioma(l){
+ lang=l;document.documentElement.lang=l;var t=T[l];
+ document.querySelectorAll("[data-t]").forEach(function(el){var k=el.dataset.t;if(t[k]===undefined)return;
+  if(k==="lead1")el.innerHTML=t[k];else el.textContent=t[k]});
+ lista("lfis",t.fisL);lista("lcal",t.calL);lista("reg",t.regL);
+ document.getElementById("campos").innerHTML=t.camposL.map(function(c,i){return '<div class="campo"><div class="icono"><svg viewBox="0 0 24 24">'+ICON[i]+'</svg></div><div><h3>'+esc(c[0])+'</h3><p>'+esc(c[1])+'</p></div></div>'}).join("");
+ document.getElementById("sin").innerHTML=t.sinL.map(function(s){return '<span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>'+esc(s)+'</span>'}).join("");
+ pintaPasos();try{localStorage.setItem("sos_cubo_lang",l)}catch(e){}
+}
+document.getElementById("idioma").addEventListener("change",function(e){idioma(e.target.value)});
+
+/* Morse sonoro solo al tocar «Oír en Morse» (cara de aprendizaje; regla del autor) */
+document.getElementById("oir").addEventListener("click",function(){
+ var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ac=new AC(),t=ac.currentTime+.05,u=.12;
+ var seq=[1,1,1,0,3,3,3,0,1,1,1],vis=document.querySelectorAll("#morseVis i"),k=0;
+ seq.forEach(function(s){if(s===0){t+=u*2;return}var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=660;o.connect(g);g.connect(ac.destination);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.01);g.gain.setValueAtTime(.25,t+s*u-.01);g.gain.linearRampToValueAtTime(0,t+s*u);
+  o.start(t);o.stop(t+s*u+.02);var el=vis[k++],d=(t-ac.currentTime)*1000;setTimeout(function(){el.classList.remove("luz");void el.offsetWidth;el.classList.add("luz")},d);t+=s*u+u});
+});
+
+var guardado="es";try{guardado=localStorage.getItem("sos_cubo_lang")||"es"}catch(e){}
+document.getElementById("idioma").value=guardado;idioma(guardado);
+addEventListener("resize",tam);tam();
+var ini=parseInt((location.hash||"").slice(1),10);
+if(ini>=1&&ini<=6){ir(ini)}
+else if(matchMedia("(prefers-reduced-motion: reduce)").matches){ir(1)}
+else{ cara=1;pos();entrarVista();setTimeout(function(){if(vista)ir(1)},2800) }
+})();
+</script>
+</body>
+</html>
