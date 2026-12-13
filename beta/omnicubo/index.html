@@ -190,7 +190,7 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
 .dirPais .sit b{display:block;margin-bottom:6px}
 .dirPais .sit .acciones{margin:0;flex-wrap:wrap}
 .dirPais .sit .btn{min-height:44px}
-@media (max-width:300px){.barra,.donde,.vivo,.marco,.agua,.hiper,#niveles{display:none!important}
+@media (max-width:300px){.barra,.donde,.vivo,.marco,.agua,.omni,.hiper,#niveles{display:none!important}
  .reloj{display:flex;flex-direction:column;gap:8px;padding:10px;min-height:100%;justify-content:center;text-align:center;background:var(--beige)}
  .reloj b{font-size:17px}.reloj small{font-size:10px;color:var(--tinta2)}
  .rb{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px}
@@ -232,6 +232,14 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
 .agua .esc3{--s:min(52vw,52vh);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2)}
 .agua .fc{font-size:calc(var(--s)*.09);border-width:3px}
 @keyframes gira{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+/* Omnivista: cubo tras cubo, girando en sentidos alternos, con caras como espejos tenues */
+@keyframes omniD{from{transform:rotateX(-28deg) rotateY(0)}to{transform:rotateX(-28deg) rotateY(360deg)}}
+@keyframes omniI{from{transform:rotateX(-28deg) rotateY(360deg)}to{transform:rotateX(-28deg) rotateY(0)}}
+.omni{position:fixed;z-index:13;left:50%;top:55%;width:0;height:0;pointer-events:none;opacity:.075}
+.omni .esc3{position:absolute;margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);perspective:calc(var(--s)*3.2)}
+.omni .g3{animation:omniD 38s linear infinite}.omni .esc3:nth-child(even) .g3{animation-name:omniI;animation-duration:30s}
+.omni .fc{border:1.5px solid var(--azul);background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(31,78,107,.10) 45%,rgba(255,255,255,.35) 60%,rgba(31,78,107,.06));padding:0}
+.nucleoVista .omni{opacity:.11;top:52%}
 
 /* el hipercubo: único control, se puede arrastrar */
 .hiper{position:fixed;z-index:35;display:grid;grid-template-columns:40px 92px 40px;grid-template-rows:36px 92px 36px;align-items:center;justify-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -256,7 +264,7 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
  .donde{font-size:12.5px}
 }
 @media (max-width:420px){.beta{display:none}.idioma{max-width:92px}}
-@media (prefers-reduced-motion:reduce){.cubo,.nivel{transition:none}.g3,.cw{animation:none!important}.sosActivo .sosT,.sosBtn.on,.vivo .pt,.vivo.alerta{animation:none}}
+@media (prefers-reduced-motion:reduce){.cubo,.nivel{transition:none}.g3,.cw,.omni .g3{animation:none!important}.sosActivo .sosT,.sosBtn.on,.vivo .pt,.vivo.alerta{animation:none}}
 </style>
 </head>
 <body>
@@ -284,6 +292,7 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
 </div>
 <div class="marco" id="marco" aria-hidden="true"><svg id="marcoSvg"></svg></div>
 <div id="niveles"></div>
+<div class="omni" id="omni" aria-hidden="true"></div>
 <div class="agua" id="agua" aria-hidden="true"><span class="esc3"><span class="g3" id="aguaG"></span></span></div>
 <div class="hiper" id="hiper">
  <button class="fl up" data-h="salir" aria-label="Salir al cubo exterior">▲</button>
@@ -349,7 +358,7 @@ var CUBOS=[
   '<div class="lecturas" style="grid-template-columns:1fr 1fr;max-width:250px"><div class="lec" data-l="voz"><span>Voz · dB</span><b data-v="db">—</b></div><div class="lec" data-l="sis"><span>Sismo · m/s²</span><b data-v="ac">—</b></div></div></div>'+
   '<div><h2>Cada segundo cuenta.</h2><p class="lead">'+marca+' detecta caídas, sismos, gases y voces de auxilio en recintos cerrados, y avisa al responsable y al 911, sin cámaras ni grabaciones. Al tocar SOS se encienden los sensores básicos de su celular.</p>'+
   '<div class="acciones"><a class="btn rojo" href="tel:911">Llamar al 911</a><button class="btn" data-ir="5,0">Abrir la Terminal</button></div>'+
-  '<figure class="foto demo"><video autoplay muted loop playsinline preload="metadata" poster="../../assets/video/sosistem-omnicubo-navegar-10s.jpg" aria-label="Demostración de 10 segundos: qué es SOSistem y cómo navegar el Omnicubo"><source src="../../assets/video/sosistem-omnicubo-navegar-10s.mp4" type="video/mp4"></video><figcaption>Demostración (10 s): a la izquierda, qué es '+marca+'; a la derecha, cómo se navega el cubo.</figcaption></figure>'+
+  '<figure class="foto demo"><video autoplay muted loop playsinline controls preload="metadata" poster="../../assets/video/sosistem-omnicubo-navegar-10s.jpg" aria-label="Demostración de 10 segundos: qué es SOSistem y cómo navegar el Omnicubo"><source src="../../assets/video/sosistem-omnicubo-navegar-10s.mp4" type="video/mp4"></video><figcaption>Demostración (10 s): a la izquierda, qué es '+marca+'; a la derecha, cómo se navega el cubo. Toque el altavoz del video para oír el sonido.</figcaption></figure>'+
   '<p class="nota"><b>Video promocional (1 min):</b></p>'+
   '<video controls playsinline preload="none" poster="../../assets/video/sosistem-promo-60s.jpg"><source src="../../assets/video/sosistem-promo-60s.mp4" type="video/mp4"></video>'+
   '<div class="indice" id="indice1"></div></div></div>'},
@@ -516,9 +525,14 @@ function marcaActiva(){
  document.querySelector('.hiper [data-h="entrar"]').disabled=!sig;
  document.getElementById("hiperAyuda").textContent=sig?("Toque para entrar al "+(sig.nucleo?"Núcleo":"cubo "+(nivel+2))):"Está en el Núcleo · ▲ para salir";
  if(sig){document.getElementById("aguaG").innerHTML=caras6(function(j){return sig.aristas[j].t});ag.style.display=""}else ag.style.display="none";
- dibujaMarco();
+ dibujaMarco();pintaOmni();
  if(typeof rutaAgrega==="function")setTimeout(function(){rutaAgrega(esc(cb.aristas[cara[nivel]].t),"nav");sugerir()},60);
 }
+function pintaOmni(){var o=document.getElementById("omni");if(!o)return;var total=CUBOS.length,html="",n,vm;
+ var nuc=!!CUBOS[nivel].nucleo;document.body.classList.toggle("nucleoVista",nuc);
+ if(nuc){n=total;for(var i=0;i<n;i++){vm=78-i*11;html+='<span class="esc3" style="--s:'+vm+'vmin"><span class="g3">'+caras6(function(){return ""})+'</span></span>'}}
+ else{n=total-nivel-2;for(var j=0;j<n;j++){vm=40-j*7;if(vm<8)break;html+='<span class="esc3" style="--s:'+vm+'vmin"><span class="g3">'+caras6(function(){return ""})+'</span></span>'}}
+ if(o.dataset.k!==nivel+"")o.innerHTML=html;o.dataset.k=nivel}
 function girarA(k){cara[nivel]=k;if(k<4)ultimoLado[nivel]=k;pos(nivel);marcaActiva()}
 function flecha(dir){var k=cara[nivel],base=k<4?k:ultimoLado[nivel];
  if(dir==="rt"){if(k<4)girarA((base+1)%4);else girarA(base)}
