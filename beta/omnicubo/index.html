@@ -139,6 +139,10 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
 .flash{position:fixed;inset:0;z-index:40;background:#FFF2C4;opacity:0;pointer-events:none}
 /* pantallas de reloj (≤ 300 px): solo lo esencial, funciona aun sin JavaScript */
 .reloj{display:none}
+#frIdi,#pais{max-width:none!important;min-width:220px}
+.frases{display:grid;gap:8px;margin:10px 0}
+.frases .fr{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:2px solid var(--industrial);border-radius:12px;padding:8px 10px;background:var(--concha)}
+.frases .fr small{display:block;color:var(--tinta2);font-size:13px}.frases .fr b{font-size:19px}
 .pasosSOS{max-width:270px;margin:14px 0 6px;padding:0;list-style:none;counter-reset:p;display:grid;gap:8px}
 .pasosSOS li{counter-increment:p;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;font-size:17px;line-height:1.35}
 .pasosSOS li::before{content:counter(p);display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--rojo);color:#FFF6F2;font-weight:800}
@@ -336,10 +340,12 @@ var CUBOS=[
   '<div id="dirPais" class="dirPais"></div>'+
   '<div class="acciones"><a class="btn prim" data-v="smsLink" href="sms:?&body=S.O.S.%20Necesito%20ayuda.">Mensaje a un familiar</a></div>'+
   '<p class="nota">Fuentes: números nacionales según la lista de números de emergencia de Wikipedia (consulta: 13 dic 2026); SETIQ según la Guía de Respuesta en caso de Emergencia 2024; Capitanía de Puerto según el directorio de la SEMAR. Verifique los números locales en su ciudad.</p>'},
- {t:"Señales",h:'<div class="codigo"><span class="m">··· · —— —· ·— ·—·· · ···</span></div><h2>S.O.S. en todos los códigos</h2>'+
+ {t:"Señales e idiomas",h:'<div class="codigo"><span class="m">··· · —— —· ·— ·—·· · ···</span></div><h2>S.O.S. en todos los códigos</h2>'+
   '<ul class="lista"><li>Morse<em class="morseG">··· ——— ···</em></li><li>Braille<em class="morseG">⠎⠕⠎</em></li><li>Banderas de señales<em>'+band()+'</em></li></ul>'+
   '<div class="acciones" style="margin-top:16px"><button class="btn chico" data-acc="oir">Oír en Morse</button><button class="btn chico" data-acc="luz">Luz SOS</button></div>'+
-  '<p class="nota">La luz SOS hace parpadear la pantalla en Morse para que lo encuentren de noche.</p>'},
+  '<p class="nota">La luz SOS hace parpadear la pantalla en Morse para que lo encuentren de noche.</p>'+
+  '<h3>Cómo se dice en otros idiomas</h3><p class="nota">Elija el idioma y toque «Oír» para que el celular lo diga en voz alta.</p>'+
+  '<select class="idioma" id="frIdi" aria-label="Idioma de las frases"></select><div id="frases" class="frases"></div>'},
  {t:"Qué es SOSistem",h:'<div class="codigo"><span class="m">——·— ··— · · ···</span></div><h2>Qué es '+marca+'</h2>'+
   '<p class="lead">Un sistema de alerta temprana para recintos cerrados y para las personas que los usan. Reúne los sensores del lugar, del celular y de otros equipos cercanos para mejorar la prevención, la atención y la identificación a tiempo de una emergencia.</p>'+
   '<p>Cada cubo de esta página guarda un tema. Para entrar al cubo siguiente toque el hipercubo; con sus flechas sale, entra o cambia de arista, y puede arrastrarlo a donde le acomode. El Núcleo, al fondo, guarda su Terminal y su configuración.</p>'}
@@ -447,7 +453,7 @@ function construir(){
   d.appendChild(cu);cont.appendChild(d);pos(i);
  });
  document.getElementById("indice1").innerHTML=CUBOS.slice(1).map(function(cb,j){var i=j+1;return '<button class="'+(cb.nucleo?"nu":"")+'" data-ir="'+i+',0"><b>'+(cb.nucleo?"N":i+1)+'</b>'+esc(cb.nombre)+'</button>'}).join("");
- llenaSel();pintaDir();cargaPal();pintaRegistros();cargaContacto();cargaAjustes();pintaPasos("caida");enlazar();marcaActiva();
+ llenaSel();pintaDir();cargaPal();pintaFrases();pintaRegistros();cargaContacto();cargaAjustes();pintaPasos("caida");enlazar();marcaActiva();
 }
 function pos(i){var c=cont.children[i]&&cont.children[i].firstChild;if(!c)return;var k=cara[i],lado=(k>=4)?innerHeight:innerWidth;c.style.transform="translateZ("+(-lado/2)+"px) "+ROT[k]}
 function nombreCubo(i){return CUBOS[i].nucleo?"Núcleo":"Cubo "+(i+1)}
@@ -699,6 +705,23 @@ function abrirGuia(){var m=document.getElementById("guiaMapa");
  m.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){cerrarGuia();irA(+b.dataset.cubo,0)})});
  document.getElementById("guia").classList.add("ver");setTimeout(function(){var x=document.querySelector('#guia [data-acc="cerrarGuia"]');if(x)x.focus()},50)}
 function cerrarGuia(){document.getElementById("guia").classList.remove("ver");guarda("sos_omni_guia",1)}
+var FRASES={es:["Español","es-MX"],en:["English · inglés","en-US",["Help!","I need help.","Call an ambulance.","There is a gas leak.","Call 911."]],
+ fr:["Français · francés","fr-FR",["Au secours !","J’ai besoin d’aide.","Appelez une ambulance.","Il y a une fuite de gaz.","Appelez les secours."]],
+ pt:["Português · portugués","pt-BR",["Socorro!","Preciso de ajuda.","Chame uma ambulância.","Há um vazamento de gás.","Chame a emergência."]],
+ it:["Italiano","it-IT",["Aiuto!","Ho bisogno di aiuto.","Chiamate un’ambulanza.","C’è una fuga di gas.","Chiamate i soccorsi."]],
+ de:["Deutsch · alemán","de-DE",["Hilfe!","Ich brauche Hilfe.","Rufen Sie einen Krankenwagen.","Es gibt ein Gasleck.","Rufen Sie den Notruf."]],
+ zh:["中文 · chino mandarín","zh-CN",["救命！","我需要帮助。","请叫救护车。","这里有燃气泄漏。","请拨打急救电话。"]],
+ ja:["日本語 · japonés","ja-JP",["助けて！","助けが必要です。","救急車を呼んでください。","ガス漏れがあります。","救急に電話してください。"]],
+ ko:["한국어 · coreano","ko-KR",["도와주세요!","도움이 필요해요.","구급차를 불러 주세요.","가스가 새고 있어요.","응급 번호로 전화해 주세요."]],
+ ar:["العربية · árabe","ar-SA",["النجدة!","أحتاج إلى مساعدة.","اتصلوا بالإسعاف.","هناك تسرب غاز.","اتصلوا بالطوارئ."]],
+ ru:["Русский · ruso","ru-RU",["Помогите!","Мне нужна помощь.","Вызовите скорую помощь.","Здесь утечка газа.","Позвоните в экстренную службу."]]};
+var FR_ES=["¡Auxilio!","Necesito ayuda.","Llame a una ambulancia.","Hay una fuga de gas.","Llame al 911."];
+function oirFrase(t,l){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.9;speechSynthesis.speak(u)}
+function pintaFrases(){var sel=document.getElementById("frIdi"),box=document.getElementById("frases");if(!sel||!box)return;
+ if(!sel.options.length){sel.innerHTML=Object.keys(FRASES).filter(function(k){return k!=="es"}).map(function(k){return '<option value="'+k+'">'+FRASES[k][0]+'</option>'}).join("");sel.value=lee("sos_omni_fr","en");sel.onchange=function(){guarda("sos_omni_fr",sel.value);pintaFrases()}}
+ var f=FRASES[sel.value]||FRASES.en;
+ box.innerHTML=f[2].map(function(t,i){return '<div class="fr"><div><small>'+FR_ES[i]+'</small><b lang="'+f[1]+'"'+(sel.value==="ar"?' dir="rtl"':'')+'>'+t+'</b></div><button class="btn chico" data-fr="'+i+'">Oír</button></div>'}).join("");
+ box.querySelectorAll("[data-fr]").forEach(function(b){b.addEventListener("click",function(){oirFrase(f[2][+b.dataset.fr],f[1])})})}
 var toques=[];
 function sosToque(){var t=Date.now();toques.push(t);toques=toques.filter(function(x){return t-x<1500});
  if(!sens.activo){toques=[];encender(["voz","sismo","giro","brujula","gps"],"SOS Terminal activado");return}
