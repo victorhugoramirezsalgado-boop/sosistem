@@ -139,6 +139,9 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
 .flash{position:fixed;inset:0;z-index:40;background:#FFF2C4;opacity:0;pointer-events:none}
 /* pantallas de reloj (≤ 300 px): solo lo esencial, funciona aun sin JavaScript */
 .reloj{display:none}
+.alarma{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#7F1010;color:#FFF6F2}
+.alarma.ver{display:flex}.alarma h2{font-size:clamp(28px,8vw,52px);margin:0;color:#FFF6F2}.alarma .btn:not(.claro){background:transparent;color:#FFF6F2;border-color:#FFF6F2;box-shadow:none}.alarma p{max-width:520px;margin:0}
+.alarma .btn{min-height:64px;font-size:22px;min-width:240px}.alarma .btn.claro{background:#FFF6F2;color:#7F1010;border-color:#FFF6F2;box-shadow:0 5px 0 #4A0A0A}
 .dirPais{display:grid;gap:10px;margin:12px 0}
 .dirPais .sit{border:2px solid var(--industrial);border-radius:14px;padding:10px 12px;background:var(--concha)}
 .dirPais .sit b{display:block;margin-bottom:6px}
@@ -252,6 +255,12 @@ input[type=range]{width:100%;max-width:420px;accent-color:var(--azul)}
  <span class="ayuda" id="hiperAyuda">Toque para entrar · arrastre para mover</span>
 </div>
 <div class="flash" id="flash"></div>
+<div class="alarma" id="alarma" role="alertdialog" aria-label="Emergencia activada por palabra clave">
+ <h2>EMERGENCIA</h2><p id="alarmaTxt">Se activó por la palabra clave.</p>
+ <a class="btn claro" id="alarmaTel" href="tel:911">Llamar al 911</a>
+ <a class="btn" data-v="smsLink" href="sms:?&amp;body=S.O.S.%20Necesito%20ayuda.">Mensaje con mi ubicación</a>
+ <button class="btn" data-acc="cerrarAlarma">Cancelar · fue un error</button>
+</div>
 <div class="reloj" aria-label="SOSistem en reloj">
  <b><span class="sos">SOS</span>istem</b>
  <a class="rb rojo" href="tel:911">Llamar al 911</a>
@@ -358,7 +367,14 @@ var CUBOS=[
   '<div class="acciones"><button class="btn prim" data-acc="guardarCt">Guardar contacto</button><a class="btn" id="ctAvisar" href="sms:?&body=S.O.S.%20Necesito%20ayuda.">Avisar al contacto</a></div>'},
  {t:"Ajustes",h:'<div class="codigo"><span class="m">·— ·——— ··— ··· — · ···</span></div><h2>Ajustes</h2>'+
   '<p><label for="sens"><b>Sensibilidad de escucha</b></label><br><input type="range" id="sens" min="80" max="105" step="1" value="90"><br><span class="nota" id="sensTxt">Aviso a partir de 90 dB</span></p>'+
-  '<p><label><input type="checkbox" id="silencio" style="width:22px;height:22px;accent-color:var(--naranja);vertical-align:middle"> <b>Modo silencio</b>: sin sonido, solo vibración y luz discreta</label></p>'+
+  '<p><label><input type="checkbox" id="silencio" style="width:22px;height:22px;accent-color:var(--naranja);vertical-align:middle"> <b>Modo silencio</b>: sin tonos Morse, solo luz discreta</label></p>'+
+  '<h3>Palabra clave de emergencia</h3>'+
+  '<p class="nota">Con la Terminal activa y la página abierta, si usted dice su palabra dos veces seguidas, la página intenta llamar al número de emergencias de su país y repite en voz alta, por el altavoz, un mensaje de auxilio con su ubicación.</p>'+
+  '<p><input type="text" id="palabra" placeholder="Ejemplo: girasol" aria-label="Palabra clave" autocomplete="off"></p>'+
+  '<p><input type="text" id="palMsg" placeholder="Mensaje que se dirá en voz alta" aria-label="Mensaje de auxilio"></p>'+
+  '<p><label><input type="checkbox" id="palOn" style="width:22px;height:22px;accent-color:var(--azul);vertical-align:middle"> <b>Escuchar mi palabra clave</b> cuando la Terminal esté activa</label></p>'+
+  '<div class="acciones"><button class="btn prim" data-acc="guardarPal">Guardar palabra</button><button class="btn" data-acc="probarPal">Probar el aviso (sin llamar)</button></div>'+
+  '<p class="nota" id="palEstado"></p>'+
   '<p class="nota">Los ajustes se guardan en este equipo sin clave. La licencia se pedirá al instalar el sistema en un recinto.</p>'}
 ]}];
 var CEL=[["voz","Voz de auxilio","micrófono por decibeles, sin grabar"],["sismo","Sismo","acelerómetro"],["caida","Caída","acelerómetro y tiempo sin movimiento"],["giro","Giro","giroscopio"],
@@ -392,7 +408,7 @@ function construir(){
   d.appendChild(cu);cont.appendChild(d);pos(i);
  });
  document.getElementById("indice1").innerHTML=CUBOS.slice(1).map(function(cb,j){var i=j+1;return '<button class="'+(cb.nucleo?"nu":"")+'" data-ir="'+i+',0"><b>'+(cb.nucleo?"N":i+1)+'</b>'+esc(cb.nombre)+'</button>'}).join("");
- llenaSel();pintaDir();pintaRegistros();cargaContacto();cargaAjustes();pintaPasos("caida");enlazar();marcaActiva();
+ llenaSel();pintaDir();cargaPal();pintaRegistros();cargaContacto();cargaAjustes();pintaPasos("caida");enlazar();marcaActiva();
 }
 function pos(i){var c=cont.children[i]&&cont.children[i].firstChild;if(!c)return;var k=cara[i],lado=(k>=4)?innerHeight:innerWidth;c.style.transform="translateZ("+(-lado/2)+"px) "+ROT[k]}
 function nombreCubo(i){return CUBOS[i].nucleo?"Núcleo":"Cubo "+(i+1)}
@@ -507,7 +523,7 @@ function encender(lista,motivo){sens.activo=true;document.body.classList.add('so
  setV("estado","Sensores encendidos. Lectura en vivo; nada se graba. Para el aviso completo al 911 y a sus contactos, use la Terminal completa.");
  registra(motivo);
  if(!reloj){t0=Date.now();reloj=setInterval(pintaReloj,1000);pintaReloj()}
- tono([1,1,1]);pideLuz();
+ tono([1,1,1]);pideLuz();escuchar();
  aviso("Terminal activa. Para apagar: 3 toques seguidos en SOS Terminal.",4500);
 }
 var t0=0,reloj=null,lock=null,msgT=null,alertaT=null,ultimaAlerta=0;
@@ -576,6 +592,9 @@ function enlazar(){
  document.querySelectorAll('[data-acc="encenderSel"]').forEach(function(b){b.addEventListener("click",function(){encender(selec().filter(function(x){return x.on}).map(function(x){return x.id}),"Sensores seleccionados encendidos");irA(NUCLEO,0)})});
  document.querySelectorAll('[data-acc="oir"]').forEach(function(b){b.addEventListener("click",oirMorse)});
  document.querySelectorAll('[data-acc="luz"]').forEach(function(b){b.addEventListener("click",luzSOS)});
+ document.querySelectorAll('[data-acc="guardarPal"]').forEach(function(b){b.addEventListener("click",function(){guarda("sos_omni_pal",{w:document.getElementById("palabra").value.trim(),m:document.getElementById("palMsg").value.trim(),on:document.getElementById("palOn").checked});cargaPal();b.textContent="Palabra guardada";if(sens.activo){dejarEscuchar();escuchar()}})});
+ document.querySelectorAll('[data-acc="probarPal"]').forEach(function(b){b.addEventListener("click",function(){disparar(true)})});
+ document.querySelectorAll('[data-acc="cerrarAlarma"]').forEach(function(b){b.addEventListener("click",cerrarAlarma)});
  document.querySelectorAll('[data-acc="borrarReg"]').forEach(function(b){b.addEventListener("click",function(){guarda("sos_omni_reg",[]);pintaRegistros()})});
  document.querySelectorAll('[data-acc="guardarCt"]').forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById("ctTel").value;guarda("sos_omni_ct",{n:document.getElementById("ctNom").value,t:t});actualizaSMS(t);b.textContent="Contacto guardado"})});
  document.querySelectorAll("[data-ir]").forEach(function(b){b.addEventListener("click",function(){var p=b.dataset.ir.split(",");irA(+p[0],+p[1])})});
@@ -589,7 +608,7 @@ function apagar(){sens.activo=false;sens.on={};micOn=false;
  document.querySelectorAll(".lec").forEach(function(e){e.classList.remove("alerta")});
  setV("estado","SOS Terminal apagado.");registra("SOS Terminal apagado (3 toques)");
  clearInterval(reloj);reloj=null;clearTimeout(alertaT);document.getElementById("vivo").classList.remove("alerta");document.getElementById("vivoMsg").classList.remove("ver");
- if(lock){try{lock.release()}catch(e){}lock=null}tono([1])}
+ if(lock){try{lock.release()}catch(e){}lock=null}tono([1]);dejarEscuchar()}
 var PAISES=[["MX","México","911","911","911","911"],["US","Estados Unidos","911","911","911","911"],["CA","Canadá","911","911","911","911"],
  ["BZ","Belice","911","911","911","911"],["CR","Costa Rica","911","911","911","911"],["SV","El Salvador","911","911","132","913"],["GT","Guatemala","110","110","122","110"],
  ["HN","Honduras","911","911","195","198"],["NI","Nicaragua","118","118","128","115"],["PA","Panamá","911","911","911","103"],
@@ -613,6 +632,25 @@ function pintaDir(){var sel=document.getElementById("pais"),dir=document.getElem
  dir.innerHTML=h;
  document.querySelectorAll('#vivo a[href^="tel:"].rojo,.reloj .rb.rojo').forEach(function(a){a.href="tel:"+g;a.textContent=a.classList.contains("rb")?"Llamar al "+g:g});
  document.querySelectorAll("#vivo .cr,.reloj .rb.gris").forEach(function(a){a.style.display=p[0]==="MX"?"":"none"})}
+var REC=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,oidas=[],alarmaOn=false,hablaT=null;
+function numPais(){var cod=lee("sos_omni_pais","MX"),p=PAISES.filter(function(x){return x[0]===cod})[0]||PAISES[0];return p[2]}
+function norm(t){return (t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()}
+function cargaPal(){var c=lee("sos_omni_pal",{w:"",m:"",on:false});var a=document.getElementById("palabra");if(!a)return;a.value=c.w;document.getElementById("palMsg").value=c.m;document.getElementById("palOn").checked=!!c.on;
+ document.getElementById("palEstado").textContent=REC?(c.on&&c.w?"Escucha lista: se activa al encender la Terminal.":"Escucha apagada."):"Este navegador no permite reconocer voz; use el botón SOS Terminal o el botón de emergencias."}
+function escuchar(){var c=lee("sos_omni_pal",{});if(!REC||!c.on||!c.w||rec)return;var w=norm(c.w);
+ try{rec=new REC();rec.lang="es-MX";rec.continuous=true;rec.interimResults=true;
+  rec.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++){var t=norm(e.results[i][0].transcript),n=t.split(w).length-1;if(!n)continue;var ahora=Date.now();
+   if(n>=2&&e.results[i].isFinal===false){disparar();return}
+   if(e.results[i].isFinal){for(var k=0;k<n;k++)oidas.push(ahora);oidas=oidas.filter(function(x){return ahora-x<10000});if(oidas.length>=2){oidas=[];disparar();return}}}};
+  rec.onend=function(){rec=null;if(sens.activo)setTimeout(escuchar,400)};rec.onerror=function(){};rec.start();aviso("Escuchando su palabra clave.",2500)}catch(e){rec=null}}
+function dejarEscuchar(){if(rec){var r=rec;rec=null;r.onend=null;try{r.stop()}catch(e){}}}
+function mensajeVoz(){var c=lee("sos_omni_pal",{});return (c.m||"Emergencia. Esta persona necesita ayuda. Llame al "+numPais()+".")+(sens.pos?" Ubicación: latitud "+sens.pos.split(",")[0]+", longitud "+sens.pos.split(",")[1]+".":"")}
+function hablar(){if(!window.speechSynthesis||!alarmaOn)return;var u=new SpeechSynthesisUtterance(mensajeVoz());u.lang="es-MX";u.rate=.95;u.volume=1;u.onend=function(){if(alarmaOn)hablaT=setTimeout(hablar,1500)};speechSynthesis.speak(u)}
+function disparar(prueba){if(alarmaOn)return;alarmaOn=true;var g=numPais();var a=document.getElementById("alarma"),tel=document.getElementById("alarmaTel");
+ tel.href="tel:"+g;tel.textContent="Llamar al "+g;document.getElementById("alarmaTxt").textContent=prueba?"Prueba del aviso: no se hace ninguna llamada.":"Se activó por su palabra clave. Llamando al "+g+"…";
+ a.classList.add("ver");registra(prueba?"Prueba de palabra clave":"Emergencia por palabra clave");tono([1,1,1,0,3,3,3,0,1,1,1]);hablar();
+ if(!prueba)setTimeout(function(){try{location.href="tel:"+g}catch(e){}},600)}
+function cerrarAlarma(){alarmaOn=false;clearTimeout(hablaT);try{speechSynthesis.cancel()}catch(e){}document.getElementById("alarma").classList.remove("ver")}
 var toques=[];
 function sosToque(){var t=Date.now();toques.push(t);toques=toques.filter(function(x){return t-x<1500});
  if(!sens.activo){toques=[];encender(["voz","sismo","giro","brujula","gps"],"SOS Terminal activado");return}
