@@ -94,6 +94,9 @@ video{width:100%;max-width:560px;border-radius:14px;border:2px solid var(--indus
 .indice button{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;border-radius:12px;border:2px solid var(--industrial);background:var(--concha);cursor:pointer;font-size:14px;font-weight:700;text-align:left;box-shadow:0 3px 0 var(--industrial)}
 .indice button b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:var(--azul);color:#F4EEE2;flex:none}
 .indice button.nu b{background:var(--rojo)}
+.indice .etapa,.guia .mapa .etapa{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 14px;border-radius:12px;border:2px solid #123447;background:var(--azul);color:#F4EEE2;text-decoration:none;font-weight:800;font-size:17px;box-shadow:0 4px 0 #123447}
+.indice .etapa b,.guia .mapa .etapa b{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:#F4EEE2;color:var(--azul);flex:none}.indice .etapa small,.guia .mapa .etapa small{display:block;font-size:13.5px;font-weight:600}
+.indice .etapa:active{transform:translateY(3px);box-shadow:0 1px 0 #123447}
 .lecturas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 16px}
 .lec{border:2px solid var(--industrial);border-radius:14px;padding:10px 12px;background:var(--concha)}
 .lec span{display:block;font-size:13px;color:var(--gris);font-weight:600}
@@ -363,10 +366,11 @@ var CUBOS=[
   '<div class="lecturas" style="grid-template-columns:1fr 1fr;max-width:250px"><div class="lec" data-l="voz"><span>Voz · dB</span><b data-v="db">—</b></div><div class="lec" data-l="sis"><span>Sismo · m/s²</span><b data-v="ac">—</b></div></div></div>'+
   '<div><h2>Cada segundo cuenta.</h2><p class="lead">'+marca+' detecta caídas, sismos, gases y voces de auxilio en recintos cerrados, y avisa al responsable y al 911, sin cámaras ni grabaciones. Al tocar SOS se encienden los sensores básicos de su celular.</p>'+
   '<div class="acciones"><a class="btn rojo" href="tel:911">Llamar al 911</a><button class="btn" data-ir="5,0">Abrir la Terminal</button></div>'+
+  '<div class="indice" id="indice1" style="margin-top:8px"></div>'+
   '<figure class="foto demo"><video autoplay muted loop playsinline controls preload="metadata" poster="../../assets/video/sosistem-omnicubo-navegar-10s.jpg" aria-label="Demostración de 10 segundos: qué es SOSistem y cómo navegar el Omnicubo"><source src="../../assets/video/sosistem-omnicubo-navegar-10s.mp4" type="video/mp4"></video><figcaption>Demostración (10 s): a la izquierda, qué es '+marca+'; a la derecha, cómo se navega el cubo. Toque el altavoz del video para oír el sonido.</figcaption></figure>'+
   '<p class="nota"><b>Video promocional (1 min):</b></p>'+
   '<video controls playsinline preload="none" poster="../../assets/video/sosistem-promo-60s.jpg"><source src="../../assets/video/sosistem-promo-60s.mp4" type="video/mp4"></video>'+
-  '<div class="indice" id="indice1"></div></div></div>'},
+  '</div></div>'},
  {t:"Sismo",h:'<div class="codigo"><span class="m">··· ·· ··· —— ———</span></div><h2>Sismo</h2>'+
   '<p class="lead">La alerta suena con un sismo moderado, como uno de magnitud 3.5 a 4. Caminar, correr o mover el celular en la mano no la dispara. Mientras tiembla, se confirma con una red sismológica oficial y se muestran la magnitud y el epicentro.</p>'+
   '<div class="medidor" data-m="sis"><i></i></div><p class="nota" data-v="ac2">Active SOS Terminal para ver la vibración en vivo.</p>'},
@@ -515,7 +519,7 @@ function construir(){
    s.innerHTML='<div class="contenido"><div class="ancho">'+a.h+'</div></div>';cu.appendChild(s)});
   d.appendChild(cu);cont.appendChild(d);pos(i);
  });
- document.getElementById("indice1").innerHTML=CUBOS.slice(1).map(function(cb,j){var i=j+1;return '<button class="'+(cb.nucleo?"nu":"")+'" data-ir="'+i+',0"><b>'+(cb.nucleo?"N":i+1)+'</b>'+esc(cb.nombre)+'</button>'}).join("");
+ document.getElementById("indice1").innerHTML='<a class="etapa" href="../etapa1/"><b>E1</b><span>Etapa 1 · Condominios<small>Personas, sismo, voz de auxilio, S.O.S. y ruido</small></span></a>'+CUBOS.slice(1).map(function(cb,j){var i=j+1;return '<button class="'+(cb.nucleo?"nu":"")+'" data-ir="'+i+',0"><b>'+(cb.nucleo?"N":i+1)+'</b>'+esc(cb.nombre)+'</button>'}).join("");
  llenaSel();pintaDir();cargaPal();pintaFrases();pintaRegistros();cargaContacto();cargaAjustes();pintaPasos("caida");enlazar();marcaActiva();
 }
 function pos(i){var c=cont.children[i]&&cont.children[i].firstChild;if(!c)return;var k=cara[i],lado=(k>=4)?innerHeight:innerWidth;c.style.transform="translateZ("+(-lado/2)+"px) "+ROT[k]}
@@ -778,7 +782,7 @@ function disparar(prueba){if(alarmaOn)return;alarmaOn=true;var g=numPais();var a
  if(!prueba)setTimeout(function(){try{location.href="tel:"+g}catch(e){}},600)}
 function cerrarAlarma(){alarmaOn=false;clearTimeout(hablaT);try{speechSynthesis.cancel()}catch(e){}document.getElementById("alarma").classList.remove("ver")}
 function abrirGuia(){var m=document.getElementById("guiaMapa");
- m.innerHTML=CUBOS.map(function(c,i){return '<button data-cubo="'+i+'"><b>Cubo '+(i+1)+'</b>'+esc(c.nombre||c.t||"")+'</button>'}).join("");
+ m.innerHTML='<a class="etapa" href="../etapa1/"><b>E1</b><span>Etapa 1 · Condominios<small>Personas, sismo, voz de auxilio, S.O.S. y ruido</small></span></a>'+CUBOS.map(function(c,i){return '<button data-cubo="'+i+'"><b>Cubo '+(i+1)+'</b>'+esc(c.nombre||c.t||"")+'</button>'}).join("");
  m.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){cerrarGuia();irA(+b.dataset.cubo,0)})});
  document.getElementById("guia").classList.add("ver");setTimeout(function(){var x=document.querySelector('#guia [data-acc="cerrarGuia"]');if(x)x.focus()},50)}
 function cerrarGuia(){document.getElementById("guia").classList.remove("ver");guarda("sos_omni_guia",1)}
