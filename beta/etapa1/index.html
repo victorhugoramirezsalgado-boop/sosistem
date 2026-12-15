@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#E9DFCB">
-<title>SOSistem™ · Beta · Etapa 1 · Condominios</title>
+<title>SOSistem™ · Beta · Módulo 1 · Terminal para condominios</title>
 <!-- SOSistem™ Beta · Etapa 1: terminal para condominios (sosistem.com/beta/etapa1/)
      © 2026 Víctor Hugo Ramírez Salgado (VHRS), autor y titular 100 %. Asistencia-IA.
      Sin enlace desde el sitio oficial; oculta a buscadores (noindex). -->
@@ -134,8 +134,8 @@ input[type=range]{width:100%;accent-color:var(--azul);min-height:34px}input[type
 </head>
 <body>
 <header class="barra">
- <a href="../omnicubo/" class="marca" style="text-decoration:none" aria-label="SOSistem, volver al índice"><span class="sos">SOS</span>istem<sup>™</sup></a>
- <span class="beta">BETA · ETAPA 1</span><span class="sitio" id="sitio"></span><span class="esp"></span>
+ <a href="../modulo1/" class="marca" style="text-decoration:none" aria-label="SOSistem, volver al Módulo 1"><span class="sos">SOS</span>istem<sup>™</sup></a>
+ <span class="beta">BETA · MÓDULO 1</span><span class="sitio" id="sitio"></span><span class="esp"></span>
  <div class="hora num"><b id="reloj">--:--:--</b><span id="fecha"></span></div>
  <button class="btn rojo chico" data-sos aria-label="SOS: activar la emergencia">SOS</button>
 </header>
@@ -539,7 +539,9 @@ if(PUB){document.body.classList.add("publica");luz();var recibido=0,huella="";
  if(canal)canal.onmessage=function(e){var m=e.data;if(!m||!m.cfg)return;recibido=Date.now();var camb=JSON.stringify([m.dentro,m.cfg,m.activa,m.reg[0]])!==huella;huella=JSON.stringify([m.dentro,m.cfg,m.activa,m.reg[0]]);dentro=m.dentro;cfg=m.cfg;reg=m.reg;activa=m.activa;var ant=emerg;emerg=m.emerg;if(camb)pinta();if(ant||emerg)pintaEmer();
   setV("db",m.db==null?"—":Math.round(m.db));barraM("db",m.db==null?0:(m.db-30)/80,m.db>=cfg.umb);setV("ac",m.ac==null?"—":m.ac.toFixed(2));barraM("ac",(m.ac||0)/1.5,m.ac>=cfg.sis)};
  setInterval(function(){if(recibido&&Date.now()-recibido>6000){activa=false;pinta();$("estT").textContent="Sin señal del equipo de control";$("estS").textContent="Los datos pueden no estar al día."}},3000)}
-ajustesUI();tam();pinta();pintaSit();iTr=-1;gira();tic();ir(0);
+ajustesUI();tam();pinta();pintaSit();iTr=-1;gira();tic();
+function deHash(){var h=["pantalla","personas","sismo","voz","idiomas","registro"].indexOf(location.hash.slice(1));return h<0||PUB?0:h}
+ir(deHash());addEventListener("hashchange",function(){ir(deHash())});
 })();
 </script>
 </body>

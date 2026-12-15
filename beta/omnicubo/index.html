@@ -519,7 +519,7 @@ function construir(){
    s.innerHTML='<div class="contenido"><div class="ancho">'+a.h+'</div></div>';cu.appendChild(s)});
   d.appendChild(cu);cont.appendChild(d);pos(i);
  });
- document.getElementById("indice1").innerHTML='<a class="etapa" href="../etapa1/"><b>E1</b><span>Etapa 1 · Condominios<small>Personas, sismo, voz de auxilio, S.O.S. y ruido</small></span></a>'+CUBOS.slice(1).map(function(cb,j){var i=j+1;return '<button class="'+(cb.nucleo?"nu":"")+'" data-ir="'+i+',0"><b>'+(cb.nucleo?"N":i+1)+'</b>'+esc(cb.nombre)+'</button>'}).join("");
+ document.getElementById("indice1").innerHTML='<a class="etapa" href="../modulo1/"><b>M1</b><span>Módulo 1 · Condominios<small>Personas, sismo, voz de auxilio, S.O.S. y ruido</small></span></a>'+CUBOS.slice(1).map(function(cb,j){var i=j+1;return '<button class="'+(cb.nucleo?"nu":"")+'" data-ir="'+i+',0"><b>'+(cb.nucleo?"N":i+1)+'</b>'+esc(cb.nombre)+'</button>'}).join("");
  llenaSel();pintaDir();cargaPal();pintaFrases();pintaRegistros();cargaContacto();cargaAjustes();pintaPasos("caida");enlazar();marcaActiva();
 }
 function pos(i){var c=cont.children[i]&&cont.children[i].firstChild;if(!c)return;var k=cara[i],lado=(k>=4)?innerHeight:innerWidth;c.style.transform="translateZ("+(-lado/2)+"px) "+ROT[k]}
@@ -782,7 +782,7 @@ function disparar(prueba){if(alarmaOn)return;alarmaOn=true;var g=numPais();var a
  if(!prueba)setTimeout(function(){try{location.href="tel:"+g}catch(e){}},600)}
 function cerrarAlarma(){alarmaOn=false;clearTimeout(hablaT);try{speechSynthesis.cancel()}catch(e){}document.getElementById("alarma").classList.remove("ver")}
 function abrirGuia(){var m=document.getElementById("guiaMapa");
- m.innerHTML='<a class="etapa" href="../etapa1/"><b>E1</b><span>Etapa 1 · Condominios<small>Personas, sismo, voz de auxilio, S.O.S. y ruido</small></span></a>'+CUBOS.map(function(c,i){return '<button data-cubo="'+i+'"><b>Cubo '+(i+1)+'</b>'+esc(c.nombre||c.t||"")+'</button>'}).join("");
+ m.innerHTML='<a class="etapa" href="../modulo1/"><b>M1</b><span>Módulo 1 · Condominios<small>Personas, sismo, voz de auxilio, S.O.S. y ruido</small></span></a>'+CUBOS.map(function(c,i){return '<button data-cubo="'+i+'"><b>Cubo '+(i+1)+'</b>'+esc(c.nombre||c.t||"")+'</button>'}).join("");
  m.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){cerrarGuia();irA(+b.dataset.cubo,0)})});
  document.getElementById("guia").classList.add("ver");setTimeout(function(){var x=document.querySelector('#guia [data-acc="cerrarGuia"]');if(x)x.focus()},50)}
 function cerrarGuia(){document.getElementById("guia").classList.remove("ver");guarda("sos_omni_guia",1)}
