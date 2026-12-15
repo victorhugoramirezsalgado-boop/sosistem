@@ -84,7 +84,7 @@ p{margin:0 0 14px}.lead{color:var(--tinta2);max-width:62ch}
 .giro .cod{font-size:clamp(20px,2.4vw,30px);font-weight:800;color:var(--azul);letter-spacing:.05em}
 .bande{display:inline-flex;gap:4px;flex-wrap:wrap}.bande svg{width:34px;height:26px;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
 .senas{display:flex;flex-wrap:wrap;gap:5px}.senas img{width:58px;height:58px;border-radius:9px;object-fit:cover}
-.ctl{grid-column:1/-1}
+.ctl{grid-column:1/-1}.semana{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2.5px solid var(--amarillo);background:var(--concha);border-radius:12px;padding:10px 16px}
 
 /* personas */
 .reg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
@@ -101,6 +101,9 @@ input[type=range]{width:100%;accent-color:var(--azul);min-height:34px}input[type
 .idis div{border-bottom:1px solid rgba(91,97,104,.35);padding:8px 0}.idis small{display:block;color:var(--tinta2);font-weight:600;font-size:13px}.idis b{font-size:19px}
 .pie{margin-top:22px;padding-top:12px;border-top:1px solid rgba(91,97,104,.35);font-size:13.5px;color:var(--tinta2)}.pie p{margin:0 0 6px;overflow-wrap:anywhere}
 
+.paso{border:2px solid var(--industrial);border-radius:14px;background:var(--concha);padding:14px 16px;margin-bottom:22px}.cab2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.cab2 h3{font-size:20px}.cab2 span{font-weight:700;color:var(--azul)}
+.dos2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}#pCola{border-top:2px solid var(--linea);padding-top:12px}
+.emisor{position:fixed;inset:0;z-index:55;background:var(--tinta);color:var(--concha);display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}.emisor.ver{display:flex}.emisor b{font-size:34px;line-height:1.1}.emisor p{max-width:38ch}
 /* emergencia a pantalla completa */
 .emer{position:fixed;inset:0;z-index:60;background:#8C1414;color:#FFF6F2;display:none;overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) clamp(16px,4vw,56px) calc(20px + env(safe-area-inset-bottom))}
 .emer.ver{display:flex;flex-direction:column;gap:clamp(12px,2.2vh,24px)}.emer>:first-child{margin-top:auto}.emer>:last-child{margin-bottom:auto}
@@ -139,12 +142,13 @@ input[type=range]{width:100%;accent-color:var(--azul);min-height:34px}input[type
 
 <div class="escena"><div class="cubo" id="cubo">
 <section class="cara f1" aria-label="Pantalla"><div class="pared"><div class="ancho pant">
+ <div class="semana ctl" id="semana" hidden><b>Ya pasaron siete días. Descargue la sábana de la semana.</b><button class="btn azul chico" id="semBtn">Descargar</button></div>
  <div class="estado espera" id="estado" role="status"><b id="estT">Sensores apagados</b><span id="estS">Toque «Encender terminal» para empezar.</span></div>
  <div class="dentro"><div id="aforo"></div><div><div class="et">Personas dentro</div><div class="n num" id="nDentro">0</div><div class="de num" id="nDe"></div></div></div>
  <div>
   <div class="med"><div class="cab"><span>Sonido</span><b class="num"><span data-v="db">—</span> dB</b></div><div class="esc" data-m="db"><i></i><u data-u></u></div></div>
   <div class="med"><div class="cab"><span>Movimiento del edificio</span><b class="num"><span data-v="ac">—</span> m/s²</b></div><div class="esc" data-m="ac"><i></i></div></div>
-  <div class="filas"><div class="fila"><span>Entradas hoy</span><b class="num" id="hEnt">0</b></div><div class="fila"><span>Salidas hoy</span><b class="num" id="hSal">0</b></div><div class="fila"><span>Menores y personas con apoyo dentro</span><b class="num" id="hPri">0</b></div></div>
+  <div class="filas"><div class="fila"><span>Entradas hoy</span><b class="num" id="hEnt">0</b></div><div class="fila"><span>Salidas hoy</span><b class="num" id="hSal">0</b></div><div class="fila"><span>Estancia media, estimada</span><b class="num" id="hEst">—</b></div><div class="fila"><span>Exterior</span><b class="num" id="hCli" style="font-size:18px;text-align:right">—</b></div><div class="fila"><span>Menores y personas con apoyo dentro</span><b class="num" id="hPri">0</b></div></div>
  </div>
  <div class="acciones ctl"><button class="btn verde" id="encender">Encender terminal</button><button class="btn" id="bEva">Evacuar</button><button class="btn" id="publica">Abrir pantalla pública</button><button class="btn" id="completa">Pantalla completa</button></div>
  <div class="giro" aria-hidden="true"><div><div class="idi" id="gIdi"></div><div class="pal" id="gPal"></div></div><div class="cod" id="gMor"></div><div class="cod" id="gBra"></div></div>
@@ -152,6 +156,15 @@ input[type=range]{width:100%;accent-color:var(--azul);min-height:34px}input[type
 
 <section class="cara f2" aria-label="Personas"><div class="pared"><div class="ancho">
  <h2>Entradas y salidas</h2>
+ <div class="paso"><div class="cab2"><h3>Conteo con sensores</h3><span id="pEst" role="status">Apagado</span></div>
+  <p class="nota">Ponga dos teléfonos frente a frente, uno a cada lado de la puerta y a la altura del pecho. Uno emite un tono muy agudo. El otro detecta el movimiento y el corte de la señal, y cuenta sólo si ambos coinciden.</p>
+  <div class="acciones"><button class="btn azul chico" id="pOn">Este teléfono detecta</button><button class="btn chico" id="pEm">Este teléfono emite</button></div>
+  <div class="dos2"><div class="med"><div class="cab"><span>Movimiento</span></div><div class="esc" data-m="pm"><i></i></div></div><div class="med"><div class="cab"><span>Corte de la señal</span></div><div class="esc" data-m="pc"><i></i></div></div></div>
+  <div class="campo" style="max-width:420px"><label for="pSen">Esta puerta es de</label><select id="pSen"><option value="ambos">Entrada y salida</option><option value="1">Sólo entrada</option><option value="-1">Sólo salida</option></select></div>
+  <div id="pCola" hidden><b id="pColaT"></b><div class="acciones" style="margin-top:8px"><button class="btn verde chico" data-p="1">Entró</button><button class="btn azul chico" data-p="-1">Salió</button><button class="btn chico" data-p="0">Descartar</button></div></div>
+  <p class="nota" id="pTxt" style="margin:10px 0 0">La velocidad es aproximada. Calor, estatura, volumen y sentido del paso: pendientes de conectar el sensor del acceso. Un teléfono no los mide.</p>
+ </div>
+ <h3>Registro a mano</h3>
  <label>Acceso</label><div class="ops" id="opAcc"></div>
  <label>Persona</label><div class="ops" id="opTipo"></div>
  <div class="reg"><button class="btn verde" id="bEnt">Entra<small id="sEnt"></small></button><button class="btn azul" id="bSal">Sale<small id="sSal"></small></button></div>
@@ -159,7 +172,8 @@ input[type=range]{width:100%;accent-color:var(--azul);min-height:34px}input[type
  <div class="acciones" style="margin-bottom:20px"><button class="btn chico" id="deshacer">Deshacer el último</button><button class="btn chico" id="censo">Ajustar el conteo</button></div>
  <div id="censoBox" hidden><p class="nota">Escriba cuántas personas hay dentro en este momento. El ajuste queda en el registro.</p><div id="censoCampos" class="idis"></div><div class="acciones" style="margin:14px 0 20px"><button class="btn azul chico" id="censoOk">Guardar conteo</button></div></div>
  <div class="dos"><div class="tabla"><h3>Dentro, por tipo de persona</h3><table id="tTipo"></table></div><div class="tabla"><h3>Movimientos de hoy, por acceso</h3><table id="tAcc"></table></div></div>
- <p class="nota">No se piden nombres ni se usan cámaras. En esta etapa, la persona encargada registra cada paso con un toque.</p>
+ <div class="tabla"><h3>Estancia de hoy</h3><table id="tEst"></table></div><p class="nota">Se calcula con el conteo, sin identificar a nadie. Una salida breve es una salida seguida de una entrada en menos de 15 minutos; puede tratarse de personas distintas.</p>
+ <p class="nota">No se piden nombres ni se usan cámaras. El registro a mano corrige o completa lo que cuentan los sensores.</p>
 </div></div></section>
 
 <section class="cara f3" aria-label="Sismo"><div class="pared"><div class="ancho">
@@ -198,19 +212,23 @@ input[type=range]{width:100%;accent-color:var(--azul);min-height:34px}input[type
 
 <section class="cara f6" aria-label="Registro"><div class="pared"><div class="ancho">
  <h2>Registro y datos del condominio</h2>
- <div class="acciones" style="margin-bottom:16px"><button class="btn azul chico" id="bCsv">Descargar para Excel</button><button class="btn chico" id="bBorra">Borrar registro</button></div>
+ <p class="lead">Cada segundo queda guardado con personas dentro, sonido, movimiento y sucesos, todo en una sola hoja para Excel.</p>
+ <div class="acciones" style="margin-bottom:8px;align-items:end"><div><label for="perio">Periodo</label><select id="perio"><option value="pend">Desde la última descarga</option><option value="1">Últimas 24 horas</option><option value="7">Últimos 7 días</option></select></div><button class="btn azul chico" id="bSab">Descargar la sábana</button><button class="btn chico" id="bCsv">Sólo sucesos</button><button class="btn chico" id="bBorra">Borrar registro</button></div>
+ <p class="nota" id="sabTxt" role="status"></p>
  <div class="tabla"><table id="tReg"></table></div>
  <p class="nota" id="regTxt"></p>
  <div class="dos"><div><h3>Condominio</h3><div class="campo"><label for="aNom">Nombre</label><input type="text" id="aNom" autocomplete="off"></div><div class="campo"><label for="aAfo">Aforo máximo</label><input type="number" id="aAfo" min="1" max="99999" inputmode="numeric"></div><div class="campo"><label for="aAcc">Accesos, separados por coma</label><input type="text" id="aAcc" autocomplete="off"></div></div>
  <div><h3>Aviso</h3><div class="campo"><label for="aTel">Teléfono del encargado</label><input type="tel" id="aTel" autocomplete="off"></div><div class="campo"><label><input type="checkbox" id="aSil">Modo silencio: sin sirena, sólo pantalla</label></div><p class="nota">Los datos se guardan en este equipo.</p></div></div>
  <div class="acciones"><button class="btn verde chico" id="aOk">Guardar datos</button></div>
  <div class="pie"><p>SOSistem™ complementa a los servicios de emergencia; no los sustituye. Versión de prueba en revisión.</p>
- <p><b>Referencias.</b> National Fire Protection Association. (2025). <i>NFPA 72: National fire alarm and signaling code</i>. · U.S. Geological Survey. (2026). <i>Real-time GeoJSON earthquake feeds</i>. https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php · Secretaría de Gestión Integral de Riesgos y Protección Civil. (s. f.). <i>Guía para saber qué hacer en caso de sismo</i>. https://www.proteccioncivil.cdmx.gob.mx</p>
+ <p><b>Referencias.</b> National Fire Protection Association. (2025). <i>NFPA 72: National fire alarm and signaling code</i>. · U.S. Geological Survey. (2026). <i>Real-time GeoJSON earthquake feeds</i>. https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php · Open-Meteo. (2026). <i>Weather forecast API</i>. https://open-meteo.com/ · Secretaría de Gestión Integral de Riesgos y Protección Civil. (s. f.). <i>Guía para saber qué hacer en caso de sismo</i>. https://www.proteccioncivil.cdmx.gob.mx</p>
  <p>© 2026 Víctor Hugo Ramírez Salgado, autor y titular. Ensenada, Baja California, México.</p></div>
 </div></div></section>
 </div></div>
 
 <nav class="indice" id="indice" aria-label="Índice"></nav>
+
+<div class="emisor" id="emisor"><b>Emitiendo</b><p>Deje este teléfono fijo, con la bocina hacia el otro y el volumen alto. No apague la pantalla.</p><button class="btn" id="emFin" style="color:var(--tinta)">Dejar de emitir</button></div>
 
 <div class="emer" id="emer" role="alertdialog" aria-labelledby="eTit" aria-describedby="eIns">
  <div class="arr"><span id="eLug"></span><span class="num" id="eHora"></span></div>
@@ -235,14 +253,14 @@ function hh(d){return dd(d.getHours())+":"+dd(d.getMinutes())+":"+dd(d.getSecond
 function dia(d){return d.getFullYear()+"-"+dd(d.getMonth()+1)+"-"+dd(d.getDate())}
 
 /* ---- datos ---- */
-var TIPOS=[["adulto","Residente","residentes"],["menor","Menor","menores"],["visita","Visita","visitas"],["servicio","Proveedor","proveedores"],["apoyo","Persona con apoyo","personas con apoyo"]];
-var cfg=Object.assign({nom:"Condominio",afo:120,acc:["Entrada principal","Estacionamiento"],tel:"",sil:false,umb:90,cal:0,sis:0.20,voz:true,lat:31.87,lon:-116.60},lee("cfg",{}));
-var dentro=Object.assign({adulto:0,menor:0,visita:0,servicio:0,apoyo:0},lee("dentro",{})),reg=lee("reg",[]),accSel=0,tipoSel="adulto",emerg=null,activa=false;
+var TIPOS=[["adulto","Residente","residentes"],["menor","Menor","menores"],["visita","Visita","visitas"],["servicio","Proveedor","proveedores"],["apoyo","Persona con apoyo","personas con apoyo"],["sinc","Sin clasificar","personas sin clasificar"]];
+var cfg=Object.assign({nom:"Condominio",afo:120,acc:["Entrada principal","Estacionamiento"],tel:"",sil:false,umb:90,cal:0,sis:0.20,voz:true,sen:"ambos",lat:31.87,lon:-116.60},lee("cfg",{}));
+var dentro=Object.assign({adulto:0,menor:0,visita:0,servicio:0,apoyo:0,sinc:0},lee("dentro",{})),reg=lee("reg",[]),accSel=0,tipoSel="adulto",emerg=null,activa=false;
 function total(){return TIPOS.reduce(function(s,t){return s+dentro[t[0]]},0)}
 var canal=null;try{canal=new BroadcastChannel("sos_etapa1")}catch(e){}
 function emite(){if(PUB||!canal)return;try{canal.postMessage({dentro:dentro,cfg:cfg,reg:reg.slice(0,400),emerg:emerg,activa:activa,db:ult.db,ac:ult.ac})}catch(e){}}
-var ult={db:null,ac:null};
-function anota(tipo,det,extra){var r=Object.assign({t:Date.now(),k:tipo,d:det,n:total()},extra||{});reg.unshift(r);if(reg.length>8000)reg.length=8000;
+var ult={db:null,ac:null},seg={db:null,ac:null};
+function anota(tipo,det,extra){var r=Object.assign({t:Date.now(),k:tipo,d:det,n:total()},extra||{});reg.unshift(r);if(reg.length>15000)reg.length=15000;
  if(!guarda("reg",reg))$("regTxt").textContent="Este equipo se quedó sin espacio: descargue el registro y bórrelo.";pinta();return r}
 
 /* ---- señales ---- */
@@ -308,6 +326,12 @@ function cuboAforo(p){p=Math.max(0,Math.min(1,p));var c=p>=1?"#B71C1C":p>=.9?"#C
  return '<svg viewBox="0 0 180 200" role="img" aria-label="Ocupación: '+Math.round(p*100)+' por ciento"><g fill="none" stroke="#5B6168" stroke-width="2" stroke-dasharray="4 5"><path d="M90 0V100M10 150L90 100L170 150" transform="translate(0,0)"/></g>'+
  (p>0?'<polygon points="'+[pt(10,y),pt(90,y+45),pt(90,195),pt(10,150)].join(" ")+'" fill="'+c+'" opacity=".92"/><polygon points="'+[pt(170,y),pt(90,y+45),pt(90,195),pt(170,150)].join(" ")+'" fill="'+c+'" opacity=".74"/><polygon points="'+[pt(10,y),pt(90,y-45),pt(170,y),pt(90,y+45)].join(" ")+'" fill="'+c+'" opacity=".5"/>':"")+
  '<g fill="none" stroke="#2B2E31" stroke-width="3" stroke-linejoin="round"><path d="M10 50L90 5L170 50L90 95Z"/><path d="M10 50V150L90 195L170 150V50M90 95V195"/></g></svg>'}
+function dur(ms){var m=Math.round(ms/60000);return m<60?m+" min":Math.floor(m/60)+" h "+dd(m%60)+" min"}
+/* estancia media = tiempo-persona acumulado / personas atendidas; sin identificar */
+function calcEst(){var d0=new Date();d0.setHours(0,0,0,0);d0=d0.getTime();var h=[],ini=null,i;for(i=0;i<reg.length;i++){if(reg[i].t<d0){ini=reg[i].n;break}h.unshift(reg[i])}
+ if(!h.length)return{m:null,b:0,x:0};var n=ini==null?null:ini,t=ini==null?h[0].t:d0,A=0,en=ini||0,mx=ini||0,sal=[],b=0;
+ h.forEach(function(q){if(n!=null){A+=n*(q.t-t)}else en=q.m?Math.max(0,q.n-q.m):q.n;if(q.k==="Ajuste de conteo"&&n!=null&&q.n>n)en+=q.n-n;t=q.t;n=q.n;mx=Math.max(mx,n);if(q.m>0){en++;while(sal.length&&q.t-sal[0]>900000)sal.shift();if(sal.length){sal.shift();b++}}else if(q.m<0)sal.push(q.t)});
+ A+=n*(Date.now()-t);return{m:en?A/en:null,b:b,x:mx}}
 var hoy={e:0,s:0,acc:{}};
 function calcHoy(){var d=dia(new Date());hoy={e:0,s:0,acc:{}};for(var i=0;i<reg.length;i++){var r=reg[i];if(dia(new Date(r.t))!==d)break;if(r.m){var a=hoy.acc[r.a]||(hoy.acc[r.a]={e:0,s:0});if(r.m>0){hoy.e++;a.e++}else{hoy.s++;a.s++}}}}
 function pinta(){
@@ -319,10 +343,11 @@ function pinta(){
  $("opAcc").innerHTML=cfg.acc.map(function(a,i){return '<button class="btn chico" data-a="'+i+'" aria-pressed="'+(i===accSel)+'">'+esc(a)+'</button>'}).join("");
  $("opTipo").innerHTML=TIPOS.map(function(t){return '<button class="btn chico" data-t="'+t[0]+'" aria-pressed="'+(t[0]===tipoSel)+'">'+t[1]+'</button>'}).join("");
  var tn=TIPOS.filter(function(t){return t[0]===tipoSel})[0];$("sEnt").textContent=$("sSal").textContent=tn[1]+" · "+cfg.acc[accSel];
+ var es=calcEst();$("hEst").textContent=es.m==null?"—":dur(es.m);$("tEst").innerHTML=[["Estancia media, estimada",es.m==null?"—":dur(es.m)],["Posibles salidas breves",es.b],["Máximo de personas dentro",es.x]].map(function(x){return "<tr><td>"+x[0]+'</td><td class="d"><b>'+x[1]+"</b></td></tr>"}).join("");
  $("tTipo").innerHTML=TIPOS.map(function(t){return "<tr><td>"+t[1]+'</td><td class="d"><b>'+dentro[t[0]]+"</b></td></tr>"}).join("");
  $("tAcc").innerHTML='<tr><th>Acceso</th><th class="d">Entradas</th><th class="d">Salidas</th></tr>'+cfg.acc.map(function(a){var h=hoy.acc[a]||{e:0,s:0};return "<tr><td>"+esc(a)+'</td><td class="d">'+h.e+'</td><td class="d">'+h.s+"</td></tr>"}).join("");
  $("tReg").innerHTML='<tr><th>Fecha y hora</th><th>Suceso</th><th>Detalle</th><th class="d">Dentro</th></tr>'+(reg.length?reg.slice(0,40).map(function(r){var d=new Date(r.t);return '<tr><td style="white-space:nowrap">'+dia(d)+" "+hh(d)+"</td><td>"+(r.e?"<b>":"")+esc(r.k)+(r.e?"</b>":"")+"</td><td>"+esc(r.d||"")+'</td><td class="d">'+r.n+"</td></tr>"}).join(""):'<tr><td colspan="4">Todavía no hay movimientos. El primero aparece al registrar una entrada.</td></tr>');
- $("regTxt").textContent=reg.length>40?"Se muestran los 40 más recientes de "+reg.length+". El archivo los trae todos.":"";
+ $("regTxt").textContent=reg.length>40?"Se muestran los 40 más recientes de "+reg.length+". El archivo los trae todos.":"";if(reg.length>13000)$("regTxt").textContent="El registro está casi lleno ("+reg.length+" de 15000). Descargue la sábana para no perder los más antiguos.";
  emite();
 }
 function ajustesUI(){document.querySelectorAll(".uTxt").forEach(function(x){x.textContent=cfg.umb});document.querySelectorAll(".aTxt").forEach(function(x){x.textContent=Math.max(60,cfg.umb-15)});document.querySelectorAll("[data-u]").forEach(function(x){x.style.left=((cfg.umb-30)/80*100)+"%"});
@@ -347,7 +372,7 @@ $("censoOk").onclick=function(){TIPOS.forEach(function(t){dentro[t[0]]=Math.max(
 /* ---- sensores ---- */
 function encender(){if(activa){apagar();return}audio();activa=true;$("encender").textContent="Apagar terminal";$("encender").className="btn";anota("Terminal encendida","");movimiento();micro();escucha();luz()}
 var stream=null,acM=null,lock=null;
-function apagar(){activa=false;$("encender").textContent="Encender terminal";$("encender").className="btn verde";if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}if(acM){try{acM.close()}catch(e){}acM=null}
+function apagar(){activa=false;$("encender").textContent="Encender terminal";$("encender").className="btn verde";if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}fuente=null;if(acM){try{acM.close()}catch(e){}acM=null}
  if(rec){var r=rec;rec=null;r.onend=null;try{r.stop()}catch(e){}}if(lock){try{lock.release()}catch(e){}lock=null}ult={db:null,ac:null};setV("db","—");setV("ac","—");barraM("db",0,false);barraM("ac",0,false);
  $("sisTxt").textContent="Encienda la terminal para leer el acelerómetro.";$("vozTxt").textContent="Encienda la terminal para escuchar.";anota("Terminal apagada","")}
 function luz(){try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(l){lock=l}).catch(function(){})}catch(e){}}
@@ -364,17 +389,18 @@ function acel(e){if(!activa)return;var g=e.accelerationIncludingGravity;if(!g||g
  var k=Math.min(1,dt/1.5);["x","y","z"].forEach(function(c){if(t-ini<1500&&!base.l)base[c]=g[c];base[c]+=(g[c]-base[c])*k});base.l=1;
  var v=Math.hypot(g.x-base.x,g.y-base.y,g.z-base.z),rr=e.rotationRate||{},rot=Math.max(Math.abs(rr.alpha||0),Math.abs(rr.beta||0),Math.abs(rr.gamma||0));
  var listo=t-ini>10000,mano=rot>8;if(v>=cfg.sis&&!mano){baja=t;if(!desde){desde=t;pico=0}pico=Math.max(pico,v)}else if(mano||t-baja>700)desde=0;
- ult.ac=v;if(t-ultPin>120){ultPin=t;setV("ac",v.toFixed(2));barraM("ac",v/1.5,v>=cfg.sis&&!mano);
+ ult.ac=v;if(!mano&&v>(seg.ac||0))seg.ac=v;if(t-ultPin>120){ultPin=t;setV("ac",v.toFixed(2));barraM("ac",v/1.5,v>=cfg.sis&&!mano);
   $("sisTxt").textContent=!listo?"Ajustando: deje el equipo quieto "+Math.ceil((10000-(t-ini))/1000)+" s.":mano?"El equipo se está moviendo en la mano: no cuenta como sismo.":desde?"Movimiento sostenido…":"Quieto. Vigilando."}
  if(listo&&desde&&t-desde>=3000){desde=0;emergencia("sismo","Movimiento de hasta "+pico.toFixed(2)+" m/s², sostenido 3 s")}}
 
-var picos=[],fuerteT=0,tonoT=0,tonoU=0,pinDb=0;
+var fuente=null,pasoOn=false,picos=[],fuerteT=0,tonoT=0,tonoU=0,pinDb=0;
 function micro(){if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){$("vozTxt").textContent="Este navegador no permite usar el micrófono.";return}
  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(st){if(!activa){st.getTracks().forEach(function(t){t.stop()});return}
-  stream=st;acM=new (window.AudioContext||window.webkitAudioContext)();if(acM.state==="suspended")acM.resume();var an=acM.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;acM.createMediaStreamSource(st).connect(an);
+  stream=st;acM=new (window.AudioContext||window.webkitAudioContext)();if(acM.state==="suspended")acM.resume();var an=acM.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;var mf=acM.createMediaStreamSource(st),lp=acM.createBiquadFilter(),lp2=acM.createBiquadFilter();lp.type=lp2.type="lowpass";lp.frequency.value=lp2.frequency.value=9000;mf.connect(lp);lp.connect(lp2);lp2.connect(an);fuente=mf;if(pasoOn)pasoInicia();
   var b=new Float32Array(an.fftSize),f=new Float32Array(an.frequencyBinCount),hz=acM.sampleRate/an.fftSize,ct=acM,ant=Date.now();$("vozTxt").textContent="Escuchando el nivel de sonido. Nada se graba.";
   var iv=setInterval(function(){if(!activa||acM!==ct){clearInterval(iv);return}
    an.getFloatTimeDomainData(b);var s=0,i;for(i=0;i<b.length;i++)s+=b[i]*b[i];var db=Math.max(30,Math.min(110,20*Math.log10(Math.sqrt(s/b.length)+1e-8)+100+cfg.cal)),t=Date.now(),paso=Math.min(200,t-ant);ant=t;ult.db=db;
+   if(db>(seg.db||0))seg.db=db;
    if(t-pinDb>150){pinDb=t;setV("db",Math.round(db));barraM("db",(db-30)/80,db>=cfg.umb);}
    if(sonando||emerg)return;
    an.getFloatFrequencyData(f);var a=Math.round(500/hz),z=Math.min(f.length,Math.round(4500/hz)),mx=-200,im=0,me=0;for(i=a;i<z;i++){me+=f[i];if(f[i]>mx){mx=f[i];im=i}}me/=(z-a);
@@ -402,9 +428,67 @@ function red(){return fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/s
 function txtQ(q){var d=new Date(q.t);return "Magnitud "+(q.m==null?"sin dato":q.m.toFixed(1))+" · "+q.l+" · a "+q.k+" km · "+dia(d)+" "+hh(d)+(q.h!=null?" · profundidad "+Math.round(q.h)+" km":"")+(q.ts?" · con boletín de tsunami: consulte a la autoridad":"")}
 function consulta(){$("usgs").textContent="Consultando…";red().then(function(q){$("usgs").textContent=q.length?txtQ(q[0]):"Sin sismos a menos de 500 km en las últimas 24 horas."}).catch(function(){$("usgs").textContent="No se pudo consultar la red. Revise la conexión e intente de nuevo."})}
 $("bUsgs").onclick=consulta;
-$("bGps").onclick=function(){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(p){cfg.lat=+p.coords.latitude.toFixed(2);cfg.lon=+p.coords.longitude.toFixed(2);guarda("cfg",cfg);consulta()},function(){$("usgs").textContent="Sin permiso de ubicación. Se usa Ensenada, B. C."})};
+$("bGps").onclick=function(){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(p){cfg.lat=+p.coords.latitude.toFixed(2);cfg.lon=+p.coords.longitude.toFixed(2);guarda("cfg",cfg);consulta();clima()},function(){$("usgs").textContent="Sin permiso de ubicación. Se usa Ensenada, B. C."})};
 function vigilaRed(t0){var n=0;emerg.red="Consultando la red sismológica…";pintaEmer();(function va(){if(!emerg||emerg.t!==t0||n++>60)return;
  red().then(function(q){if(!emerg||emerg.t!==t0)return;var c=q.filter(function(x){return Math.abs(x.t-t0)<180000})[0];if(c){emerg.red="Confirmado por el USGS: "+txtQ(c);anota("Sismo confirmado",txtQ(c));pintaEmer();return}emerg.red="La red aún no publica este movimiento. Siga las indicaciones de Protección Civil.";pintaEmer();emite();setTimeout(va,15000)}).catch(function(){if(emerg&&emerg.t===t0){emerg.red="Sin conexión con la red sismológica.";pintaEmer();setTimeout(va,15000)}})})()}
+
+/* ---- paso automático: tono de 19 kHz entre dos teléfonos ----
+   movimiento = energía a los lados del tono (efecto Doppler); corte = caída del tono cuando un cuerpo lo tapa */
+var FP=19000,emO=null,emA=null,cola=0,pasoV=0;
+$("pEm").onclick=function(){emA=new (window.AudioContext||window.webkitAudioContext)();emO=emA.createOscillator();var g=emA.createGain();g.gain.setValueAtTime(0,emA.currentTime);g.gain.linearRampToValueAtTime(.8,emA.currentTime+.3);emO.frequency.value=FP;emO.connect(g);g.connect(emA.destination);emO.start();$("emisor").classList.add("ver");luz()};
+$("emFin").onclick=function(){if(emA)emA.close();emA=null;$("emisor").classList.remove("ver")};
+function pasoTxt(t){$("pEst").textContent=t}
+$("pOn").onclick=function(){pasoOn=!pasoOn;this.textContent=pasoOn?"Dejar de detectar":"Este teléfono detecta";if(!pasoOn){pasoV++;pasoTxt("Apagado");barraM("pm",0);barraM("pc",0);return}if(!activa)encender();else if(fuente)pasoInicia()};
+$("pSen").value=cfg.sen;$("pSen").onchange=function(){cfg.sen=this.value;guarda("cfg",cfg)};
+function pasoInicia(){var yo=++pasoV,ct=acM,an=ct.createAnalyser();an.fftSize=8192;an.smoothingTimeConstant=0;fuente.connect(an);var f=new Float32Array(an.frequencyBinCount),hz=ct.sampleRate/an.fftSize;
+ if(ct.sampleRate<40000){pasoTxt("El micrófono de este equipo no alcanza el tono");return}
+ var c0=Math.round(FP/hz),t0=Date.now(),n=0,bC=0,bM=0,ev=null,ult_=0;
+ var iv=setInterval(function(){if(yo!==pasoV||!activa||acM!==ct){clearInterval(iv);try{fuente.disconnect(an)}catch(e){}if(!activa&&pasoOn)pasoTxt("Encienda la terminal");return}
+  if(sonando||emerg){ev=null;return}an.getFloatFrequencyData(f);var t=Date.now(),i,C=-200,k=c0,q=Math.round(60/hz);for(i=c0-q;i<=c0+q;i++)if(f[i]>C){C=f[i];k=i}
+  var lat=0,ln=0,a=Math.round(35/hz),z=Math.round(220/hz);for(i=a;i<=z;i++){lat+=Math.pow(10,f[k-i]/10)+Math.pow(10,f[k+i]/10);ln+=2}lat=10*Math.log10(lat/ln+1e-20);
+  var fo=0;for(i=0;i<40;i++)fo+=f[c0+Math.round(700/hz)+i];fo/=40;
+  if(t-t0<4000){if(C-fo>18){n++;bC+=(C-bC)/n;bM+=(lat-bM)/n}pasoTxt("Midiendo la puerta vacía");return}
+  if(n<20){pasoTxt("No se oye el teléfono emisor");t0=t;n=0;bC=bM=0;return}
+  var dm=lat-bM,dc=bC-C,M=dm>9,K=dc>7;barraM("pm",dm/25,M);barraM("pc",dc/25,K);
+  if(M||K){if(!ev)ev={t:t,m:0,c:0};if(M)ev.m++;if(K)ev.c++;ult_=t}
+  else if(!ev){bC+=(C-bC)*.01;bM+=(lat-bM)*.01}
+  if(ev&&t-ev.t>6000&&ev.c>80){pasoTxt("Señal tapada: revise los teléfonos");ev=null;t0=t;n=0;bC=bM=0;return}
+  if(ev&&t-ult_>500){var e=ev;ev=null;if(e.m>=3&&e.c>=2)paso(e.c*40);else if(e.m>=3)pasoTxt("Movimiento sin corte: no se contó")}
+  else if(!ev&&t-pUlt>4000)pasoTxt("Vigilando la puerta")},40)}
+var pUlt=0;
+var pVel="";function paso(ms){pVel=" · corte de "+(ms/1000).toFixed(1)+" s, ≈"+Math.min(3,.3/(ms/1000)).toFixed(1)+" m/s";pUlt=Date.now();pasoTxt("Paso confirmado, "+hh(new Date()));if(cfg.sen==="ambos"){cola++;pintaCola()}else cuentaPaso(+cfg.sen)}
+function cuentaPaso(d){if(d<0&&dentro.sinc<1){var k=TIPOS.filter(function(t){return dentro[t[0]]>0})[0];if(!k){pasoTxt("Salida detectada con el conteo en cero: ajuste el conteo");return}k=k[0]}else k="sinc";dentro[k]+=d;guarda("dentro",dentro);anota(d>0?"Entrada":"Salida","Por sensores · "+cfg.acc[accSel]+pVel,{m:d,a:cfg.acc[accSel],y:k})}
+function pintaCola(){$("pCola").hidden=!cola;$("pColaT").textContent=cola===1?"Pasó una persona. ¿Entró o salió?":"Pasaron "+cola+" personas. Indique una por una."}
+$("pCola").onclick=function(e){var b=e.target.closest("[data-p]");if(!b||!cola)return;cola--;if(+b.dataset.p)cuentaPaso(+b.dataset.p);pintaCola()};
+
+/* ---- clima exterior (Open-Meteo) ---- */
+function clima(){fetch("https://api.open-meteo.com/v1/forecast?latitude="+cfg.lat+"&longitude="+cfg.lon+"&current=temperature_2m,apparent_temperature,wind_speed_10m,wind_gusts_10m&timezone=auto").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var c=j.current;$("hCli").textContent=Math.round(c.temperature_2m)+" °C · viento "+Math.round(c.wind_speed_10m)+" km/h"}).catch(function(){$("hCli").textContent="Sin conexión"})}
+clima();setInterval(clima,900000);
+
+/* ---- sábana: una lectura por segundo, en bloques de un minuto dentro de IndexedDB ---- */
+var db=null,blo=null,DIA=86400000;if(!cfg.ult){cfg.ult=Math.min(Date.now(),reg.length?reg[reg.length-1].t:Date.now());guarda("cfg",cfg)}
+if(!PUB)try{var ab=indexedDB.open("sos_etapa1",1);ab.onupgradeneeded=function(){ab.result.createObjectStore("min",{keyPath:"k"})};ab.onsuccess=function(){db=ab.result;avisoSem()};ab.onerror=function(){$("sabTxt").textContent="Este navegador no permite guardar cada segundo. Use una ventana normal, no privada."};if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+function escribe(){if(!db||!blo)return;try{var tx=db.transaction("min","readwrite");tx.objectStore("min").put(blo);tx.onabort=function(){$("sabTxt").textContent="El equipo se quedó sin espacio. Descargue la sábana."}}catch(e){}}
+function muestra(d){if(!activa)return;var t=d.getTime(),k=Math.floor(t/60000)*60000,x=d.getSeconds();if(!blo||blo.k!==k){escribe();blo={k:k,v:[]}}
+ var u=blo.v[blo.v.length-1];if(u&&u[0]===x)return;blo.v.push([x,total(),seg.db==null?null:Math.round(seg.db),seg.ac==null?null:+seg.ac.toFixed(2)]);seg.db=seg.ac=null;if(x%10===0)escribe()}
+addEventListener("pagehide",escribe);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")escribe()});
+function avisoSem(){$("semana").hidden=PUB||Date.now()-cfg.ult<7*DIA}setInterval(avisoSem,60000);
+function cel(x){x=String(x==null?"":x);if(/^[=+\-@]/.test(x))x="'"+x;return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}
+function baja_(partes,nom){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(partes,{type:"text/csv;charset=utf-8"}));a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},60000)}
+function sabana(per){if(!db)return;escribe();var ah=Date.now(),pend=per==="pend",de=pend?cfg.ult:ah-per*DIA,a=Math.min(ah,de+7*DIA);$("sabTxt").textContent="Preparando la hoja…";
+ var ev={},mins={};reg.forEach(function(q){if(q.t<de||q.t>a)return;var x=Math.floor(q.t/1000);(ev[x]||(ev[x]=[])).unshift(q);mins[Math.floor(q.t/60000)*60000]=[]});
+ var out=["\ufeffFecha,Hora,Personas dentro,Sonido (dB),Movimiento (m/s2),Entradas,Salidas,Suceso,Detalle,Tipo\r\n"],filas=0;
+ var rq=db.transaction("min").objectStore("min").openCursor(IDBKeyRange.bound(Math.floor(de/60000)*60000,a));
+ rq.onsuccess=function(){var c=rq.result;if(c){mins[c.value.k]=c.value.v;c.continue();return}
+  Object.keys(mins).map(Number).sort(function(x,y){return x-y}).forEach(function(k){var m={},txt="";mins[k].forEach(function(v){m[v[0]]=v});for(var i=0;i<60;i++){var x=k/1000+i,e=ev[x],v=m[i];if(!e&&(!v||x*1000<de-999))continue;var d=new Date(x*1000),en=0,sa=0;(e||[]).forEach(function(q){if(q.m>0)en++;else if(q.m<0)sa++});
+   txt+=[dia(d),hh(d),e?e[e.length-1].n:v[1],v?v[2]:"",v?v[3]:"",en||"",sa||"",cel(e?e.map(function(q){return q.k}).join("; "):""),cel(e?e.map(function(q){return q.d}).filter(Boolean).join("; "):""),e?(e.some(function(q){return q.p})?"Prueba":"Real"):""].join(",")+"\r\n";filas++}out.push(txt)});
+  if(!filas){$("sabTxt").textContent="No hay lecturas en ese periodo. Encienda la terminal para empezar a guardar.";return}
+  out.push(cel("© 2026 Víctor Hugo Ramírez Salgado, autor y titular. Ensenada, "+dia(new Date())+" "+hh(new Date()))+"\r\n");
+  baja_(out,"SOSistem_sabana_"+dia(new Date(de))+"_a_"+dia(new Date(a))+".csv");$("sabTxt").textContent="Hoja lista: "+filas.toLocaleString("es-MX")+" renglones, del "+dia(new Date(de))+" al "+dia(new Date(a))+"."+(pend&&a<ah-60000?" Falta otro periodo: descárguelo también.":"");
+  if(pend){cfg.ult=a;guarda("cfg",cfg);avisoSem();limpia(a-14*DIA)}}}
+/* limpieza: sólo borra lo ya descargado hace más de 14 días */
+function limpia(h){try{db.transaction("min","readwrite").objectStore("min").delete(IDBKeyRange.upperBound(h))}catch(e){}var n=reg.filter(function(q){return q.t>h});if(n.length!==reg.length){reg=n;guarda("reg",reg);pinta()}}
+$("bSab").onclick=function(){var v=$("perio").value;sabana(v==="pend"?v:+v)};$("semBtn").onclick=function(){sabana("pend")};
 
 /* ---- controles ---- */
 $("encender").onclick=encender;
@@ -417,7 +501,7 @@ $("completa").onclick=function(){var d=document.documentElement,f=d.requestFulls
 $("sDb").oninput=function(){cfg.umb=+this.value;guarda("cfg",cfg);ajustesUI()};$("sCal").oninput=function(){cfg.cal=+this.value;guarda("cfg",cfg);ajustesUI()};$("sSis").onchange=function(){cfg.sis=+this.value;guarda("cfg",cfg)};
 $("cVoz").onchange=function(){cfg.voz=this.checked;guarda("cfg",cfg);if(cfg.voz)escucha();else if(rec){var r=rec;rec=null;r.onend=null;try{r.stop()}catch(e){}}};
 $("aOk").onclick=function(){cfg.nom=$("aNom").value.trim()||"Condominio";cfg.afo=Math.max(1,parseInt($("aAfo").value,10)||120);var a=$("aAcc").value.split(",").map(function(x){return x.trim()}).filter(Boolean).slice(0,8);cfg.acc=a.length?a:["Entrada principal"];accSel=0;cfg.tel=$("aTel").value.trim();cfg.sil=$("aSil").checked;guarda("cfg",cfg);ajustesUI();pinta();this.textContent="Datos guardados";var b=this;setTimeout(function(){b.textContent="Guardar datos"},2000)};
-var borra=0;$("bBorra").onclick=function(){var b=this;if(!borra){borra=1;b.textContent="Toque otra vez para borrar todo";setTimeout(function(){borra=0;b.textContent="Borrar registro"},3500);return}borra=0;b.textContent="Borrar registro";reg=[];guarda("reg",reg);pinta()};
+var borra=0;$("bBorra").onclick=function(){var b=this;if(!borra){borra=1;b.textContent="Toque otra vez para borrar todo";setTimeout(function(){borra=0;b.textContent="Borrar registro"},3500);return}borra=0;b.textContent="Borrar registro";reg=[];guarda("reg",reg);blo=null;if(db)db.transaction("min","readwrite").objectStore("min").clear();pinta()};
 $("bCsv").onclick=function(){var c=function(x){x=String(x==null?"":x);if(/^[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};var f=["Fecha","Hora","Suceso","Detalle","Personas dentro","Tipo"].map(c).join(",")+"\r\n"+reg.slice().reverse().map(function(r){var d=new Date(r.t);return [dia(d),hh(d),r.k,r.d,r.n,r.p?"Prueba":"Real"].map(c).join(",")}).join("\r\n")+"\r\n"+c("© 2026 Víctor Hugo Ramírez Salgado, autor y titular. Ensenada, "+dia(new Date())+" "+hh(new Date()));
  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+f],{type:"text/csv;charset=utf-8"}));a.download="SOSistem_registro_"+dia(new Date())+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},5000)};
 
@@ -449,7 +533,7 @@ addEventListener("resize",tam);
 /* reloj y pantalla pública */
 var diaAnt=dia(new Date());
 function tic(){var d=new Date();$("reloj").textContent=hh(d);$("fecha").textContent=d.toLocaleDateString("es-MX",{weekday:"short",day:"numeric",month:"short",year:"numeric"});if(dia(d)!==diaAnt){diaAnt=dia(d);pinta()}
- if(emerg){var s=Math.floor((Date.now()-emerg.t)/1000);$("eTie").textContent=dd(Math.floor(s/60))+":"+dd(s%60)}if(!PUB)emite()}
+ if(emerg){var s=Math.floor((Date.now()-emerg.t)/1000);$("eTie").textContent=dd(Math.floor(s/60))+":"+dd(s%60)}if(!PUB){emite();muestra(d)}}
 setInterval(tic,1000);setInterval(gira,2600);
 if(PUB){document.body.classList.add("publica");luz();var recibido=0,huella="";
  if(canal)canal.onmessage=function(e){var m=e.data;if(!m||!m.cfg)return;recibido=Date.now();var camb=JSON.stringify([m.dentro,m.cfg,m.activa,m.reg[0]])!==huella;huella=JSON.stringify([m.dentro,m.cfg,m.activa,m.reg[0]]);dentro=m.dentro;cfg=m.cfg;reg=m.reg;activa=m.activa;var ant=emerg;emerg=m.emerg;if(camb)pinta();if(ant||emerg)pintaEmer();
