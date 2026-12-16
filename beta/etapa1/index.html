@@ -109,7 +109,7 @@ input[type=range]{width:100%;accent-color:var(--azul);min-height:34px}input[type
 .emer.ver{display:flex;flex-direction:column;gap:clamp(12px,2.2vh,24px)}.emer>:first-child{margin-top:auto}.emer>:last-child{margin-bottom:auto}
 .emer.prueba{background:#4A4F55}
 .fs{position:fixed;left:0;right:0;top:0;z-index:58;display:none;padding:max(10px,env(safe-area-inset-top)) clamp(12px,3vw,40px) 12px;color:#fff;max-height:25vh;overflow-y:auto;box-shadow:0 6px 22px rgba(0,0,0,.35)}
-.fs.ver{display:block}.fs .fsm{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:clamp(20px,3.4vw,40px);font-weight:900;line-height:1.1}.fs .fsm small{font-size:.55em;font-weight:700;opacity:.85}.fs .fse{font-size:clamp(17px,2.6vw,30px);font-weight:800;margin:2px 0}.fs.am{background:#E0B21A;color:#1E1F21}.fs.ro{background:#8C1414}.fs.gr{background:#4A4F55}
+.fs.ver{display:block}.fs .fsm{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 10px;border-bottom:2px solid currentColor;padding-bottom:4px;margin-bottom:3px}.fs .fsm div{min-width:0}.fs .fsm i{display:block;font-style:normal;font-size:clamp(12px,1.6vw,18px);font-weight:800;letter-spacing:.04em}.fs .fsm b{display:block;font-size:clamp(24px,4vw,46px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}.fs .fsm span{display:block;font-size:clamp(11px,1.5vw,17px);font-weight:700;overflow-wrap:anywhere;line-height:1.15}.fs.am{background:#E0B21A;color:#1E1F21}.fs.ro{background:#8C1414}.fs.gr{background:#4A4F55}
 .fs h2{margin:0;font-size:clamp(19px,3vw,36px);font-weight:900;line-height:1.05;letter-spacing:-.02em}
 .fs .fsl{display:flex;flex-wrap:wrap;gap:2px 18px;font-weight:700;font-size:clamp(13px,1.7vw,19px);margin:3px 0}
 .fs .fsp{font-size:clamp(16px,2.2vw,24px);font-weight:800}
@@ -239,7 +239,7 @@ input[type=range]{width:100%;accent-color:var(--azul);min-height:34px}input[type
 
 <div class="emisor" id="emisor"><b>Emitiendo</b><p>Deje este teléfono fijo, con la bocina hacia el otro y el volumen alto. No apague la pantalla.</p><button class="btn" id="emFin" style="color:var(--tinta)">Dejar de emitir</button></div>
 
-<div class="fs" id="fs" role="alert" aria-live="assertive"><div class="fsm num" id="fsMag"></div><div class="fse" id="fsEpi"></div><h2 id="fsTit"></h2><div class="fsl" id="fsDat"></div><div class="fsl fsp num" id="fsPer"></div><div style="overflow-x:auto"><table><thead><tr><th>Fuente</th><th>Magnitud o intensidad</th><th>Epicentro</th><th>Hora</th><th>Estado</th></tr></thead><tbody id="fsTb"></tbody></table></div><p id="fsNota" style="margin:4px 0;font-weight:600"></p><div class="acciones soloControl"><a class="btn claro" id="fs911" href="tel:911">Llamar al 911</a><button class="btn" id="fsSil">Silenciar</button><button class="btn" id="fsFin">Cerrar: 3 toques</button></div></div>
+<div class="fs" id="fs" role="alert" aria-live="assertive"><div class="fsm" id="fsMag"></div><h2 id="fsTit"></h2><div class="fsl" id="fsDat"></div><div class="fsl fsp num" id="fsPer"></div><div style="overflow-x:auto"><table><thead><tr><th>Fuente</th><th>Magnitud o intensidad</th><th>Epicentro</th><th>Hora</th><th>Estado</th></tr></thead><tbody id="fsTb"></tbody></table></div><p id="fsNota" style="margin:4px 0;font-weight:600"></p><div class="acciones soloControl"><a class="btn claro" id="fs911" href="tel:911">Llamar al 911</a><button class="btn" id="fsSil">Silenciar</button><button class="btn" id="fsFin">Cerrar: 3 toques</button></div></div>
 
 <div class="emer" id="emer" role="alertdialog" aria-labelledby="eTit" aria-describedby="eIns">
  <div class="arr"><span id="eLug"></span><span class="num" id="eHora"></span></div>
@@ -485,11 +485,10 @@ function pintaFs(){var v=$("fs");if(!SIS){v.classList.remove("ver");document.bod
  var ah=Date.now(),c=confirma(),ref=["cicese","usgs","ssn","emsc"].map(function(f){return SIS.F[f]}).filter(function(x){return x&&x.e==="ok"})[0],dur=Math.round(((SIS.fin||ah)-SIS.t0)/1000),
   ii=mmi(SIS.pico),lvl=SIS.prueba?"gr":c.length>=2?"ro":(ah-SIS.t0>=300000&&!c.length)?"gr":"am";
  v.className="fs ver "+lvl;
- var tit=SIS.prueba?"PRUEBA DE SISMO · no es una emergencia":c.length>=2?(SIS.mueve?"TEMBLOR EN ESTE MOMENTO":"TEMBLOR CONFIRMADO")+(ref&&ref.m!=null?" · magnitud "+ref.m.toFixed(1):""):c.length===1?"POSIBLE TEMBLOR"+(estimaM(SIS.pico)?" · SOS "+estimaM(SIS.pico).m.toFixed(1):"")+(ref&&ref.m!=null?" · magnitud "+ref.m.toFixed(1):"")+" · validando":ah-SIS.t0>=300000?"MOVIMIENTO SIN CONFIRMAR POR LAS REDES":"SENSACIÓN DE TEMBLOR"+(estimaM(SIS.pico)?" · SOS "+estimaM(SIS.pico).m.toFixed(1):"")+" · validando";
+ var tit=SIS.prueba?"PRUEBA DE SISMO · no es una emergencia":c.length>=2?(SIS.mueve?"TEMBLOR EN ESTE MOMENTO":"TEMBLOR CONFIRMADO"):c.length===1?"POSIBLE TEMBLOR · validando":ah-SIS.t0>=300000?"MOVIMIENTO SIN CONFIRMAR POR LAS REDES":"SENSACIÓN DE TEMBLOR · validando";
  $("fsTit").textContent=tit;
- var cor={cicese:"CICESE",usgs:"EUA",ssn:"México",emsc:"EMSC"},em=SIS.prueba?null:estimaM(SIS.pico),mg=['<span>SOS '+(em?em.m.toFixed(1):"…")+(em?"":" <small>aprendiendo</small>")+'</span>'];
- ["cicese","usgs","ssn","emsc"].forEach(function(f){var x=SIS.F[f];if(x&&x.e==="ok"&&x.m!=null)mg.push("<span>"+(x.m>=2.5?"✓ ":"")+cor[f]+" "+x.m.toFixed(1)+"</span>")});
- $("fsMag").innerHTML=mg.join("");$("fsEpi").textContent=ref?"Epicentro: "+lugar(ref.l):SIS.prueba?"Prueba: sin epicentro":"Epicentro: buscando en las redes…";
+ var em=SIS.prueba?null:estimaM(SIS.pico),epiR=ref?lugar(ref.l).replace(/\s*\(.*$/,""):"",col=function(n,m,ep){return"<div><i>"+n+"</i><b>"+m+"</b><span>"+ep+"</span></div>"};
+ $("fsMag").innerHTML=col("S.O.S",em?em.m.toFixed(1):"…",em?(epiR||"aquí"):"aprendiendo")+[["cicese","CICESE"],["usgs","E.U.A."],["ssn","CDMX"]].map(function(f){var x=SIS.F[f[0]];return x&&x.e==="ok"&&x.m!=null?col(f[1],(x.m>=2.5?"✓":"")+x.m.toFixed(1),lugar(x.l).replace(/\s*\(.*$/,"")):col(f[1],"—",SIS.prueba?"prueba":x&&(x.e==="sin"||x.e==="liga")?"ver liga abajo":"buscando…")}).join("");
  var dat=["Detectado "+hh(new Date(SIS.t0)),"Duración "+dur+" s","Intensidad aquí "+ROM[ii]+" ("+SENT[ii]+")","Movimiento "+(SIS.ph>=SIS.pv?"OSCILATORIO (horizontal)":"TREPIDATORIO (vertical)")];
  if(ref){dat.push("A "+ref.k+" km de aquí");dat.push("Hora del sismo "+hh(new Date(ref.t)));var sArr=ref.t+ref.k/3.5*1000;dat.push("Onda S "+(sArr>ah?"llega en "+Math.ceil((sArr-ah)/1000)+" s":"llegó "+hh(new Date(sArr))))}
  if(!SIS.mueve&&!SIS.prueba)dat.push("Dejó de temblar "+hh(new Date(SIS.fin))+" · posibles réplicas");
