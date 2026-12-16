@@ -345,7 +345,7 @@ function pintaEmer(){var v=$("emer");if(!emerg||emerg.k==="sismo"){v.classList.r
 }
 
 /* ---- pintar ---- */
-function cuboAforo(p){p=Math.max(0,Math.min(1,p));var c=p>=1?"#B71C1C":p>=.9?"#C99A12":"#1F4E6B",H=100*p,b=150;
+function cuboAforo(p){p=Math.max(0,Math.min(1,p));var c=p>=.88?"#B71C1C":p>=.8?"#C99A12":"#1F4E6B",H=100*p,b=150;
  function pt(x,y){return x+","+y}var y=b-H;
  return '<svg viewBox="0 0 180 200" role="img" aria-label="Ocupación: '+Math.round(p*100)+' por ciento"><g fill="none" stroke="#5B6168" stroke-width="2" stroke-dasharray="4 5"><path d="M90 0V100M10 150L90 100L170 150" transform="translate(0,0)"/></g>'+
  (p>0?'<polygon points="'+[pt(10,y),pt(90,y+45),pt(90,195),pt(10,150)].join(" ")+'" fill="'+c+'" opacity=".92"/><polygon points="'+[pt(170,y),pt(90,y+45),pt(90,195),pt(170,150)].join(" ")+'" fill="'+c+'" opacity=".74"/><polygon points="'+[pt(10,y),pt(90,y-45),pt(170,y),pt(90,y+45)].join(" ")+'" fill="'+c+'" opacity=".5"/>':"")+
@@ -375,8 +375,8 @@ $("pz").onclick=function(e){var b=e.target.closest("[data-z]");if(!b)return;var 
 function pinta(){
  calcHoy();var n=total(),p=n/cfg.afo;if(zSuma()>n){zc={};guarda("zc",zc)}pintaZ();$("sitio").textContent=cfg.nom;$("nDentro").textContent=n;$("nDe").textContent="Aforo máximo "+cfg.afo+" · quedan "+Math.max(0,cfg.afo-n);$("aforo").innerHTML=cuboAforo(p);
  $("hEnt").textContent=hoy.e;$("hSal").textContent=hoy.s;$("hPri").textContent=dentro.menor+dentro.apoyo;
- var e=$("estado");e.className="estado"+(p>=1?" lleno":activa?"":" espera");
- $("estT").textContent=p>=1?"Aforo completo":activa?"Todo en orden":"Sensores apagados";
+ var e=$("estado");e.className="estado"+(p>=.88?" lleno":activa?"":" espera");
+ $("estT").textContent=p>=1?"Ocupación máxima rebasada":p>=.88?"Límite de ocupación: no deje entrar a más personas":p>=.8?"Ocupación al 80 %: quedan pocos lugares":activa?"Todo en orden":"Sensores apagados";
  $("estS").textContent=p>=1?"Espere a que salga alguien para entrar.":activa?"Sonido, voz y movimiento en vigilancia.":PUB?"Enciéndala desde el equipo de control.":"Toque «Encender terminal» para empezar.";
  $("opAcc").innerHTML=cfg.acc.map(function(a,i){return '<button class="btn chico" data-a="'+i+'" aria-pressed="'+(i===accSel)+'">'+esc(a)+'</button>'}).join("");
  $("opTipo").innerHTML=TIPOS.map(function(t){return '<button class="btn chico" data-t="'+t[0]+'" aria-pressed="'+(t[0]===tipoSel)+'">'+t[1]+'</button>'}).join("");
