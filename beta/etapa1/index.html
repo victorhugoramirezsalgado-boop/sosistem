@@ -71,6 +71,18 @@ p{margin:0 0 14px}.lead{color:var(--tinta2);max-width:62ch}
 .dentro .et{font-weight:700;color:var(--tinta2);font-size:clamp(16px,1.6vw,20px)}
 .dentro .n{font-size:clamp(76px,12vw,168px);font-weight:900;line-height:.9;letter-spacing:-.05em;color:var(--azul)}
 .dentro .de{font-weight:700;font-size:clamp(16px,1.6vw,20px)}
+.personal{border:3px solid var(--tinta);border-radius:16px;padding:clamp(10px,1.6vw,18px);margin:12px 0}
+.personal h3{margin:0 0 6px;font-size:clamp(20px,2.4vw,30px);text-align:center}
+.pz{display:grid;grid-template-columns:1.4fr repeat(var(--nz,3),1fr);border-top:2px solid var(--tinta);border-bottom:2px solid var(--tinta)}
+.pz>div{padding:8px 6px;border-left:2px solid var(--tinta);text-align:center;min-width:0}.pz>div:first-child{border-left:0}
+.pz i{display:block;font-style:normal;font-weight:800;font-size:clamp(14px,1.7vw,20px)}
+.pz b{display:block;font-size:clamp(34px,6vw,84px);font-weight:900;line-height:1;color:var(--azul);font-variant-numeric:tabular-nums}
+.pz>div:first-child b{font-size:clamp(48px,9vw,130px)}
+.pz .sub{display:flex;justify-content:center;gap:4px}.pz .sub b{font-size:clamp(28px,4.6vw,66px)}.pz .sub b+b{border-left:2px solid var(--tinta);padding-left:6px}
+.pz small{display:block;font-size:12px;font-weight:700}.pz .mm{display:flex;gap:4px;justify-content:center;margin-top:4px}.pz .mm button{min-width:40px;min-height:40px;border-radius:10px;border:2px solid var(--tinta);background:var(--concha);font-weight:900;font-size:18px}
+.ptot{display:flex;align-items:baseline;justify-content:center;gap:14px;padding-top:8px;font-weight:800;font-size:clamp(20px,2.6vw,34px)}.ptot b{font-size:clamp(44px,7vw,100px);font-weight:900;color:var(--azul);line-height:1}
+.pmor{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-weight:800;font-size:clamp(16px,2vw,24px);margin-top:6px;letter-spacing:.06em}
+.publica .pz .mm{display:none}
 .filas{display:grid;gap:0;align-content:start}
 .fila{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid rgba(91,97,104,.35);font-weight:600}
 .fila b{font-size:22px;font-weight:800}
@@ -154,6 +166,7 @@ input[type=range]{width:100%;accent-color:var(--azul);min-height:34px}input[type
  <div class="semana ctl" id="semana" hidden><b>Ya pasaron siete días. Descargue la sábana de la semana.</b><button class="btn azul chico" id="semBtn">Descargar</button></div>
  <div class="estado espera" id="estado" role="status"><b id="estT">Sensores apagados</b><span id="estS">Toque «Encender terminal» para empezar.</span></div>
  <div class="dentro"><div id="aforo"></div><div><div class="et">Personas dentro</div><div class="n num" id="nDentro">0</div><div class="de num" id="nDe"></div></div></div>
+ <div class="personal" id="personal" aria-label="Personal por área"><h3>Personal</h3><div class="pz" id="pz"></div><div class="ptot"><span>Total</span><b class="num" id="pTot">0</b><span>Recinto</span></div><div class="pmor"><span id="pMor"></span><span id="pIdi"></span></div></div>
  <div>
   <div class="med"><div class="cab"><span>Sonido</span><b class="num"><span data-v="db">—</span> dB</b></div><div class="esc" data-m="db"><i></i><u data-u></u></div></div>
   <div class="med"><div class="cab"><span>Movimiento del edificio</span><b class="num"><span data-v="ac">—</span> m/s²</b></div><div class="esc" data-m="ac"><i></i></div></div>
@@ -269,7 +282,7 @@ var cfg=Object.assign({nom:"Condominio",afo:120,acc:["Entrada principal","Estaci
 var dentro=Object.assign({adulto:0,menor:0,visita:0,servicio:0,apoyo:0,sinc:0},lee("dentro",{})),reg=lee("reg",[]),accSel=0,tipoSel="adulto",emerg=null,activa=false;
 function total(){return TIPOS.reduce(function(s,t){return s+dentro[t[0]]},0)}
 var canal=null;try{canal=new BroadcastChannel("sos_etapa1")}catch(e){}
-function emite(){if(PUB||!canal)return;try{canal.postMessage({sis:SIS,dentro:dentro,cfg:cfg,reg:reg.slice(0,400),emerg:emerg,activa:activa,db:ult.db,ac:ult.ac})}catch(e){}}
+function emite(){if(PUB||!canal)return;try{canal.postMessage({zc:zc,zon:ZON,sis:SIS,dentro:dentro,cfg:cfg,reg:reg.slice(0,400),emerg:emerg,activa:activa,db:ult.db,ac:ult.ac})}catch(e){}}
 var ult={db:null,ac:null},seg={db:null,ac:null};
 function anota(tipo,det,extra){var r=Object.assign({t:Date.now(),k:tipo,d:det,n:total()},extra||{});reg.unshift(r);if(reg.length>15000)reg.length=15000;
  if(!guarda("reg",reg))$("regTxt").textContent="Este equipo se quedó sin espacio: descargue el registro y bórrelo.";pinta();return r}
@@ -345,8 +358,22 @@ function calcEst(){var d0=new Date();d0.setHours(0,0,0,0);d0=d0.getTime();var h=
  A+=n*(Date.now()-t);return{m:en?A/en:null,b:b,x:mx}}
 var hoy={e:0,s:0,acc:{}};
 function calcHoy(){var d=dia(new Date());hoy={e:0,s:0,acc:{}};for(var i=0;i<reg.length;i++){var r=reg[i];if(dia(new Date(r.t))!==d)break;if(r.m){var a=hoy.acc[r.a]||(hoy.acc[r.a]={e:0,s:0});if(r.m>0){hoy.e++;a.e++}else{hoy.s++;a.s++}}}}
+/* ---- personal por área (dibujo de VHRS): en edificio = dentro del recinto y fuera de las áreas ---- */
+var ZON=lee("zonas",[{n:"Baños",s:["Hombres","Mujeres"]},{n:"Cocina"},{n:"Oficina"}]),zc=lee("zc",{});
+function zk(z,i){return z.s?z.n+"/"+z.s[i]:z.n}
+function zSuma(){var t=0;ZON.forEach(function(z){(z.s||[0]).forEach(function(_,i){t+=zc[zk(z,i)]||0})});return t}
+var MORN={0:"—————",1:"·————",2:"··———",3:"···——",4:"····—",5:"·····",6:"—····",7:"——···",8:"———··",9:"————·"};
+function morseT(t){return String(t).toUpperCase().split(" ").map(function(w){return w.split("").map(function(c){return MORN[c]||MOR[c]||""}).join(" ")}).join("   ")}
+function pintaZ(){var n=total(),ed=Math.max(0,n-zSuma()),btn=function(k){return'<div class="mm"><button type="button" data-z="'+k+'" data-d="-1" aria-label="Salió de '+k+'">−</button><button type="button" data-z="'+k+'" data-d="1" aria-label="Entró a '+k+'">+</button></div>'};
+ $("pz").style.setProperty("--nz",ZON.length);
+ $("pz").innerHTML='<div><i>En edificio</i><b>'+ed+'</b></div>'+ZON.map(function(z){if(z.s)return'<div><i>'+z.n+'</i><div class="sub">'+z.s.map(function(x,i){return"<b>"+(zc[zk(z,i)]||0)+"</b>"}).join("")+'</div><small>'+z.s.join(" | ")+'</small>'+(PUB?"":'<div class="mm">'+z.s.map(function(x,i){return'<button type="button" data-z="'+zk(z,i)+'" data-d="1" aria-label="Entró a '+z.n+' '+x+'">+'+x[0]+'</button>'}).join("")+'</div><div class="mm">'+z.s.map(function(x,i){return'<button type="button" data-z="'+zk(z,i)+'" data-d="-1" aria-label="Salió de '+z.n+' '+x+'">−'+x[0]+'</button>'}).join("")+'</div>')+'</div>';
+  return'<div><i>'+z.n+'</i><b>'+(zc[z.n]||0)+'</b>'+(PUB?"":btn(z.n))+'</div>'}).join("");
+ $("pTot").textContent=n;$("pMor").textContent=morseT("RECINTO "+n)}
+$("pz").onclick=function(e){var b=e.target.closest("[data-z]");if(!b)return;var k=b.dataset.z,d=+b.dataset.d,v=zc[k]||0;
+ if(d>0&&total()-zSuma()<1){$("movTxt").textContent="No hay personas en el edificio fuera de las áreas para pasar a "+k.replace("/"," · ")+".";return}
+ if(d<0&&v<1)return;zc[k]=v+d;guarda("zc",zc);anota("Área",(d>0?"Entró a ":"Salió de ")+k.replace("/"," · "),{z:k,m:d});pintaZ();emite()};
 function pinta(){
- calcHoy();var n=total(),p=n/cfg.afo;$("sitio").textContent=cfg.nom;$("nDentro").textContent=n;$("nDe").textContent="Aforo máximo "+cfg.afo+" · quedan "+Math.max(0,cfg.afo-n);$("aforo").innerHTML=cuboAforo(p);
+ calcHoy();var n=total(),p=n/cfg.afo;if(zSuma()>n){zc={};guarda("zc",zc)}pintaZ();$("sitio").textContent=cfg.nom;$("nDentro").textContent=n;$("nDe").textContent="Aforo máximo "+cfg.afo+" · quedan "+Math.max(0,cfg.afo-n);$("aforo").innerHTML=cuboAforo(p);
  $("hEnt").textContent=hoy.e;$("hSal").textContent=hoy.s;$("hPri").textContent=dentro.menor+dentro.apoyo;
  var e=$("estado");e.className="estado"+(p>=1?" lleno":activa?"":" espera");
  $("estT").textContent=p>=1?"Aforo completo":activa?"Todo en orden":"Sensores apagados";
@@ -494,7 +521,7 @@ function pintaFs(){var v=$("fs");if(!SIS){v.classList.remove("ver");document.bod
  if(!SIS.mueve&&!SIS.prueba)dat.push("Dejó de temblar "+hh(new Date(SIS.fin))+" · posibles réplicas");
  $("fsDat").innerHTML=dat.map(function(x){return"<span>"+x+"</span>"}).join("");
  var desde=reg.filter(function(x){return x.t>=SIS.t0}),en=desde.filter(function(x){return x.k==="Entrada"}).length,sa=desde.filter(function(x){return x.k==="Salida"}).length;
- $("fsPer").innerHTML="<span>Dentro: "+total()+"</span><span>Salieron desde el sismo: "+sa+"</span><span>Entraron desde el sismo: "+en+"</span>";
+ $("fsPer").innerHTML="<span>Recinto: "+total()+" · edificio "+Math.max(0,total()-zSuma())+ZON.map(function(z){return" · "+z.n.toLowerCase()+" "+(z.s||[0]).reduce(function(a,_,i){return a+(zc[zk(z,i)]||0)},0)}).join("")+"</span><span>Salieron desde el sismo: "+sa+"</span><span>Entraron desde el sismo: "+en+"</span>";
  var fila=function(f){var x=SIS.F[f]||{},est=x.e==="ok"?(x.m!=null&&x.m>=2.5?"✓ Validado":"Reporta menos de 2.5"):x.e==="prueba"?"No se consulta en prueba":x.e==="nada"?"Sin reporte aún":x.e==="sin"?'Sin conexión directa · <a href="'+LIGF[f]+'" target="_blank" rel="noopener">consultar</a>':x.e==="liga"?'Consulta manual · <a href="'+LIGF[f]+'" target="_blank" rel="noopener">abrir</a>':"Consultando…";
   return'<tr class="'+(c.indexOf(f)>-1?"si":"")+'"><td>'+NOMF[f]+'</td><td>'+(x.e==="ok"&&x.m!=null?"Magnitud "+x.m.toFixed(1):"—")+'</td><td>'+(x.e==="ok"?lugar(x.l)+" · "+x.k+" km":"—")+'</td><td>'+(x.e==="ok"?hh(new Date(x.t)):"—")+'</td><td>'+est+'</td></tr>'};
  aprende();var est=SIS.prueba?null:estimaM(SIS.pico);
@@ -589,7 +616,7 @@ $("opSit").onclick=function(e){var b=e.target.closest("[data-s]");if(b){sit=b.da
 $("oirMor").onclick=function(){sonando=true;var d=tocaMorse(morse(SIT[sit].p),.35,700);setTimeout(function(){if(!emerg)sonando=false},d*1000+400)};
 function gira(){iTr=(iTr+1)%L.length;var l=L[iTr],k=emerg?emerg.k:"seguro",s=SIT[k],t=s.i.map(function(i){return may(l[i])}).join(" · ");
  if(emerg){var b=$("eTra");b.textContent=t;b.dir=l[3];b.lang=l[1];$("eIdi").textContent=l[2]}
- else{$("gPal").textContent=may(l[8])+" · "+l[11]+": "+total();$("gPal").dir=l[3];$("gPal").lang=l[1];$("gIdi").textContent=l[2]}}
+ else{$("pIdi").textContent=l[11]+": "+total()+" · "+l[2];$("pIdi").lang=l[1];$("pIdi").dir=l[3];$("gPal").textContent=may(l[8])+" · "+l[11]+": "+total();$("gPal").dir=l[3];$("gPal").lang=l[1];$("gIdi").textContent=l[2]}}
 $("gMor").textContent=morse("SEGURO");$("gBra").textContent=braille("SEGURO");
 
 /* índice y cubo */
@@ -610,7 +637,7 @@ function tic(){var d=new Date();$("reloj").textContent=hh(d);$("fecha").textCont
  if(emerg){var s=Math.floor((Date.now()-emerg.t)/1000);$("eTie").textContent=dd(Math.floor(s/60))+":"+dd(s%60)}if(!PUB){emite();muestra(d)}}
 setInterval(tic,1000);setInterval(gira,2600);
 if(PUB){document.body.classList.add("publica");luz();var recibido=0,huella="";
- if(canal)canal.onmessage=function(e){var m=e.data;if(!m||!m.cfg)return;recibido=Date.now();var camb=JSON.stringify([m.dentro,m.cfg,m.activa,m.reg[0]])!==huella;huella=JSON.stringify([m.dentro,m.cfg,m.activa,m.reg[0]]);dentro=m.dentro;cfg=m.cfg;reg=m.reg;activa=m.activa;SIS=m.sis||null;var ant=emerg;emerg=m.emerg;if(camb)pinta();if(ant||emerg)pintaEmer();pintaFs();
+ if(canal)canal.onmessage=function(e){var m=e.data;if(!m||!m.cfg)return;recibido=Date.now();var camb=JSON.stringify([m.dentro,m.cfg,m.activa,m.reg[0]])!==huella;huella=JSON.stringify([m.dentro,m.cfg,m.activa,m.reg[0]]);dentro=m.dentro;cfg=m.cfg;reg=m.reg;activa=m.activa;SIS=m.sis||null;if(m.zc){zc=m.zc;ZON=m.zon}var ant=emerg;emerg=m.emerg;if(camb)pinta();if(ant||emerg)pintaEmer();pintaFs();
   setV("db",m.db==null?"—":Math.round(m.db));barraM("db",m.db==null?0:(m.db-30)/80,m.db>=cfg.umb);setV("ac",m.ac==null?"—":m.ac.toFixed(2));barraM("ac",(m.ac||0)/1.5,m.ac>=cfg.sis)};
  setInterval(function(){if(recibido&&Date.now()-recibido>6000){activa=false;pinta();$("estT").textContent="Sin señal del equipo de control";$("estS").textContent="Los datos pueden no estar al día."}},3000)}
 ajustesUI();tam();pinta();pintaSit();iTr=-1;gira();tic();
