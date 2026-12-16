@@ -108,6 +108,15 @@ input[type=range]{width:100%;accent-color:var(--azul);min-height:34px}input[type
 .emer{position:fixed;inset:0;z-index:60;background:#8C1414;color:#FFF6F2;display:none;overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) clamp(16px,4vw,56px) calc(20px + env(safe-area-inset-bottom))}
 .emer.ver{display:flex;flex-direction:column;gap:clamp(12px,2.2vh,24px)}.emer>:first-child{margin-top:auto}.emer>:last-child{margin-bottom:auto}
 .emer.prueba{background:#4A4F55}
+.fs{position:fixed;left:0;right:0;top:0;z-index:58;display:none;padding:max(10px,env(safe-area-inset-top)) clamp(12px,3vw,40px) 12px;color:#fff;max-height:25vh;overflow-y:auto;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.fs.ver{display:block}.fs .fsm{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:clamp(20px,3.4vw,40px);font-weight:900;line-height:1.1}.fs .fsm small{font-size:.55em;font-weight:700;opacity:.85}.fs .fse{font-size:clamp(17px,2.6vw,30px);font-weight:800;margin:2px 0}.fs.am{background:#E0B21A;color:#1E1F21}.fs.ro{background:#8C1414}.fs.gr{background:#4A4F55}
+.fs h2{margin:0;font-size:clamp(19px,3vw,36px);font-weight:900;line-height:1.05;letter-spacing:-.02em}
+.fs .fsl{display:flex;flex-wrap:wrap;gap:2px 18px;font-weight:700;font-size:clamp(13px,1.7vw,19px);margin:3px 0}
+.fs .fsp{font-size:clamp(16px,2.2vw,24px);font-weight:800}
+.fs table{width:100%;border-collapse:collapse;font-size:clamp(13px,1.6vw,17px);margin:6px 0;min-width:560px}
+.fs th{color:inherit;opacity:.8}.fs th,.fs td{text-align:left;padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.35);vertical-align:top}
+.fs.am th,.fs.am td{border-color:rgba(0,0,0,.25)}.fs tr.si td{font-weight:800}
+.fs a{color:inherit;text-decoration:underline}.fs .acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .emer .arr{display:flex;justify-content:space-between;gap:14px;font-weight:700;flex-wrap:wrap}
 .emer h1{margin:0;font-size:clamp(50px,11vw,150px);font-weight:900;line-height:.92;letter-spacing:-.045em;overflow-wrap:anywhere}
 .emer .ins{font-size:clamp(20px,2.7vw,34px);font-weight:700;margin:0;line-height:1.25;max-width:34ch}
@@ -230,6 +239,8 @@ input[type=range]{width:100%;accent-color:var(--azul);min-height:34px}input[type
 
 <div class="emisor" id="emisor"><b>Emitiendo</b><p>Deje este teléfono fijo, con la bocina hacia el otro y el volumen alto. No apague la pantalla.</p><button class="btn" id="emFin" style="color:var(--tinta)">Dejar de emitir</button></div>
 
+<div class="fs" id="fs" role="alert" aria-live="assertive"><div class="fsm num" id="fsMag"></div><div class="fse" id="fsEpi"></div><h2 id="fsTit"></h2><div class="fsl" id="fsDat"></div><div class="fsl fsp num" id="fsPer"></div><div style="overflow-x:auto"><table><thead><tr><th>Fuente</th><th>Magnitud o intensidad</th><th>Epicentro</th><th>Hora</th><th>Estado</th></tr></thead><tbody id="fsTb"></tbody></table></div><p id="fsNota" style="margin:4px 0;font-weight:600"></p><div class="acciones soloControl"><a class="btn claro" id="fs911" href="tel:911">Llamar al 911</a><button class="btn" id="fsSil">Silenciar</button><button class="btn" id="fsFin">Cerrar: 3 toques</button></div></div>
+
 <div class="emer" id="emer" role="alertdialog" aria-labelledby="eTit" aria-describedby="eIns">
  <div class="arr"><span id="eLug"></span><span class="num" id="eHora"></span></div>
  <h1 id="eTit"></h1><p class="ins" id="eIns"></p>
@@ -258,7 +269,7 @@ var cfg=Object.assign({nom:"Condominio",afo:120,acc:["Entrada principal","Estaci
 var dentro=Object.assign({adulto:0,menor:0,visita:0,servicio:0,apoyo:0,sinc:0},lee("dentro",{})),reg=lee("reg",[]),accSel=0,tipoSel="adulto",emerg=null,activa=false;
 function total(){return TIPOS.reduce(function(s,t){return s+dentro[t[0]]},0)}
 var canal=null;try{canal=new BroadcastChannel("sos_etapa1")}catch(e){}
-function emite(){if(PUB||!canal)return;try{canal.postMessage({dentro:dentro,cfg:cfg,reg:reg.slice(0,400),emerg:emerg,activa:activa,db:ult.db,ac:ult.ac})}catch(e){}}
+function emite(){if(PUB||!canal)return;try{canal.postMessage({sis:SIS,dentro:dentro,cfg:cfg,reg:reg.slice(0,400),emerg:emerg,activa:activa,db:ult.db,ac:ult.ac})}catch(e){}}
 var ult={db:null,ac:null},seg={db:null,ac:null};
 function anota(tipo,det,extra){var r=Object.assign({t:Date.now(),k:tipo,d:det,n:total()},extra||{});reg.unshift(r);if(reg.length>15000)reg.length=15000;
  if(!guarda("reg",reg))$("regTxt").textContent="Este equipo se quedó sin espacio: descargue el registro y bórrelo.";pinta();return r}
@@ -298,11 +309,11 @@ function callar(){clearTimeout(sirT);setTimeout(function(){sonando=false;picos=[
 /* ---- emergencia ---- */
 var cal911=0,enf={};
 function emergencia(k,origen,prueba){
- if(emerg||PUB)return;var ah=Date.now();if(!prueba&&enf[k]&&ah-enf[k]<15000)return;
+ if(emerg||PUB)return;var ah=Date.now();if(k==="sismo"&&!prueba&&SIS&&!SIS.cerrado&&!SIS.prueba&&ah-SIS.t0<300000){emerg={k:k,t:SIS.t0,n:total(),prueba:false,sil:false,red:"",or:origen};SIS.mueve=true;SIS.ult=ah;sirena();emite();pintaFs();return}if(!prueba&&enf[k]&&ah-enf[k]<15000)return;
  emerg={k:k,t:ah,n:total(),prueba:!!prueba,sil:false,red:"",or:origen};
  anota((prueba?"Prueba: ":"Emergencia: ")+SIT[k].n,origen,{e:1,p:prueba?1:0});
  pintaEmer();sirena();if(navigator.vibrate)navigator.vibrate([200,100,200,100,200]);emite();
- if(k==="sismo"&&!prueba)vigilaRed(ah);
+ if(k==="sismo")iniciaSis(ah,!!prueba);
 }
 var fin=0,finT=null;
 function terminar(){if(!emerg)return;fin++;clearTimeout(finT);finT=setTimeout(function(){fin=0;$("eFin").textContent="Terminar: 3 toques"},2500);
@@ -310,7 +321,7 @@ function terminar(){if(!emerg)return;fin++;clearTimeout(finT);finT=setTimeout(fu
  fin=0;$("eFin").textContent="Terminar: 3 toques";var e=emerg,s=Math.round((Date.now()-e.t)/1000);enf[e.k]=Date.now();emerg=null;callar();
  anota("Terminó: "+SIT[e.k].n,"Duró "+s+" s"+(e.red?". "+e.red:""),{p:e.prueba?1:0});pintaEmer();emite()}
 var iTr=0;
-function pintaEmer(){var v=$("emer");if(!emerg){v.classList.remove("ver");return}
+function pintaEmer(){var v=$("emer");if(!emerg||emerg.k==="sismo"){v.classList.remove("ver");pintaFs();return}
  var s=SIT[emerg.k],nuevo=!v.classList.contains("ver")||v.dataset.k!==emerg.k;v.dataset.k=emerg.k;v.classList.add("ver");v.classList.toggle("prueba",emerg.prueba);
  if(nuevo){setTimeout(gira,0);$("eTit").textContent=s.n;$("eIns").textContent=s.ins;$("eMor").textContent=morse(s.p);$("eBra").textContent=braille(s.p);$("eBan").innerHTML=banderas(s.p);$("eSen").innerHTML=senas(s.p);
   $("eHora").textContent=dia(new Date(emerg.t))+"  "+hh(new Date(emerg.t));if(!PUB)setTimeout(function(){$("e911").focus()},60)}
@@ -387,10 +398,12 @@ function sinAcel(){$("sisTxt").textContent="Este equipo no tiene acelerómetro. 
 /* movimiento del edificio: aceleración sin gravedad, equipo quieto (sin giro), sostenida 3 s */
 function acel(e){if(!activa)return;var g=e.accelerationIncludingGravity;if(!g||g.x===null)return;var t=Date.now(),dt=ultAcel?Math.min(.2,(t-ultAcel)/1000):.02;ultAcel=t;
  var k=Math.min(1,dt/1.5);["x","y","z"].forEach(function(c){if(t-ini<1500&&!base.l)base[c]=g[c];base[c]+=(g[c]-base[c])*k});base.l=1;
- var v=Math.hypot(g.x-base.x,g.y-base.y,g.z-base.z),rr=e.rotationRate||{},rot=Math.max(Math.abs(rr.alpha||0),Math.abs(rr.beta||0),Math.abs(rr.gamma||0));
+ var dx=g.x-base.x,dy=g.y-base.y,dz=g.z-base.z,bl=Math.hypot(base.x,base.y,base.z)||9.8,v=Math.hypot(dx,dy,dz),vert=Math.abs((dx*base.x+dy*base.y+dz*base.z)/bl),hor=Math.sqrt(Math.max(0,v*v-vert*vert)),rr=e.rotationRate||{},rot=Math.max(Math.abs(rr.alpha||0),Math.abs(rr.beta||0),Math.abs(rr.gamma||0));
  var listo=t-ini>10000,mano=rot>8;if(v>=cfg.sis&&!mano){baja=t;if(!desde){desde=t;pico=0}pico=Math.max(pico,v)}else if(mano||t-baja>700)desde=0;
  ult.ac=v;if(!mano&&v>(seg.ac||0))seg.ac=v;if(t-ultPin>120){ultPin=t;setV("ac",v.toFixed(2));barraM("ac",v/1.5,v>=cfg.sis&&!mano);
   $("sisTxt").textContent=!listo?"Ajustando: deje el equipo quieto "+Math.ceil((10000-(t-ini))/1000)+" s.":mano?"El equipo se está moviendo en la mano: no cuenta como sismo.":desde?"Movimiento sostenido…":"Quieto. Vigilando."}
+ ult.vert=vert;ult.hor=hor;
+ if(SIS&&!SIS.prueba&&SIS.mueve&&!mano){if(v>SIS.pico)SIS.pico=v;if(vert>SIS.pv)SIS.pv=vert;if(hor>SIS.ph)SIS.ph=hor;if(v>=cfg.sis)SIS.ult=t;else if(t-SIS.ult>10000)paraSis(t)}
  if(listo&&desde&&t-desde>=3000){desde=0;emergencia("sismo","Movimiento de hasta "+pico.toFixed(2)+" m/s², sostenido 3 s")}}
 
 var fuente=null,pasoOn=false,picos=[],fuerteT=0,tonoT=0,tonoU=0,pinDb=0;
@@ -431,6 +444,68 @@ $("bUsgs").onclick=consulta;
 $("bGps").onclick=function(){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(p){cfg.lat=+p.coords.latitude.toFixed(2);cfg.lon=+p.coords.longitude.toFixed(2);guarda("cfg",cfg);consulta();clima()},function(){$("usgs").textContent="Sin permiso de ubicación. Se usa Ensenada, B. C."})};
 function vigilaRed(t0){var n=0;emerg.red="Consultando la red sismológica…";pintaEmer();(function va(){if(!emerg||emerg.t!==t0||n++>60)return;
  red().then(function(q){if(!emerg||emerg.t!==t0)return;var c=q.filter(function(x){return Math.abs(x.t-t0)<180000})[0];if(c){emerg.red="Confirmado por el USGS: "+txtQ(c);anota("Sismo confirmado",txtQ(c));pintaEmer();return}emerg.red="La red aún no publica este movimiento. Siga las indicaciones de Protección Civil.";pintaEmer();emite();setTimeout(va,15000)}).catch(function(){if(emerg&&emerg.t===t0){emerg.red="Sin conexión con la red sismológica.";pintaEmer();setTimeout(va,15000)}})})()}
+
+/* ---- sismo: el sensor del equipo manda; las redes solo validan ----
+   Amarillo: el sensor detecta movimiento sostenido 3 s (y si una red lo reporta: «posible temblor»).
+   Rojo: dos o más redes lo confirman (magnitud 2.5 o más, a menos de 500 km).
+   Se apaga solo 10 s después de que deja de moverse («posibles réplicas»). El análisis termina a los 5 min. */
+var SIS=null,fsT=null,fsFinN=0,fsFinT=null;
+/* Aprendizaje: cada sismo confirmado guarda (pico del sensor, magnitud de las redes). Con eso estima la magnitud del siguiente.
+   Regla de Richter: la magnitud sube 1 cuando la amplitud sube 10 veces. Es una estimación local; mejora con cada sismo. */
+function calLee(){var t0=SIS?SIS.t0:0;return lee("sisCal",[]).filter(function(x){return x.t!==t0})}
+function estimaM(pico){var c=calLee();if(!c.length||!(pico>0))return null;var a=c.reduce(function(s,x){return s+(x.m-Math.log10(x.p))},0)/c.length;return{m:Math.round((a+Math.log10(pico))*10)/10,n:c.length}}
+function aprende(){if(!SIS||SIS.prueba||SIS.apr||!(SIS.pico>0))return;var c=confirma();if(c.length<2)return;var ms=c.map(function(f){return SIS.F[f].m}),m=ms.reduce(function(a,b){return a+b},0)/ms.length,ref=SIS.F[c[0]];
+ var l=calLee();l.unshift({t:SIS.t0,p:+SIS.pico.toFixed(3),m:+m.toFixed(2),k:ref.k,tipo:SIS.ph>=SIS.pv?"oscilatorio":"trepidatorio"});if(l.length>200)l.length=200;guarda("sisCal",l);SIS.apr=1;anota("Sismo aprendido","Pico "+SIS.pico.toFixed(2)+" m/s² = magnitud "+m.toFixed(1)+" a "+ref.k+" km",{p:0})}
+var RUM={N:"N",NNE:"NNE",NE:"NE",ENE:"ENE",E:"E",ESE:"ESE",SE:"SE",SSE:"SSE",S:"S",SSW:"SSO",SW:"SO",WSW:"OSO",W:"O",WNW:"ONO",NW:"NO",NNW:"NNO"};
+function lugar(l){if(!l)return"";var m=String(l).match(/^(\d+)\s*km\s+([NSEW]{1,3})\s+of\s+(.+)$/);return m?m[3].replace(/, ?MX$/,"").replace(/, ?Mexico$/i,"")+" ("+m[1]+" km al "+RUM[m[2]]+")":String(l).replace(/^\w/,function(c){return c})}
+function mmi(a){var g=a*100;if(g<=0)return 1;var x=g<81?2.2*Math.log10(g)+1:3.66*Math.log10(g)-1.66;return Math.max(1,Math.min(10,Math.round(x)))}
+var ROM=["","I","II","III","IV","V","VI","VII","VIII","IX","X"],SENT=["","no se siente","muy débil","débil","ligero","moderado","fuerte","muy fuerte","severo","violento","extremo"];
+function iniciaSis(t0,prueba){SIS={t0:t0,prueba:prueba,mueve:true,ult:t0,fin:0,pico:ult.ac||0,pv:ult.vert||0,ph:ult.hor||0,F:{},cerrado:false,cons:0};
+ ["ssn","usgs","cicese","emsc"].forEach(function(f){SIS.F[f]={e:prueba?"prueba":"espera"}});
+ anota(prueba?"Prueba: sismo":"Movimiento sísmico detectado","Sensor del equipo, sostenido 3 s",{e:1,p:prueba?1:0});
+ if(!prueba)consultaSis();clearInterval(fsT);fsT=setInterval(function(){if(SIS&&!SIS.prueba&&!SIS.cerrado&&Date.now()-SIS.t0<300000&&(Date.now()-(SIS.cons||0))>=15000)consultaSis();pintaFs()},1000);pintaFs();emite()}
+function paraSis(t){if(!SIS||!SIS.mueve)return;SIS.mueve=false;SIS.fin=t;anota("Dejó de temblar","Duró "+Math.round((t-SIS.t0)/1000)+" s. Posibles réplicas.",{p:0});
+ if(emerg&&emerg.k==="sismo"){enf.sismo=Date.now();emerg=null;callar()}pintaFs();emite()}
+function cierraSis(){if(emerg&&emerg.k==="sismo"){enf.sismo=Date.now();emerg=null;callar();anota("Terminó: Sismo","Cerrado a mano",{p:SIS&&SIS.prueba?1:0})}if(SIS)SIS.cerrado=true;clearInterval(fsT);SIS=null;pintaFs();emite()}
+/* fuentes */
+function cerca(q){return q.k<=500&&q.t>SIS.t0-240000&&q.t<SIS.t0+60000}
+function mejor(lista){lista=lista.filter(cerca).sort(function(a,b){return(b.m||0)-(a.m||0)});return lista[0]}
+function fUSGS(){return red().then(function(q){var c=mejor(q);return c?Object.assign({e:"ok"},c):{e:"nada"}})}
+function fEMSC(){var d=new Date(SIS.t0-600000).toISOString().slice(0,19);return fetch("https://www.seismicportal.eu/fdsnws/event/1/query?format=json&limit=30&lat="+cfg.lat+"&lon="+cfg.lon+"&maxradius=4.6&minmag=1&starttime="+d,{cache:"no-store"}).then(function(r){if(r.status===204)return{features:[]};if(!r.ok)throw 0;return r.json()}).then(function(j){var c=mejor((j.features||[]).map(function(f){var p=f.properties;return{m:p.mag,l:p.flynn_region,t:Date.parse(p.time),h:p.depth,k:Math.round(km(cfg.lat,cfg.lon,p.lat,p.lon))}}));return c?Object.assign({e:"ok"},c):{e:"nada"}})}
+/* SSN: RSS público; si el navegador no puede leerlo (sin permiso entre sitios), se deja la liga para consultarlo */
+function fSSN(){return fetch("https://www.ssn.unam.mx/rss/ultimos-sismos.xml",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){var d=new DOMParser().parseFromString(x,"text/xml"),its=[].slice.call(d.getElementsByTagName("item")).map(function(it){var tx=function(n){var e=it.getElementsByTagName(n)[0];return e?e.textContent:""},ti=tx("title"),de=tx("description"),pt=(tx("georss:point")||"").trim().split(/\s+/),m=parseFloat(ti),la=+(pt[0]||tx("geo:lat")),lo=+(pt[1]||tx("geo:long")),f=(de.match(/(\d{4}-\d{2}-\d{2})[^\d]+(\d{2}:\d{2}:\d{2})/)||[]),t=f[1]?Date.parse(f[1]+"T"+f[2]+"-06:00"):Date.parse(tx("pubDate"));
+  return{m:isNaN(m)?null:m,l:ti.replace(/^[\d.]+\s*,?\s*/,""),t:t,k:isNaN(la)||isNaN(lo)?9999:Math.round(km(cfg.lat,cfg.lon,la,lo)),h:null}}).filter(function(q){return!isNaN(q.t)});var c=mejor(its);return c?Object.assign({e:"ok"},c):{e:"nada"}})}
+function consultaSis(){if(!SIS||SIS.prueba)return;SIS.cons=Date.now();var s0=SIS;
+ [["usgs",fUSGS],["emsc",fEMSC],["ssn",fSSN]].forEach(function(p){p[1]().then(function(v){if(SIS!==s0)return;var a=s0.F[p[0]];s0.F[p[0]]=v;if(v.e==="ok"&&(!a||a.e!=="ok"))anota("Red sismológica: "+NOMF[p[0]],txtQ(v),{p:0});pintaFs();emite()}).catch(function(){if(SIS!==s0)return;s0.F[p[0]]={e:"sin"};pintaFs()})});
+ SIS.F.cicese={e:"liga"}}
+var NOMF={ssn:"México · Servicio Sismológico Nacional",usgs:"Estados Unidos · USGS",cicese:"CICESE · RESNOM (Baja California)",emsc:"Internacional · EMSC"},
+ LIGF={ssn:"http://www.ssn.unam.mx/",usgs:"https://earthquake.usgs.gov/earthquakes/map/",cicese:"https://resnom.cicese.mx/",emsc:"https://www.emsc-csem.org/"};
+function confirma(){if(!SIS)return[];return["ssn","usgs","cicese","emsc"].filter(function(f){var v=SIS.F[f];return v&&v.e==="ok"&&v.m!=null&&v.m>=2.5})}
+function pintaFs(){var v=$("fs");if(!SIS){v.classList.remove("ver");document.body.style.paddingTop="";return}
+ var ah=Date.now(),c=confirma(),ref=["cicese","usgs","ssn","emsc"].map(function(f){return SIS.F[f]}).filter(function(x){return x&&x.e==="ok"})[0],dur=Math.round(((SIS.fin||ah)-SIS.t0)/1000),
+  ii=mmi(SIS.pico),lvl=SIS.prueba?"gr":c.length>=2?"ro":(ah-SIS.t0>=300000&&!c.length)?"gr":"am";
+ v.className="fs ver "+lvl;
+ var tit=SIS.prueba?"PRUEBA DE SISMO · no es una emergencia":c.length>=2?(SIS.mueve?"TEMBLOR EN ESTE MOMENTO":"TEMBLOR CONFIRMADO")+(ref&&ref.m!=null?" · magnitud "+ref.m.toFixed(1):""):c.length===1?"POSIBLE TEMBLOR"+(estimaM(SIS.pico)?" · SOS "+estimaM(SIS.pico).m.toFixed(1):"")+(ref&&ref.m!=null?" · magnitud "+ref.m.toFixed(1):"")+" · validando":ah-SIS.t0>=300000?"MOVIMIENTO SIN CONFIRMAR POR LAS REDES":"SENSACIÓN DE TEMBLOR"+(estimaM(SIS.pico)?" · SOS "+estimaM(SIS.pico).m.toFixed(1):"")+" · validando";
+ $("fsTit").textContent=tit;
+ var cor={cicese:"CICESE",usgs:"EUA",ssn:"México",emsc:"EMSC"},em=SIS.prueba?null:estimaM(SIS.pico),mg=['<span>SOS '+(em?em.m.toFixed(1):"…")+(em?"":" <small>aprendiendo</small>")+'</span>'];
+ ["cicese","usgs","ssn","emsc"].forEach(function(f){var x=SIS.F[f];if(x&&x.e==="ok"&&x.m!=null)mg.push("<span>"+(x.m>=2.5?"✓ ":"")+cor[f]+" "+x.m.toFixed(1)+"</span>")});
+ $("fsMag").innerHTML=mg.join("");$("fsEpi").textContent=ref?"Epicentro: "+lugar(ref.l):SIS.prueba?"Prueba: sin epicentro":"Epicentro: buscando en las redes…";
+ var dat=["Detectado "+hh(new Date(SIS.t0)),"Duración "+dur+" s","Intensidad aquí "+ROM[ii]+" ("+SENT[ii]+")","Movimiento "+(SIS.ph>=SIS.pv?"OSCILATORIO (horizontal)":"TREPIDATORIO (vertical)")];
+ if(ref){dat.push("A "+ref.k+" km de aquí");dat.push("Hora del sismo "+hh(new Date(ref.t)));var sArr=ref.t+ref.k/3.5*1000;dat.push("Onda S "+(sArr>ah?"llega en "+Math.ceil((sArr-ah)/1000)+" s":"llegó "+hh(new Date(sArr))))}
+ if(!SIS.mueve&&!SIS.prueba)dat.push("Dejó de temblar "+hh(new Date(SIS.fin))+" · posibles réplicas");
+ $("fsDat").innerHTML=dat.map(function(x){return"<span>"+x+"</span>"}).join("");
+ var desde=reg.filter(function(x){return x.t>=SIS.t0}),en=desde.filter(function(x){return x.k==="Entrada"}).length,sa=desde.filter(function(x){return x.k==="Salida"}).length;
+ $("fsPer").innerHTML="<span>Dentro: "+total()+"</span><span>Salieron desde el sismo: "+sa+"</span><span>Entraron desde el sismo: "+en+"</span>";
+ var fila=function(f){var x=SIS.F[f]||{},est=x.e==="ok"?(x.m!=null&&x.m>=2.5?"✓ Validado":"Reporta menos de 2.5"):x.e==="prueba"?"No se consulta en prueba":x.e==="nada"?"Sin reporte aún":x.e==="sin"?'Sin conexión directa · <a href="'+LIGF[f]+'" target="_blank" rel="noopener">consultar</a>':x.e==="liga"?'Consulta manual · <a href="'+LIGF[f]+'" target="_blank" rel="noopener">abrir</a>':"Consultando…";
+  return'<tr class="'+(c.indexOf(f)>-1?"si":"")+'"><td>'+NOMF[f]+'</td><td>'+(x.e==="ok"&&x.m!=null?"Magnitud "+x.m.toFixed(1):"—")+'</td><td>'+(x.e==="ok"?lugar(x.l)+" · "+x.k+" km":"—")+'</td><td>'+(x.e==="ok"?hh(new Date(x.t)):"—")+'</td><td>'+est+'</td></tr>'};
+ aprende();var est=SIS.prueba?null:estimaM(SIS.pico);
+ $("fsTb").innerHTML='<tr class="si"><td>SOSistem · sensor de este equipo</td><td>'+(est?"Estimada "+est.m.toFixed(1)+" (aprendida de "+est.n+(est.n===1?" sismo":" sismos")+")<br>":"Aprendiendo: aún sin sismos confirmados<br>")+'Intensidad '+ROM[ii]+' ('+SENT[ii]+')</td><td>Aquí · pico '+SIS.pico.toFixed(2)+' m/s² · oscilatorio (horizontal) '+SIS.ph.toFixed(2)+' · trepidatorio (vertical) '+SIS.pv.toFixed(2)+'</td><td>'+hh(new Date(SIS.t0))+'</td><td>'+(SIS.prueba?"Prueba":SIS.mueve?"✓ Lo detectó primero · temblando":"✓ Lo detectó primero · dejó de temblar")+'</td></tr>'+["cicese","usgs","ssn","emsc"].map(fila).join("");
+ $("fsNota").textContent=SIS.prueba?"Prueba manual: no se consultan las redes.":(ah-SIS.t0>=300000?"Análisis del sismo terminado a los 5 minutos. El conteo de personas sigue. ":"Validando cada 15 s"+(SIS.cons?" · última consulta "+hh(new Date(SIS.cons)):"")+". ")+"La intensidad es del sensor de este equipo; la magnitud la dan las redes, que publican minutos después. Fuentes: SSN (ssn.unam.mx), USGS (earthquake.usgs.gov), CICESE RESNOM (resnom.cicese.mx), EMSC (seismicportal.eu).";
+ $("fsSil").textContent=emerg&&emerg.k==="sismo"&&!emerg.sil&&!cfg.sil?"Silenciar":"Sonido apagado";
+ if(SIS.prueba)$("fs911").removeAttribute("href");else $("fs911").href="tel:911";
+ document.body.style.paddingTop=v.offsetHeight+"px"}
+$("fsSil").onclick=function(){if(emerg&&emerg.k==="sismo"){emerg.sil=true;callar();pintaFs();emite()}};
+$("fsFin").onclick=function(){fsFinN++;clearTimeout(fsFinT);fsFinT=setTimeout(function(){fsFinN=0;$("fsFin").textContent="Cerrar: 3 toques"},2500);if(fsFinN<3){$("fsFin").textContent="Cerrar: "+(3-fsFinN)+(3-fsFinN===1?" toque":" toques");return}fsFinN=0;$("fsFin").textContent="Cerrar: 3 toques";cierraSis()};
 
 /* ---- paso automático: tono de 19 kHz entre dos teléfonos ----
    movimiento = energía a los lados del tono (efecto Doppler); corte = caída del tono cuando un cuerpo lo tapa */
@@ -536,7 +611,7 @@ function tic(){var d=new Date();$("reloj").textContent=hh(d);$("fecha").textCont
  if(emerg){var s=Math.floor((Date.now()-emerg.t)/1000);$("eTie").textContent=dd(Math.floor(s/60))+":"+dd(s%60)}if(!PUB){emite();muestra(d)}}
 setInterval(tic,1000);setInterval(gira,2600);
 if(PUB){document.body.classList.add("publica");luz();var recibido=0,huella="";
- if(canal)canal.onmessage=function(e){var m=e.data;if(!m||!m.cfg)return;recibido=Date.now();var camb=JSON.stringify([m.dentro,m.cfg,m.activa,m.reg[0]])!==huella;huella=JSON.stringify([m.dentro,m.cfg,m.activa,m.reg[0]]);dentro=m.dentro;cfg=m.cfg;reg=m.reg;activa=m.activa;var ant=emerg;emerg=m.emerg;if(camb)pinta();if(ant||emerg)pintaEmer();
+ if(canal)canal.onmessage=function(e){var m=e.data;if(!m||!m.cfg)return;recibido=Date.now();var camb=JSON.stringify([m.dentro,m.cfg,m.activa,m.reg[0]])!==huella;huella=JSON.stringify([m.dentro,m.cfg,m.activa,m.reg[0]]);dentro=m.dentro;cfg=m.cfg;reg=m.reg;activa=m.activa;SIS=m.sis||null;var ant=emerg;emerg=m.emerg;if(camb)pinta();if(ant||emerg)pintaEmer();pintaFs();
   setV("db",m.db==null?"—":Math.round(m.db));barraM("db",m.db==null?0:(m.db-30)/80,m.db>=cfg.umb);setV("ac",m.ac==null?"—":m.ac.toFixed(2));barraM("ac",(m.ac||0)/1.5,m.ac>=cfg.sis)};
  setInterval(function(){if(recibido&&Date.now()-recibido>6000){activa=false;pinta();$("estT").textContent="Sin señal del equipo de control";$("estS").textContent="Los datos pueden no estar al día."}},3000)}
 ajustesUI();tam();pinta();pintaSit();iTr=-1;gira();tic();
