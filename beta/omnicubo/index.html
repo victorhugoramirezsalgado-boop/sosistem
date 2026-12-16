@@ -628,7 +628,7 @@ function llenaSel(){
 function registra(tipo){var r=lee("sos_omni_reg",[]);r.unshift({t:new Date().toISOString(),tipo:tipo});guarda("sos_omni_reg",r.slice(0,200));pintaRegistros()}
 function pintaRegistros(){var r=lee("sos_omni_reg",[]),ul=document.getElementById("registros");if(!ul)return;
  ul.innerHTML=r.length?r.slice(0,30).map(function(x){var d=new Date(x.t);return "<li>"+esc(x.tipo)+"<em>"+d.toLocaleDateString("es-MX")+" "+d.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})+"</em></li>"}).join(""):'<li>Sin registros todavía. Active la Terminal para crear el primero.<em></em></li>'}
-function encender(lista,motivo){sens.activo=true;setTimeout(function(){accion("Activó la Terminal")},50);document.body.classList.add('sosActivo');
+function encender(lista,motivo){sens.activo=true;MV.ini=0;MV.l=0;MV.d=0;MV.q=0;MV.fin=0;setTimeout(function(){accion("Activó la Terminal")},50);document.body.classList.add('sosActivo');
  lista.forEach(function(id){if(sens.on[id])return;sens.on[id]=true;
   if(id==="voz")micro();
   if(id==="sismo"||id==="caida"||id==="giro")movimiento();
@@ -656,17 +656,24 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
 function aviso(txt,ms){var m=document.getElementById("vivoMsg");m.textContent=txt;m.classList.add("ver");clearTimeout(msgT);msgT=setTimeout(function(){m.classList.remove("ver")},ms||3500)}
 function posibleEmergencia(tipo){var t=Date.now(),v=document.getElementById("vivo");v.classList.add("alerta");clearTimeout(alertaT);alertaT=setTimeout(function(){v.classList.remove("alerta")},8000);
  if(t-ultimaAlerta<10000)return;ultimaAlerta=t;tono([1,1,1,0,3,3,3,0,1,1,1]);aviso("Posible emergencia ("+tipo+"). Toque 911 o Avisar.",8000);registra("Posible emergencia: "+tipo)}
-var movOn=false,picos=[];
+var movOn=false,picos=[],MV={b:{x:0,y:0,z:0},l:0,u:0,ini:0,d:0,q:0,baja:0,fin:0,mano:0,umb:0.30};
 function movimiento(){if(movOn)return;movOn=true;
  var p=(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==="function")?DeviceMotionEvent.requestPermission():Promise.resolve("granted");
  p.then(function(r){if(r!=="granted"){setV("ac","sin permiso");movOn=false;return}addEventListener("devicemotion",function(e){if(!sens.activo)return;
-  var a=e.acceleration&&e.acceleration.x!==null?e.acceleration:null,v;
-  if(a)v=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);else{var g=e.accelerationIncludingGravity||{x:0,y:0,z:0};v=Math.abs(Math.sqrt(g.x*g.x+g.y*g.y+g.z*g.z)-9.81)}
+  /* Sin gravedad fija: cada equipo mide su propia gravedad en reposo (9.78 a 9.83 m/s² según el lugar y el sensor) y solo cuenta lo que se aparta de ella. */
+  var g=e.accelerationIncludingGravity;if(!g||g.x===null)return;
+  var t=performance.now(),dt=MV.u?Math.min(.2,(t-MV.u)/1000):.02;MV.u=t;if(!MV.ini)MV.ini=t;
+  var k=Math.min(1,dt/1.5);["x","y","z"].forEach(function(c){if(!MV.l)MV.b[c]=g[c];MV.b[c]+=(g[c]-MV.b[c])*k});MV.l=1;
+  var v=Math.hypot(g.x-MV.b.x,g.y-MV.b.y,g.z-MV.b.z);
   var rr=e.rotationRate||{},rot=Math.max(Math.abs(rr.alpha||0),Math.abs(rr.beta||0),Math.abs(rr.gamma||0));
-  var t=performance.now();if(v>1.2&&rot<120)picos.push(t);picos=picos.filter(function(x){return t-x<2000});var fuerte=picos.length>25;
-  setV("ac",v.toFixed(1));setV("giro",Math.round(rot));setV("ac2","Vibración: "+v.toFixed(1)+" m/s²"+(fuerte?" · movimiento sostenido":""));
+  var listo=t-MV.ini>10000,mano=rot>8;
+  if(mano){MV.d=0;MV.q=0;MV.mano=t}else if(v>=MV.umb){MV.baja=t;if(!MV.d)MV.d=t;MV.q=0}else{if(t-MV.baja>700)MV.d=0;if(!MV.q)MV.q=t}
+  if(MV.fin&&MV.q&&t-MV.q>5000&&t-MV.fin>60000)MV.fin=0;
+  var fuerte=listo&&!MV.fin&&!mano&&MV.d&&t-MV.d>=3000;
+  if(fuerte){MV.fin=t;MV.d=0;MV.q=0}
+  setV("ac",v.toFixed(2));setV("giro",Math.round(rot));setV("ac2",!listo?"Ajustando: deje el equipo quieto "+Math.ceil((10000-(t-MV.ini))/1000)+" s":mano||t-(MV.mano||-1e9)<1500?"En la mano: no cuenta como sismo":"Vibración: "+v.toFixed(2)+" m/s²"+(MV.d?" · sostenida":""));
   document.querySelectorAll('[data-l="sis"]').forEach(function(x){x.classList.toggle("alerta",fuerte)});if(fuerte)posibleEmergencia("movimiento fuerte");
-  document.querySelectorAll('[data-m="sis"]').forEach(function(m){m.classList.toggle("alto",fuerte);m.firstChild.style.width=Math.min(100,v/4*100)+"%"});
+  document.querySelectorAll('[data-m="sis"]').forEach(function(m){m.classList.toggle("alto",fuerte);m.firstChild.style.width=Math.min(100,v/1.5*100)+"%"});
  })}).catch(function(){setV("ac","sin permiso");movOn=false});
 }
 var oriOn=false;
