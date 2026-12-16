@@ -377,7 +377,7 @@ function pinta(){
  calcHoy();var n=total(),p=n/cfg.afo;if(zSuma()>n){zc={};guarda("zc",zc)}pintaZ();$("sitio").textContent=cfg.nom;$("nDentro").textContent=n;$("nDe").textContent="Aforo máximo "+cfg.afo+" · quedan "+Math.max(0,cfg.afo-n);$("aforo").innerHTML=cuboAforo(p);
  $("hEnt").textContent=hoy.e;$("hSal").textContent=hoy.s;$("hPri").textContent=dentro.menor+dentro.apoyo;
  var e=$("estado");e.className="estado"+(p>=.94?" lleno vivo":p>=.89?" lleno":activa?"":" espera");
- $("estT").textContent=p>=1?"Ocupación máxima rebasada":p>=.94?"Ocupación crítica: cierre el acceso":p>=.89?"Límite de ocupación: no deje entrar a más personas":p>=.8?"Capacidad al 80 %":activa?"Todo en orden":"Sensores apagados";
+ $("estT").textContent=p>=1?"Capacidad al 100 %":p>=.94?"Capacidad al 94 %":p>=.89?"Capacidad al 89 %":p>=.8?"Capacidad al 80 %":activa?"Todo en orden":"Sensores apagados";
  $("estS").textContent=p>=1?"Espere a que salga alguien para entrar.":activa?"Sonido, voz y movimiento en vigilancia.":PUB?"Enciéndala desde el equipo de control.":"Toque «Encender terminal» para empezar.";
  $("opAcc").innerHTML=cfg.acc.map(function(a,i){return '<button class="btn chico" data-a="'+i+'" aria-pressed="'+(i===accSel)+'">'+esc(a)+'</button>'}).join("");
  $("opTipo").innerHTML=TIPOS.map(function(t){return '<button class="btn chico" data-t="'+t[0]+'" aria-pressed="'+(t[0]===tipoSel)+'">'+t[1]+'</button>'}).join("");
