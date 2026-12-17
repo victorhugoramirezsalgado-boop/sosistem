@@ -1,8 +1,14 @@
 {
-  "version": "8.4.13",
+  "version": "8.4.14",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.14",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Buscador: se corrige el destino de «Caja Blanca» y «Control de envíos», que están en la pestaña Eventos de la Terminal, junto al envío al repositorio privado, y no en Estadísticas. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.13",
       "fecha": "2026-12-17",
