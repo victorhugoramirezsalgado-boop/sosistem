@@ -1,8 +1,14 @@
 {
-  "version": "8.4.15",
+  "version": "8.4.16",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.16",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Se corrige que la Terminal no cambiaba de pestaña cuando el buscador la llamaba con la página ya abierta: ahora atiende el cambio de ancla. «Caja Blanca» y «Control de envíos» llevan directo a su tarjeta en la pestaña Eventos y la resaltan. En el llavero, los avisos al guardar el token dejan de ser una línea roja casi invisible y salen en un recuadro, diciendo con claridad cuándo el código de 6 números no es el de la cuenta «SOSistem Beta». Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.15",
       "fecha": "2026-12-17",
