@@ -1,8 +1,14 @@
 {
-  "version": "8.4.7",
+  "version": "8.4.8",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.8",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Terminal: la clave de enlace del celular-sensor se muestra también como código QR para escanearla con la cámara del otro celular; el botón de compartir indica que funciona por AirDrop o WhatsApp. Biblioteca qrcode-generator 1.4.4 (licencia MIT). Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.7",
       "fecha": "2026-12-17",
