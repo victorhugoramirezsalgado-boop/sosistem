@@ -1,8 +1,14 @@
 {
-  "version": "8.4.23",
+  "version": "8.4.24",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.24",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Video de presentación de 30 segundos, armado a partir del de 60: conserva el problema, la marca con «alerta temprana sin cámaras», qué detecta, cómo va del sensor a la ayuda, para quién es y el cierre con el lema; la música se recorta en una sola pieza y el remate original cae justo sobre la última placa. Queda en la portada, con liga a la versión completa de 60 s. El botón rojo pasa a llamarse «S.S.O.S. · Terminal», que es el nombre del módulo. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.23",
       "fecha": "2026-12-17",
