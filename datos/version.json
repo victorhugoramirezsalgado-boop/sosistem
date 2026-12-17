@@ -1,8 +1,14 @@
 {
-  "version": "8.4.19",
+  "version": "8.4.20",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.20",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Pantalla S.O.S.: la cinta de arriba deja de afirmar que el sistema sigue encendido cuando no hay un solo sensor activo —ahora dice «SOSistem está apagado» y apaga el punto verde— y se agrega «Abrir el sitio», que sale del visor y lleva de verdad a la página principal, en lugar de dejar al usuario atrapado dentro del marco. Portada: el botón de la Terminal baja de la barra superior al encabezado, sin el triángulo, y en la barra superior queda «Índice del sitio» en lugar de «Pestañas del sistema». Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.19",
       "fecha": "2026-12-17",
