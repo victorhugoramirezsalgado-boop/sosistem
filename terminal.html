@@ -83,6 +83,12 @@
               <button class="t-btn" type="button" id="enl-compartir">Enviar enlace a la pantalla</button>
               <button class="t-btn" type="button" id="enl-nuevo">Código nuevo</button>
             </div>
+            <label class="t-nota" style="display:block;margin:10px 0 0">Mi ubicación para la terminal enlazada
+              <select id="enl-ubic" style="display:block;width:100%;margin-top:4px;font:inherit;padding:8px;border-radius:10px">
+                <option value="emergencia">Solo en emergencia (auxilio, SOS o caída) · recomendado</option>
+                <option value="nunca">Nunca compartir mi ubicación</option>
+                <option value="siempre">Siempre, mientras esté enlazado</option>
+              </select></label>
           </div>
           <form id="enl-pantalla" class="t-enl-form" hidden autocomplete="off">
             <label>Código del sensor<input id="enl-codigo" maxlength="7" autocapitalize="characters" spellcheck="false" placeholder="ABCDEF"></label>

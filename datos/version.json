@@ -1,8 +1,14 @@
 {
-  "version": "8.4.5",
+  "version": "8.4.6",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.6",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Terminal: quien porta el celular-sensor decide si comparte su ubicación con la terminal enlazada: «Solo en emergencia (auxilio, SOS o caída)» (predeterminado), «Nunca» o «Siempre». Fuera de una emergencia la terminal muestra «privada». Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.5",
       "fecha": "2026-12-17",
