@@ -275,7 +275,8 @@
     </div>
     <div class="t-card">
       <div class="t-fila"><h2>Registro</h2><select id="filtro" aria-label="Filtrar eventos"><option value="">Todos</option></select></div>
-      <p class="t-nota">Marca cada evento como válido o falsa alarma: así se calcula el porcentaje de error del sistema.</p>
+      <div class="t-fila"><span class="t-nota" id="val-pend">—</span><button type="button" class="t-mini" id="btn-validar-todas">Marcar todas como válidas</button></div>
+      <p class="t-nota">Marca cada evento como válido o falsa alarma: así se calcula el porcentaje de error del sistema. El botón de arriba marca de una vez todas las que aún no tienen calificación; las falsas alarmas se corrigen después una por una.</p>
       <ol class="t-ev" id="eventos"></ol>
     </div>
     <div class="t-card">
@@ -436,7 +437,7 @@
 <script src="assets/llavero.js?v=7.1.0"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/codigo-cubico.js"></script>
-<script src="assets/terminal.js?v=8.4.16"></script>
+<script src="assets/terminal.js?v=8.4.17"></script>
 <script src="assets/calor.js?v=7.1.0"></script>
 <script src="assets/detectar-ya.js?v=7.1.0"></script>
 <script src="assets/modo-facil.js?v=7.1.0"></script>

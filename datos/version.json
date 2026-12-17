@@ -1,8 +1,14 @@
 {
-  "version": "8.4.16",
+  "version": "8.4.17",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.17",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Se corrige la causa de que el llavero no guardara el token: la clave que se da de alta en Google Authenticator se generaba de nuevo cada vez que se abría la ventana, de modo que el código de 6 números ya nunca coincidía. Ahora esa clave se conserva hasta terminar la configuración, hay un botón «Probar el código» para comprobarla sin el token y una liga para generar una clave nueva a propósito. El QR se dibuja con la copia del propio sitio y ya no depende de un servicio externo. En el Registro se agrega «Marcar todas como válidas», con el número de eventos sin calificar a la vista. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.16",
       "fecha": "2026-12-17",
