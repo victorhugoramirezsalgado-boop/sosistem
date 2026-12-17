@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versiones · SOSistem©</title>
+<meta name="description" content="Historial de versiones publicadas de SOSistem©, con fecha y resumen de cada cambio.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<style>
+:root{--or:#DB641C;--or2:#A9480F;--az:#0F2A4A;--tinta:#2B2B2B;--papel:#FAF6EE;--linea:#DDE2EA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--az);color:#fff;padding:18px 16px}
+header .w,main{max-width:860px;margin:0 auto}
+header h1{margin:.2rem 0 0;font-size:1.5rem;letter-spacing:.01em}
+header a{color:#fff;font-weight:700;text-decoration:none;border-bottom:2px solid var(--or)}
+main{padding:20px 16px 60px}
+.hoy{background:#fff;border:2px solid var(--or);border-radius:14px;padding:14px 16px;margin-bottom:20px}
+.hoy b{font-size:1.5rem;color:var(--or2)}
+ol{list-style:none;margin:0;padding:0}
+li{background:#fff;border:1px solid var(--linea);border-left:5px solid var(--or);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+li h2{margin:0 0 .2rem;font-size:1.1rem}
+li time{color:#6b7280;font-size:.9rem}
+li p{margin:.5rem 0 0;text-align:justify}
+footer{border-top:1px solid var(--linea);margin-top:30px;padding-top:14px;font-size:.85rem;color:#6b7280;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="./">← Inicio</a><h1>Versiones de SOSistem©</h1></div></header>
+<main>
+  <div class="hoy">Versión publicada: <b id="v-hoy">…</b> <span id="v-fecha"></span></div>
+  <p id="v-esquema" style="color:#6b7280"></p>
+  <ol id="v-lista"><li><p>Cargando el historial…</p></li></ol>
+  <footer>© 2026 Víctor Hugo Ramírez Salgado, autor y titular · Ensenada, Baja California, México</footer>
+</main>
+<script src="assets/cubo-rt.js?v=6.1"></script>
+<script src="assets/buscador.js?v=5"></script>
+<script>
+(function(){
+  var esc=function(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  fetch("datos/version.json?t="+Date.now()).then(function(r){return r.json()}).then(function(d){
+    document.getElementById("v-hoy").textContent=d.version||"—";
+    document.getElementById("v-fecha").textContent=d.fecha?"· "+d.fecha:"";
+    if(d.esquema)document.getElementById("v-esquema").textContent=d.esquema;
+    var h=d.historial||[];
+    document.getElementById("v-lista").innerHTML=h.length?h.map(function(x){
+      return '<li><h2>'+esc(x.v)+(x.serie?' <span style="color:#6b7280;font-weight:400">· serie '+esc(x.serie)+'</span>':'')+
+        '</h2><time>'+esc(x.fecha||"")+'</time><p>'+esc(x.resumen||"")+'</p></li>'}).join("")
+      :'<li><p>Todavía no hay historial registrado.</p></li>';
+  }).catch(function(){document.getElementById("v-lista").innerHTML='<li><p>No se pudo leer el historial de versiones en este momento.</p></li>'});
+})();
+</script>
+</body>
+</html>

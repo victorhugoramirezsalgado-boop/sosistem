@@ -63,16 +63,24 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
 .hx-marca sup{font-size:.35em;vertical-align:super}
 
 /* Barra superior */
-.util{background:var(--bg-alt);border-bottom:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
+.util{background:var(--bg-alt);border-bottom:1px solid var(--line);font-size:.95rem;color:var(--muted)}
 .util .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:flex-end;align-items:center;padding-block:.35rem}
+.mision{background:var(--az-banda,#0F2A4A);color:#fff;border-bottom:3px solid #DB641C}
+.mision .wrap{padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));display:grid;gap:.45rem}
+.mision p{margin:0;font-size:.97rem;line-height:1.45;text-align:left}
+.mision b{color:#F0A066}
+@media (min-width:860px){.mision .wrap{grid-template-columns:1fr 1fr;gap:1.4rem}}
 .util a{text-decoration:none}
+.util-g{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.3rem .9rem}
+.util-g b{font-weight:700;color:var(--brand-text,#A9480F)}
+@media (max-width:760px){.util .wrap{justify-content:flex-start}.util-g{width:100%;margin-left:0!important}}
 .util select{font:inherit;border:0;background:transparent;color:var(--muted);max-width:11rem}
 
 /* Encabezado */
 .site-head{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--surface)}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.8rem}
-.nav{display:flex;gap:1.6rem;font-size:.95rem;font-weight:500}
+.nav{display:flex;gap:1.6rem;font-size:1.08rem;font-weight:600}
 .nav a{text-decoration:none;padding-block:.4rem}
 .nav a:hover{color:var(--brand-text)}
 .head-actions{display:flex;gap:.6rem;align-items:center}
@@ -86,7 +94,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:980px){
   .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--surface);border-bottom:1px solid var(--line);padding:.5rem max(16px, env(safe-area-inset-right, 0px)) 1rem max(16px, env(safe-area-inset-left, 0px))}
   .nav.open{display:flex}
-  .nav a{padding:.8rem 0;border-bottom:1px solid var(--line)}
+  .nav a{padding:1rem .2rem;border-bottom:1px solid var(--line);font-size:1.25rem;font-weight:700}
   .menu-btn{display:inline-flex}
 }
 @media (max-width:600px){
@@ -481,7 +489,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <body>
 <div class="util">
   <div class="wrap">
-    <a href="#indice" style="margin-left:auto">Índice del sitio</a>
+    <span class="util-g" style="margin-left:auto"><b>El sistema:</b>
+      <a href="anterior.html#funciona">Cómo funciona</a>
+      <a href="#clientes">Para quién</a>
+      <a href="#indice">Mapa del sitio</a></span>
+    <span class="util-g"><b>Documentación:</b>
+      <a href="versiones.html">Versiones</a>
+      <a href="#nomenclaturas">Nomenclatura</a>
+      <a href="anterior.html#fuentes">Referencias</a>
+      <a href="#registros">Registros</a>
+      <a href="#contacto">Contacto</a></span>
     <label for="lang" style="display:flex;gap:.35rem;align-items:center">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
       <span class="sr">Idioma</span>
@@ -490,6 +507,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 </div>
 
+<div class="mision"><div class="wrap">
+  <p><b>Misión.</b> Que ninguna emergencia dentro de un espacio cerrado pase inadvertida: detectarla en el instante en que ocurre y avisar a quien puede ayudar, sin cámaras y sin grabaciones.</p>
+  <p><b>Objetivo.</b> Reducir el tiempo que transcurre entre el hecho y la ayuda, porque cada vida cuenta y cada segundo importa.</p>
+</div></div>
 <header class="site-head">
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="SOSistem, inicio">

@@ -1,8 +1,14 @@
 {
-  "version": "8.4.21",
+  "version": "8.4.22",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.22",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Portada: arriba de todo se agrega una banda con la misión y el objetivo del sistema, redactada a partir de los textos que ya estaban en el sitio y del lema del titular, sujeta a su confirmación. La barra superior queda ordenada en dos departamentos —«El sistema»: cómo funciona, para quién y mapa del sitio; «Documentación»: versiones, nomenclatura, referencias, registros y contacto— con letra más grande, y el menú del encabezado también crece para leerse sin esfuerzo. Nueva página versiones.html con el historial completo de versiones publicadas. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.21",
       "fecha": "2026-12-17",
