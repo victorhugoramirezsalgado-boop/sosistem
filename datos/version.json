@@ -1,8 +1,14 @@
 {
-  "version": "8.4.3",
+  "version": "8.4.4",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.4",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Terminal: el botón SOS de la portada fija el umbral de ruido en 95 dB (antes hasta 85 dB), para que solo lo active un grito de auxilio o una explosión y no la voz fuerte. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.3",
       "fecha": "2026-12-17",
