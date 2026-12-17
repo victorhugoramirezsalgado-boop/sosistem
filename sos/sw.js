@@ -1,4 +1,4 @@
-/* SOSistem™ · service worker de la Terminal inmediata (/sos/), en claro por decisión de VHRS.
+/* SOSistem© · service worker de la Terminal inmediata (/sos/), en claro por decisión de VHRS.
    © Víctor Hugo Ramírez Salgado (VHRS). Guarda la pantalla para que abra sin red; no guarda voz, imágenes ni lecturas. */
 const C="sosistem-sos-v9";
 const A=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","../assets/cubo-rt.js?v=sos9","../assets/sos-inicio.js?v=sos9"];

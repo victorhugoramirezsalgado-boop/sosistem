@@ -1,5 +1,5 @@
 {
- "_nota": "Contenu du Résumé exécutif global de SOSistem™ (herramientas/ejecutiva-global.mjs). Chaque langue dispose de son propre fichier avec les mêmes clés. Les balises <b>, <i> et <br> sont autorisées.",
+ "_nota": "Contenu du Résumé exécutif global de SOSistem© (herramientas/ejecutiva-global.mjs). Chaque langue dispose de son propre fichier avec les mêmes clés. Les balises <b>, <i> et <br> sont autorisées.",
  "lang": "fr",
  "locale": "fr-FR",
  "doc_titulo": "Résumé exécutif global",
@@ -81,7 +81,7 @@
   "Organisation mondiale de la Santé. (2025, 1er octobre). <i>Envejecimiento y salud</i> [Aide-mémoire]. <a href=\"https://www.who.int/es/news-room/fact-sheets/detail/ageing-and-health\">www.who.int/es/news-room/fact-sheets/detail/ageing-and-health</a>",
   "Organisation météorologique mondiale. (2025, 12 novembre). <i>Early warning systems reach new heights, but critical gaps jeopardize global progress</i>. <a href=\"https://public.wmo.int/node/37885\">public.wmo.int/node/37885</a>",
   "Pacheco, A. (2025, 9 janvier). <i>Estados que registraron más sismos en 2024</i> [d'après les données du Reporte Anual del Servicio Sismológico Nacional, UNAM]. adn40. <a href=\"https://www.adn40.mx/mexico/2025-01-09/estados-registraron-mas-sismos-2024-fallas-geologicas/\">www.adn40.mx/mexico/2025-01-09/estados-registraron-mas-sismos-2024-fallas-geologicas/</a>",
-  "Ramírez Salgado, V. H. ({anio}). <i>SOSistem™: Sistema S.O.S.©, versión {ver}</i> [Site web et documentation technique]. <a href=\"https://sosistem.com/\">sosistem.com/</a>",
+  "Ramírez Salgado, V. H. ({anio}). <i>SOSistem©: Sistema S.O.S.©, versión {ver}</i> [Site web et documentation technique]. <a href=\"https://sosistem.com/\">sosistem.com/</a>",
   "Secretaría de Economía. (2002). <i>NOM-008-SCFI-2002. Sistema General de Unidades de Medida</i>. Diario Oficial de la Federación.",
   "Secretaría de Economía. (s. d.). <i>Ensenada: perfil del municipio</i> [DataMéxico]. Consulté le {hoy}, sur <a href=\"https://www.economia.gob.mx/datamexico/es/profile/geo/ensenada\">www.economia.gob.mx/datamexico/es/profile/geo/ensenada</a>",
   "Secretaría de Educación Pública. (2025). <i>Principales cifras del Sistema Educativo Nacional 2024-2025</i>. <a href=\"https://www.planeacion.sep.gob.mx/Doc/estadistica_e_indicadores/principales_cifras/principales_cifras_2024_2025.pdf\">www.planeacion.sep.gob.mx/Doc/estadistica_e_indicadores/principales_cifras/principales_cifras_2024_2025.pdf</a>",
@@ -226,7 +226,7 @@
   ]
  ],
  "simbolos_n": "Les nombres et symboles suivent la norme internationale sur les grandeurs et unités ISO 80000-1 et, au Mexique, la NOM-008-SCFI-2002 (Sistema General de Unidades de Medida). Les données proviennent de sources officielles ou d'organisations internationales et sont citées avec l'auteur et l'année.",
- "r_lead": "SOSistem™ détecte en quelques secondes une personne au sol, un séisme, une fuite de gaz ou une situation de violence dans les toilettes, vestiaires, cabines et espaces confinés, sans caméras ni enregistrement, et fait remonter l'alerte jusqu'au 911.",
+ "r_lead": "SOSistem© détecte en quelques secondes une personne au sol, un séisme, une fuite de gaz ou une situation de violence dans les toilettes, vestiaires, cabines et espaces confinés, sans caméras ni enregistrement, et fait remonter l'alerte jusqu'au 911.",
  "r_prob_t": "Le problème",
  "r_prob": "Chaque année, <b>684 000 personnes meurent des suites d'une chute</b> et <b>37,3 millions</b> de chutes nécessitent des soins médicaux (OMS, 2021). Près de <b>3 millions de personnes</b> meurent de causes liées au travail (OIT, 2023). Là où la loi et la dignité interdisent les caméras, une urgence peut passer inaperçue pendant des minutes décisives.",
  "r_sol_t": "La solution",
@@ -235,7 +235,7 @@
  "r_esc": "<b>82 %</b> des personnes de 10 ans ou plus possèdent un téléphone portable (UIT, 2025) : chaque téléphone peut être capteur, écran ou les deux. Rien qu'au Mexique, on compte <b>258 522 écoles</b> (SEP, 2025) et <b>17,7 millions</b> de personnes de 60 ans ou plus (INEGI, 2026).",
  "r_ali_t": "L'alignement",
  "r_ali": "Contribue à l'ODD 3 et aux cibles 8.8 et 11.5, à l'objectif g du Cadre de Sendai et à l'initiative « Alertes précoces pour tous » (voir chapitre 7). Là où l'alerte précoce est limitée, la mortalité due aux catastrophes est <b>près de six fois plus élevée</b> (UNDRR et OMM, 2024).",
- "r_dif_t": "Ce qui distingue SOSistem™",
+ "r_dif_t": "Ce qui distingue SOSistem©",
  "r_dif": [
   [
    "Sans caméras",
@@ -323,7 +323,7 @@
   "mxp_t": "ports maritimes au Mexique",
   "mxp_f": "The Logistics World, 2024"
  },
- "u_lead": "SOSistem™ fonctionne partout où des personnes se trouvent dans des espaces qui ne peuvent pas être surveillés par caméra. Le tableau présente l'<b>univers d'intervention</b> à partir de chiffres officiels et un <b>scénario illustratif de 1 %</b> pour mesurer la portée. Il ne s'agit pas d'une projection de ventes : la portée et l'investissement sont définis selon les besoins de chaque site.",
+ "u_lead": "SOSistem© fonctionne partout où des personnes se trouvent dans des espaces qui ne peuvent pas être surveillés par caméra. Le tableau présente l'<b>univers d'intervention</b> à partir de chiffres officiels et un <b>scénario illustratif de 1 %</b> pour mesurer la portée. Il ne s'agit pas d'une projection de ventes : la portée et l'investissement sont définis selon les besoins de chaque site.",
  "u_cols": [
   "Univers",
   "Taille",
@@ -437,11 +437,11 @@
  "img_pie": "Images : rendus et écrans de référence du système.",
  "cel_lead": "Les <b>téléphones portables, tablettes, ordinateurs et autres appareils, connectés ou non à un réseau</b>, peuvent fonctionner comme <b>capteurs</b>, comme <b>terminaux (écrans) d'observation et d'information</b>, ou comme <b>les deux à la fois</b>.",
  "cel_imp_t": "Impact",
- "cel_imp": "Chaque personne peut télécharger SOSistem™ sur son téléphone, l'activer et le relier à un proche 24 heures sur 24, 7 jours sur 7 : en cas de chute, lorsqu'elle prononce les mots « S.O.S. » ou « au secours », ou lorsque le système détecte lui-même la chute, le proche reçoit l'alerte instantanément. Avec 82 % des personnes de 10 ans ou plus équipées d'un téléphone portable (UIT, 2025), la protection peut atteindre des milliards de personnes sans installer un seul équipement.",
+ "cel_imp": "Chaque personne peut télécharger SOSistem© sur son téléphone, l'activer et le relier à un proche 24 heures sur 24, 7 jours sur 7 : en cas de chute, lorsqu'elle prononce les mots « S.O.S. » ou « au secours », ou lorsque le système détecte lui-même la chute, le proche reçoit l'alerte instantanément. Avec 82 % des personnes de 10 ans ou plus équipées d'un téléphone portable (UIT, 2025), la protection peut atteindre des milliards de personnes sans installer un seul équipement.",
  "cel_imp_b": "Sans enregistrer ni vidéo, ni voix, ni conversations : uniquement une aide instantanée.",
  "cel_como_t": "Comment ça marche",
  "cel_como": [
-  "<b>Télécharger et activer</b> SOSistem™, sans inscription.",
+  "<b>Télécharger et activer</b> SOSistem©, sans inscription.",
   "<b>Relier à un proche</b> avec la même phrase sur les deux appareils, une seule fois.",
   "<b>Détecter</b> la chute, les mots d'appel au secours ou l'immobilité, même si la personne ne peut pas toucher l'écran.",
   "<b>Alerter instantanément</b> le proche ; si personne ne répond, l'alerte remonte jusqu'au 911.",
@@ -454,7 +454,7 @@
  "cel_sens_fij": "Radar mmWave, mouvement, distance, volume sonore, fumée, gaz, oxygène, hydrogène, ammoniac, chaleur, froid, lumière et obscurité, eau au sol, masse, espace et capacité, inventaire des personnes et temps de présence.",
  "cel_estado": "<b>État :</b> le Terminal sur téléphone fonctionne en version d'essai ouverte au public, avec la voix toujours active et une liaison entre téléphone et écran par phrase ; la liaison familiale permanente 24 h/24, 7 j/7 est en cours de développement.",
  "cel_foto": "Essai « Personne au sol » avec alerte N0–N3",
- "acc_lead": "En situation d'urgence, tout le monde ne peut pas entendre, voir ou parler. SOSistem™ transmet chaque alerte par quatre voies complémentaires pour que l'alerte et l'aide parviennent à tous.",
+ "acc_lead": "En situation d'urgence, tout le monde ne peut pas entendre, voir ou parler. SOSistem© transmet chaque alerte par quatre voies complémentaires pour que l'alerte et l'aide parviennent à tous.",
  "acc_br_t": "Braille : comment demander de l'aide sans voir l'écran (proposition)",
  "acc_br": [
   "<b>Plaque braille</b> à côté de chaque terminal et dans les cabines, portant le mot « SOS » et l'indication du bouton d'aide.",
@@ -466,7 +466,7 @@
  "ali_cols": [
   "Cadre mondial",
   "Ce qu'il énonce (texte officiel)",
-  "Contribution de SOSistem™"
+  "Contribution de SOSistem©"
  ],
  "ali": [
   [
@@ -572,7 +572,7 @@
  ],
  "inv_t": "Investissement et service",
  "inv": "La portée, l'investissement et le service sont définis selon les besoins de chaque site, après un diagnostic gratuit. La proposition financière est présentée séparément.",
- "nota_911": "SOSistem™ ne remplace pas les services officiels d'urgence.",
+ "nota_911": "SOSistem© ne remplace pas les services officiels d'urgence.",
  "aliados_t": "Appel à partenaires",
  "aliados": [
   "<b>Gouvernements et protection civile :</b> pilotes dans les écoles et les bureaux recevant du public.",
@@ -580,7 +580,7 @@
   "<b>Organisations multilatérales :</b> réplication régionale dans le cadre de l'initiative « Alertes précoces pour tous ».",
   "<b>Milieu universitaire :</b> validation scientifique des délais d'alerte et des fausses alertes."
  ],
- "firma_autor": "Auteur de Sistema S.O.S.© et de SOSistem™",
+ "firma_autor": "Auteur de Sistema S.O.S.© et de SOSistem©",
  "firma_leyenda": "Plus de 20 ans dans le secteur portuaire ; formations internationales OEA-CIP, OMI, Université de Cantabrie, ValenciaPort et Chine.",
  "firma_g": [
   "MBA · CETYS Universidad · Cédula professionnelle",

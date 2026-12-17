@@ -4,7 +4,7 @@
 
 | Archivo | Obra |
 |---|---|
-| sos.svg | SOSistem™ · Sistema S.O.S.© |
+| sos.svg | SOSistem© · Sistema S.O.S.© |
 | ssos.svg | S.S.O.S.™ |
 | ccub.svg | Código Cúbico© |
 | cint.svg | Cubo Interior© |

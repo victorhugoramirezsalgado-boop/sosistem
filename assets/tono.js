@@ -1,5 +1,5 @@
 /* ============================================================
-   Tono © · Deslizador de luminancia para SOSistem™ (Sistema S.O.S.©)
+   Tono © · Deslizador de luminancia para SOSistem© (Sistema S.O.S.©)
    Obra de Víctor Hugo Ramírez Salgado · Safe Creative 2609046908578
    Un solo deslizador continuo (0–100) gradúa la luminancia de toda la
    página: de la marca de agua casi invisible (0) al día claro (100),

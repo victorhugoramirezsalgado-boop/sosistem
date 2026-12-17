@@ -1,4 +1,4 @@
-/* SOSistem™ · sitio sin internet · © Víctor Hugo Ramírez Salgado
+/* SOSistem© · sitio sin internet · © Víctor Hugo Ramírez Salgado
    Guarda el sitio en el teléfono la primera vez que se abre con conexión. Con internet siempre intenta
    la versión más reciente; sin internet muestra la última guardada. El panel de administrador no se guarda. */
 const CACHE = "sosistem-sitio-10.4.13";

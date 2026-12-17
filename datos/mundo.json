@@ -1,7 +1,7 @@
 {
   "titulo": "Datos del mundo en vivo",
   "actualizado": "2026-10-29",
-  "nota": "Contadores calculados en el navegador a partir de cifras anuales oficiales (no copian a Worldometers). 'poblacion' = base al 1-jul-2026 más el crecimiento anual; 'anio' = cifra anual repartida desde el 1 de enero (y desde las 0:00 para 'hoy'); 'fijo' = último dato publicado. © Víctor Hugo Ramírez Salgado · SOSistem™",
+  "nota": "Contadores calculados en el navegador a partir de cifras anuales oficiales (no copian a Worldometers). 'poblacion' = base al 1-jul-2026 más el crecimiento anual; 'anio' = cifra anual repartida desde el 1 de enero (y desde las 0:00 para 'hoy'); 'fijo' = último dato publicado. © Víctor Hugo Ramírez Salgado · SOSistem©",
   "ref": "2026-07-01T00:00:00Z",
   "categorias": [
     {

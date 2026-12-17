@@ -672,7 +672,7 @@ body.present .hero { padding-top: 40px; }
 .eq-cara .eq-morse { margin-bottom: 0; }
 .gal-ancha { margin: 0 0 12px; padding: 10px; } .gal-ancha img { width: 100%; height: auto; border-radius: 9px; display: block; } .gal-ancha figcaption { font-size: .88rem; color: var(--ink-2); margin-top: 8px; }
 
-/* Logo giratorio SOSistem™: cubo rojo de 6 caras con palabras vitales en Morse (oct-2026) */
+/* Logo giratorio SOSistem©: cubo rojo de 6 caras con palabras vitales en Morse (oct-2026) */
 .logo-giro { --lg: 30px; width: 60px; height: 60px; flex: none; display: block; perspective: 330px; }
 .lg-cubo { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; animation: lg-giro 18s cubic-bezier(.6,0,.3,1) infinite; }
 .lg-cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }

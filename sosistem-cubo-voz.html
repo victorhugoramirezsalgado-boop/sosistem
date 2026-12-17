@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>SOSistem™ · Cubo con voz</title>
+<title>SOSistem© · Cubo con voz</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="author" content="Víctor Hugo Ramírez Salgado">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,7 +12,7 @@
 var stand=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone||p.get("portada");
 if(stand){
  var sp=document.createElement("div");sp.id="splash";
- sp.innerHTML='<div class="logo" style="font-size:30px;margin-bottom:26px"><b>SOS</b>istem<sup>™</sup> <span style="font:500 13px Helvetica,Arial,sans-serif;color:#e8892b;border:1px solid #e8892b;border-radius:10px;padding:1px 9px;margin-left:6px">beta</span></div>';
+ sp.innerHTML='<div class="logo" style="font-size:30px;margin-bottom:26px"><b>SOS</b>istem<sup>©</sup> <span style="font:500 13px Helvetica,Arial,sans-serif;color:#e8892b;border:1px solid #e8892b;border-radius:10px;padding:1px 9px;margin-left:6px">beta</span></div>';
  var es=document.querySelector(".escena").cloneNode(true);es.style.margin="0";sp.appendChild(es);
  var tx=document.createElement("div");tx.style.cssText="color:#d9cdb4;margin-top:30px;font-size:17px";tx.textContent=actual.n;sp.appendChild(tx);
  document.body.appendChild(sp);
@@ -84,7 +84,7 @@ footer{margin-top:34px;padding:20px 0 30px;border-top:1px solid var(--ln);font-s
 </style>
 </head>
 <body>
-<header class="top"><div class="w"><div class="logo"><b>SOS</b>istem<sup>™</sup> <span style="font:500 12px Helvetica,Arial,sans-serif;color:#e8892b;border:1px solid #e8892b;border-radius:10px;padding:1px 8px;margin-left:6px">beta</span></div><button id="morse" title="Toque para escuchar S.O.S. en Morse">··· ––– ···</button></div></header>
+<header class="top"><div class="w"><div class="logo"><b>SOS</b>istem<sup>©</sup> <span style="font:500 12px Helvetica,Arial,sans-serif;color:#e8892b;border:1px solid #e8892b;border-radius:10px;padding:1px 8px;margin-left:6px">beta</span></div><button id="morse" title="Toque para escuchar S.O.S. en Morse">··· ––– ···</button></div></header>
 <main class="w">
 <section class="hero">
 <small>Alerta temprana para salvaguardar la vida humana</small>
@@ -110,7 +110,7 @@ footer{margin-top:34px;padding:20px 0 30px;border-top:1px solid var(--ln);font-s
 </div></div>
 <div class="fila"><button class="btn s" id="verqr">Ver código QR</button><button class="btn s" id="pausa">Pausar giro</button></div>
 <p class="nota">Instalación: en Chrome del iPhone, Compartir y «Agregar a pantalla de inicio». En Android y escritorio, el botón «Hacer aplicación» abre la instalación. El ícono del iPhone es fijo; el cubo gira dentro de la aplicación.</p>
-<footer>© 2026 Víctor Hugo Ramírez Salgado. SOSistem™ · Sistema S.O.S.© · Cubo Morse©. Sistema en etapa piloto: no reemplaza al 911 ni a los servicios oficiales de emergencia. Liga por autoría de VHRS (Víctor Hugo Ramírez Salgado).</footer>
+<footer>© 2026 Víctor Hugo Ramírez Salgado. SOSistem© · Sistema S.O.S.© · Cubo Morse©. Sistema en etapa piloto: no reemplaza al 911 ni a los servicios oficiales de emergencia. Liga por autoría de VHRS (Víctor Hugo Ramírez Salgado).</footer>
 </main>
 <div id="modal" role="dialog" aria-label="Código QR"><div id="qrgrande"></div><p id="qrtxt"></p><button class="btn p" style="flex:none;width:200px;margin-top:16px" id="cerrar">Cerrar</button></div>
 
@@ -136,7 +136,7 @@ function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f
 var p=new URLSearchParams(location.search),an=p.get("area");
 var actual=AREAS.filter(function(a){return norm(a.n)==norm(an||"")})[0]||AREAS[0];
 $("areaNom").textContent=actual.n;
-document.title="SOSistem™ · "+actual.n;
+document.title="SOSistem© · "+actual.n;
 
 /* Índice con filtro */
 function pintar(f){
@@ -236,7 +236,7 @@ $("app").onclick=function(){
 var stand=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone||p.get("portada");
 if(stand){
  var sp=document.createElement("div");sp.id="splash";
- sp.innerHTML='<div class="logo" style="font-size:30px;margin-bottom:26px"><b>SOS</b>istem<sup>™</sup> <span style="font:500 13px Helvetica,Arial,sans-serif;color:#e8892b;border:1px solid #e8892b;border-radius:10px;padding:1px 9px;margin-left:6px">beta</span></div>';
+ sp.innerHTML='<div class="logo" style="font-size:30px;margin-bottom:26px"><b>SOS</b>istem<sup>©</sup> <span style="font:500 13px Helvetica,Arial,sans-serif;color:#e8892b;border:1px solid #e8892b;border-radius:10px;padding:1px 9px;margin-left:6px">beta</span></div>';
  var es=document.querySelector(".escena").cloneNode(true);es.style.margin="0";sp.appendChild(es);
  var tx=document.createElement("div");tx.style.cssText="color:#d9cdb4;margin-top:30px;font-size:17px";tx.textContent=actual.n;sp.appendChild(tx);
  document.body.appendChild(sp);
@@ -249,6 +249,6 @@ if(stand){
 </script>
 <script src="assets/cubo-rt.js?v=6.1"></script>
 <script src="assets/visitas.js?v=1" defer></script>
-<script src="assets/buscador.js?v=2"></script>
+<script src="assets/buscador.js?v=3"></script>
 </body>
 </html>

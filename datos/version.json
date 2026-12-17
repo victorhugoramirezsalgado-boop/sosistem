@@ -1,8 +1,14 @@
 {
-  "version": "8.4.14",
+  "version": "8.4.15",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.15",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Logotipo Hipercubo©: el cubo naranja de afuera gira solo y adentro se mueven cubos al 30 % de transparencia; la cabecera de cada pantalla lleva ese cubo y el nombre de la sección en la que está. El botón de búsqueda pasa a ser una lupa redonda a la mitad del borde derecho, para que no tape el contenido. En todo el sistema la marca se escribe «SOSistem©»; sólo se conserva «SOSistem™» en los textos que citan el trámite de marca ante el IMPI. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.14",
       "fecha": "2026-12-17",
@@ -97,7 +103,7 @@
       "v": "8.3.19",
       "fecha": "2026-11-18",
       "serie": "B",
-      "resumen": "Aprendizaje ligado a CUBO33 (cubo33.com): botones «Abrir CUBO33» que se abren en otra pestaña con botón para regresar a SOSistem™; nueva entrada 5.6 en el índice; botones en relieve (3D) en las páginas con el estilo general."
+      "resumen": "Aprendizaje ligado a CUBO33 (cubo33.com): botones «Abrir CUBO33» que se abren en otra pestaña con botón para regresar a SOSistem©; nueva entrada 5.6 en el índice; botones en relieve (3D) en las páginas con el estilo general."
     },
     {
       "v": "8.3.18",
@@ -205,7 +211,7 @@
       "v": "8.3.1",
       "fecha": "2026-11-09",
       "serie": "B",
-      "resumen": "Índice · Registros del autor actualizado a 32 registros en Safe Creative (31 obras y 1 página web): se agregan el Logotipo SOSistem™ y cubo giratorio, el Hipercubo 33© y el registro de la página web; se corrige el título del registro 2610257441013."
+      "resumen": "Índice · Registros del autor actualizado a 32 registros en Safe Creative (31 obras y 1 página web): se agregan el Logotipo SOSistem© y cubo giratorio, el Hipercubo 33© y el registro de la página web; se corrige el título del registro 2610257441013."
     },
     {
       "v": "8.3.0",
@@ -235,7 +241,7 @@
       "v": "8.2.3",
       "fecha": "2026-11-09",
       "serie": "B",
-      "resumen": "Índice: se agrega el registro 25 en Safe Creative, Plataforma SOSistem™ serie A (6.7 a 7.4) y serie B (7.5.0 a B.8.2.2), núm. 2611097590053."
+      "resumen": "Índice: se agrega el registro 25 en Safe Creative, Plataforma SOSistem© serie A (6.7 a 7.4) y serie B (7.5.0 a B.8.2.2), núm. 2611097590053."
     },
     {
       "v": "8.2.2",
@@ -282,7 +288,7 @@
     {
       "v": "7.7.0",
       "fecha": "2026-11-08",
-      "resumen": "Portada de impacto: fondo carbón con el cubo SOSistem™ en 3D que gira y emite ondas, alerta de caída en vivo y el mensaje «Cada segundo cuenta. SOSistem™ lo detecta primero.», con cuatro cifras clave (27 sensores, 14 riesgos, 0 cámaras, enlace 911). La vista de la consola pasa a la sección Terminal. Los botones dejan los romboides y ahora son cubos sin esquinas (bordes redondeados con canto en relieve). Textos nuevos traducidos a los 22 idiomas.",
+      "resumen": "Portada de impacto: fondo carbón con el cubo SOSistem© en 3D que gira y emite ondas, alerta de caída en vivo y el mensaje «Cada segundo cuenta. SOSistem© lo detecta primero.», con cuatro cifras clave (27 sensores, 14 riesgos, 0 cámaras, enlace 911). La vista de la consola pasa a la sección Terminal. Los botones dejan los romboides y ahora son cubos sin esquinas (bordes redondeados con canto en relieve). Textos nuevos traducidos a los 22 idiomas.",
       "serie": "B"
     },
     {
@@ -300,7 +306,7 @@
     {
       "v": "7.6.0",
       "fecha": "2026-11-08",
-      "resumen": "Diseño nuevo: Índice del sistema (APA 7.ª ed.) integrado, con los 24 registros del autor en Safe Creative en un solo lugar (el pie y el diseño anterior solo ligan ahí); botones poligonales en relieve con brillo; vista rápida en miniatura al pasar el cursor sobre cada liga a otra página o pestaña; logo SOSistem™ con el cubo giratorio en Morse.",
+      "resumen": "Diseño nuevo: Índice del sistema (APA 7.ª ed.) integrado, con los 24 registros del autor en Safe Creative en un solo lugar (el pie y el diseño anterior solo ligan ahí); botones poligonales en relieve con brillo; vista rápida en miniatura al pasar el cursor sobre cada liga a otra página o pestaña; logo SOSistem© con el cubo giratorio en Morse.",
       "serie": "B"
     },
     {
@@ -390,7 +396,7 @@
     {
       "v": "6.6.1",
       "fecha": "2026-10-31",
-      "resumen": "Registro en Safe Creative de SOSistem™ versiones 3.9 a 6.6 (2610317507284): se agrega en el pie del sitio, términos de uso, Terminal, Módulo de Colaboración, Detector de privacidad y Cubo de Aprendizaje para imprimir.",
+      "resumen": "Registro en Safe Creative de SOSistem© versiones 3.9 a 6.6 (2610317507284): se agrega en el pie del sitio, términos de uso, Terminal, Módulo de Colaboración, Detector de privacidad y Cubo de Aprendizaje para imprimir.",
       "serie": "A"
     },
     {
@@ -456,7 +462,7 @@
     {
       "v": "6.0",
       "fecha": "2026-10-27",
-      "resumen": "Publicado lo autorizado en la Beta: abecedario de la Lengua de Señas Mexicana (LSM) en Aprendizaje, al escribir un mensaje y en la tabla «El alfabeto en cinco sistemas», con crédito y referencia de la SEP y Aprende.mx; caras del Cubo Morse© solo con los logos registrados en Safe Creative (ContenedorEns© y Arsa Bodegas©) y los del sistema (SOSistem™ y Cubo Morse©). En los 22 idiomas.",
+      "resumen": "Publicado lo autorizado en la Beta: abecedario de la Lengua de Señas Mexicana (LSM) en Aprendizaje, al escribir un mensaje y en la tabla «El alfabeto en cinco sistemas», con crédito y referencia de la SEP y Aprende.mx; caras del Cubo Morse© solo con los logos registrados en Safe Creative (ContenedorEns© y Arsa Bodegas©) y los del sistema (SOSistem© y Cubo Morse©). En los 22 idiomas.",
       "serie": "A"
     },
     {
@@ -480,7 +486,7 @@
     {
       "v": "5.7",
       "fecha": "2026-10-27",
-      "resumen": "Publicado lo autorizado en la Página Beta. Pestaña «FODA» con el objetivo de salvar vidas (Problema, Datos y Ventajas dentro), experiencia del autor y trámites de certificación pendientes ante organismos reguladores, verificadores y certificadores de cada país. Pestaña «Aprendizaje» (Morse, braille, banderas, alfabeto fonético y Lengua de Señas Mexicana; Receptor Morse). Sección «Arquitectura del sistema»: modalidad rápida con celulares, modalidad principal con sensores fijos, pantallas existentes, administración en dos niveles y sensores a la medida. Cubo SOSistem™ de estado en las terminales (verde, ámbar, rojo y blanco). Códigos de color HEX, RGB, RAL y luz LED por falla. Pestañas con cubos de colores del sistema internacional, botón «Pestañas» corto con punto naranja, cinta de primera vez, botón movible y pestañas pegadas a la orilla. Cubo para armar (PDF) con el registro de ContenedorEns©. En los 22 idiomas.",
+      "resumen": "Publicado lo autorizado en la Página Beta. Pestaña «FODA» con el objetivo de salvar vidas (Problema, Datos y Ventajas dentro), experiencia del autor y trámites de certificación pendientes ante organismos reguladores, verificadores y certificadores de cada país. Pestaña «Aprendizaje» (Morse, braille, banderas, alfabeto fonético y Lengua de Señas Mexicana; Receptor Morse). Sección «Arquitectura del sistema»: modalidad rápida con celulares, modalidad principal con sensores fijos, pantallas existentes, administración en dos niveles y sensores a la medida. Cubo SOSistem© de estado en las terminales (verde, ámbar, rojo y blanco). Códigos de color HEX, RGB, RAL y luz LED por falla. Pestañas con cubos de colores del sistema internacional, botón «Pestañas» corto con punto naranja, cinta de primera vez, botón movible y pestañas pegadas a la orilla. Cubo para armar (PDF) con el registro de ContenedorEns©. En los 22 idiomas.",
       "serie": "A"
     },
     {
@@ -510,7 +516,7 @@
     {
       "v": "5.3",
       "fecha": "2026-10-26",
-      "resumen": "Identidad: el logo rojo pasa a naranja SOSistem™ en el ícono de la Terminal, el favicon, los íconos de la app y el Cubo Morse del panel; todos los logos 1.5 veces más grandes. Cada pestaña (sitio, Terminal y panel de administrador) muestra el logo naranja con letras, su nombre, su código Morse y el nombre en banderas del Código Internacional de Señales. Enlace de la Terminal: vinculación por frase del recinto (la misma frase en el celular y en la pantalla, una sola vez, sin enviar código), reconexión automática al volver a la página o al recuperar internet, botón «Conectar ahora», lista de dispositivos del recinto con cambio de celular en un toque y cambio automático si el actual se apaga; la pantalla puede usar sus propios sensores (micrófono y movimiento si los tiene) para verificar cada alerta o prueba que reporta el celular.",
+      "resumen": "Identidad: el logo rojo pasa a naranja SOSistem© en el ícono de la Terminal, el favicon, los íconos de la app y el Cubo Morse del panel; todos los logos 1.5 veces más grandes. Cada pestaña (sitio, Terminal y panel de administrador) muestra el logo naranja con letras, su nombre, su código Morse y el nombre en banderas del Código Internacional de Señales. Enlace de la Terminal: vinculación por frase del recinto (la misma frase en el celular y en la pantalla, una sola vez, sin enviar código), reconexión automática al volver a la página o al recuperar internet, botón «Conectar ahora», lista de dispositivos del recinto con cambio de celular en un toque y cambio automático si el actual se apaga; la pantalla puede usar sus propios sensores (micrófono y movimiento si los tiene) para verificar cada alerta o prueba que reporta el celular.",
       "serie": "A"
     },
     {
@@ -594,13 +600,13 @@
     {
       "v": "3.9",
       "fecha": "2026-10-25",
-      "resumen": "Nueva pestaña «Terminal» y app instalable SOSistem™ Terminal de pruebas (terminal.html): el celular funciona como terminal del sistema con acelerómetro, giroscopio, orientación, micrófono (solo nivel de sonido), ubicación, batería y red; detecta caída, vibración tipo sismo, ruido fuerte, palabra «S.O.S.», sin movimiento prolongado y botón manual; escala N0–N3 con los tiempos del panel; registra cada evento al milisegundo con nivel, tiempo de respuesta y calificación (válido / falsa alarma) para calcular el % de error; exporta CSV/JSON y envía a un repositorio privado de GitHub. Funciona sin internet. Se restituye la portada 3.8, que había sido reemplazada por una carga manual.",
+      "resumen": "Nueva pestaña «Terminal» y app instalable SOSistem© Terminal de pruebas (terminal.html): el celular funciona como terminal del sistema con acelerómetro, giroscopio, orientación, micrófono (solo nivel de sonido), ubicación, batería y red; detecta caída, vibración tipo sismo, ruido fuerte, palabra «S.O.S.», sin movimiento prolongado y botón manual; escala N0–N3 con los tiempos del panel; registra cada evento al milisegundo con nivel, tiempo de respuesta y calificación (válido / falsa alarma) para calcular el % de error; exporta CSV/JSON y envía a un repositorio privado de GitHub. Funciona sin internet. Se restituye la portada 3.8, que había sido reemplazada por una carga manual.",
       "serie": "A"
     },
     {
       "v": "3.8.1",
       "fecha": "2026-10-25",
-      "resumen": "Pie de página con el registro de la plataforma SOSistem™ (versiones 1.0.0 a 3.8) en Safe Creative (2610257442171) en los 22 idiomas; tabla de registros en la carpeta de sellos.",
+      "resumen": "Pie de página con el registro de la plataforma SOSistem© (versiones 1.0.0 a 3.8) en Safe Creative (2610257442171) en los 22 idiomas; tabla de registros en la carpeta de sellos.",
       "serie": "A"
     },
     {
@@ -630,7 +636,7 @@
     {
       "v": "3.4",
       "fecha": "2026-10-25",
-      "resumen": "Portada con resumen ejecutivo: «Alerta temprana al instante para salvaguardar la vida humana en recintos confinados» y descripción de SOSistem™ como sistema de terminales y pantallas físicas en interiores y exteriores para la seguridad humana, en los 22 idiomas; título y descripción para buscadores y redes actualizados.",
+      "resumen": "Portada con resumen ejecutivo: «Alerta temprana al instante para salvaguardar la vida humana en recintos confinados» y descripción de SOSistem© como sistema de terminales y pantallas físicas en interiores y exteriores para la seguridad humana, en los 22 idiomas; título y descripción para buscadores y redes actualizados.",
       "serie": "A"
     },
     {
@@ -642,13 +648,13 @@
     {
       "v": "3.2",
       "fecha": "2026-10-25",
-      "resumen": "Logo de la barra superior: cubo rojo giratorio SOSistem™ con seis caras en código Morse (SOS, SOSISTEM, 911, AYUDA, SALIDA y AVISO); se pausa al pasar el cursor y es el logo predeterminado del panel. SOLAS corregido a «7 o más cortas + 1 larga» en todo el sitio.",
+      "resumen": "Logo de la barra superior: cubo rojo giratorio SOSistem© con seis caras en código Morse (SOS, SOSISTEM, 911, AYUDA, SALIDA y AVISO); se pausa al pasar el cursor y es el logo predeterminado del panel. SOLAS corregido a «7 o más cortas + 1 larga» en todo el sitio.",
       "serie": "A"
     },
     {
       "v": "3.1",
       "fecha": "2026-10-25",
-      "resumen": "Pestañas del sistema justificadas de arriba hacia abajo al costado (misma anchura, repartidas en todo el alto) y sin pestañas en la barra superior. Marca SOSistem™ en el logo principal, el panel de administrador y la cara 1 del Cubo Morse. Cubo Morse sin © hasta su registro. Caras del cubo rehechas: exterior en la mitad inferior e interior en la mitad superior, con el Morse completo y legible. Panel: recuperación de claves exclusiva del titular y aviso legal con registro de cada intento de ingreso.",
+      "resumen": "Pestañas del sistema justificadas de arriba hacia abajo al costado (misma anchura, repartidas en todo el alto) y sin pestañas en la barra superior. Marca SOSistem© en el logo principal, el panel de administrador y la cara 1 del Cubo Morse. Cubo Morse sin © hasta su registro. Caras del cubo rehechas: exterior en la mitad inferior e interior en la mitad superior, con el Morse completo y legible. Panel: recuperación de claves exclusiva del titular y aviso legal con registro de cada intento de ingreso.",
       "serie": "A"
     },
     {

@@ -1,4 +1,4 @@
-/* SOSistem™ · Cargador del Código de comunicación del Cubo (33)© — lee los scripts escritos en código del cubo
+/* SOSistem© · Cargador del Código de comunicación del Cubo (33)© — lee los scripts escritos en código del cubo
    y los ejecuta. Es solo ocultamiento (el navegador debe poder correr el código), no cifrado.
    El original legible de cada archivo vive en el repositorio privado del autor.  © Víctor Hugo Ramírez Salgado */
 (function (raiz) {

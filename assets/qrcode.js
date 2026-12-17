@@ -1,4 +1,4 @@
-/* qrcode-generator 1.4.4 · © Kazuhiko Arase · Licencia MIT (https://github.com/kazuhikoarase/qrcode-generator) · Usado en SOSistem™ para mostrar la clave de enlace como código QR */
+/* qrcode-generator 1.4.4 · © Kazuhiko Arase · Licencia MIT (https://github.com/kazuhikoarase/qrcode-generator) · Usado en SOSistem© para mostrar la clave de enlace como código QR */
 //---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript

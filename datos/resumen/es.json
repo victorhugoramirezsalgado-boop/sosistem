@@ -1,5 +1,5 @@
 {
- "_nota": "Contenido del Resumen ejecutivo global de SOSistem™ (herramientas/ejecutiva-global.mjs). Cada idioma tiene su archivo con las mismas claves. Se permite <b>, <i> y <br>.",
+ "_nota": "Contenido del Resumen ejecutivo global de SOSistem© (herramientas/ejecutiva-global.mjs). Cada idioma tiene su archivo con las mismas claves. Se permite <b>, <i> y <br>.",
  "lang": "es",
  "locale": "es-MX",
  "doc_titulo": "Resumen ejecutivo global",
@@ -80,7 +80,7 @@
   "Organización Mundial de la Salud. (2021, 26 de abril). <i>Caídas</i> [Nota descriptiva]. <a href=\"https://www.who.int/es/news-room/fact-sheets/detail/falls\">www.who.int/es/news-room/fact-sheets/detail/falls</a>",
   "Organización Mundial de la Salud. (2025, 1 de octubre). <i>Envejecimiento y salud</i> [Nota descriptiva]. <a href=\"https://www.who.int/es/news-room/fact-sheets/detail/ageing-and-health\">www.who.int/es/news-room/fact-sheets/detail/ageing-and-health</a>",
   "Pacheco, A. (2025, 9 de enero). <i>Estados que registraron más sismos en 2024</i> [con datos del Reporte Anual del Servicio Sismológico Nacional, UNAM]. adn40. <a href=\"https://www.adn40.mx/mexico/2025-01-09/estados-registraron-mas-sismos-2024-fallas-geologicas/\">www.adn40.mx/mexico/2025-01-09/estados-registraron-mas-sismos-2024-fallas-geologicas/</a>",
-  "Ramírez Salgado, V. H. ({anio}). <i>SOSistem™: Sistema S.O.S.©, versión {ver}</i> [Sitio web y documentación técnica]. <a href=\"https://sosistem.com/\">sosistem.com/</a>",
+  "Ramírez Salgado, V. H. ({anio}). <i>SOSistem©: Sistema S.O.S.©, versión {ver}</i> [Sitio web y documentación técnica]. <a href=\"https://sosistem.com/\">sosistem.com/</a>",
   "Secretaría de Economía. (2002). <i>NOM-008-SCFI-2002. Sistema General de Unidades de Medida</i>. Diario Oficial de la Federación.",
   "Secretaría de Economía. (s. f.). <i>Ensenada: perfil del municipio</i> [DataMéxico]. Recuperado el {hoy}, de <a href=\"https://www.economia.gob.mx/datamexico/es/profile/geo/ensenada\">www.economia.gob.mx/datamexico/es/profile/geo/ensenada</a>",
   "Secretaría de Educación Pública. (2025). <i>Principales cifras del Sistema Educativo Nacional 2024-2025</i>. <a href=\"https://www.planeacion.sep.gob.mx/Doc/estadistica_e_indicadores/principales_cifras/principales_cifras_2024_2025.pdf\">www.planeacion.sep.gob.mx/Doc/estadistica_e_indicadores/principales_cifras/principales_cifras_2024_2025.pdf</a>",
@@ -226,7 +226,7 @@
   ]
  ],
  "simbolos_n": "Los números y símbolos siguen la norma internacional de magnitudes y unidades ISO 80000-1 y, en México, la NOM-008-SCFI-2002 (Sistema General de Unidades de Medida). Los datos provienen de fuentes oficiales o de organismos internacionales y se citan con autor y año.",
- "r_lead": "SOSistem™ detecta en segundos a una persona en el suelo, un sismo, una fuga de gas o una situación de violencia en sanitarios, vestidores, cabinas y espacios confinados, sin cámaras ni grabación, y escala el aviso hasta el 911.",
+ "r_lead": "SOSistem© detecta en segundos a una persona en el suelo, un sismo, una fuga de gas o una situación de violencia en sanitarios, vestidores, cabinas y espacios confinados, sin cámaras ni grabación, y escala el aviso hasta el 911.",
  "r_prob_t": "El problema",
  "r_prob": "Cada año mueren <b>684,000 personas por caídas</b> y <b>37.3 millones</b> de caídas requieren atención médica (OMS, 2021). Cerca de <b>3 millones de personas</b> mueren por causas ligadas al trabajo (OIT, 2023). Donde la ley y la dignidad impiden las cámaras, una emergencia puede pasar inadvertida durante minutos decisivos.",
  "r_sol_t": "La solución",
@@ -235,7 +235,7 @@
  "r_esc": "El <b>82 %</b> de las personas de 10 años o más tiene celular (UIT, 2025): cada teléfono puede ser sensor, pantalla o ambos. Solo en México hay <b>258,522 escuelas</b> (SEP, 2025) y <b>17.7 millones</b> de personas de 60 años o más (INEGI, 2026).",
  "r_ali_t": "La alineación",
  "r_ali": "Contribuye a los ODS 3, 8.8 y 11.5, a la meta G del Marco de Sendai y a la iniciativa «Alertas tempranas para todos» (ver capítulo 7). Donde la alerta temprana es limitada, la mortalidad por desastres es <b>casi seis veces mayor</b> (UNDRR y OMM, 2024).",
- "r_dif_t": "Qué distingue a SOSistem™",
+ "r_dif_t": "Qué distingue a SOSistem©",
  "r_dif": [
   [
    "Sin cámaras",
@@ -323,7 +323,7 @@
   "mxp_t": "puertos marítimos en México",
   "mxp_f": "The Logistics World, 2024"
  },
- "u_lead": "SOSistem™ funciona donde hay personas en espacios que no se pueden vigilar con cámaras. La tabla presenta el <b>universo de atención</b> con cifras oficiales y un <b>escenario ilustrativo del 1 %</b> para dimensionar el alcance. No es una proyección de venta: el alcance y la inversión se definen según las necesidades de cada lugar.",
+ "u_lead": "SOSistem© funciona donde hay personas en espacios que no se pueden vigilar con cámaras. La tabla presenta el <b>universo de atención</b> con cifras oficiales y un <b>escenario ilustrativo del 1 %</b> para dimensionar el alcance. No es una proyección de venta: el alcance y la inversión se definen según las necesidades de cada lugar.",
  "u_cols": [
   "Universo",
   "Tamaño",
@@ -437,11 +437,11 @@
  "img_pie": "Imágenes: renders y pantallas de referencia del sistema.",
  "cel_lead": "Los <b>celulares, tabletas, computadoras y demás equipos, conectados a red o sin red</b>, pueden funcionar como <b>sensores</b>, como <b>terminales (pantallas) de observación e información</b>, o como <b>ambos a la vez</b>.",
  "cel_imp_t": "Impacto",
- "cel_imp": "Cada persona puede descargar SOSistem™ en su celular, activarlo y enlazarlo con un familiar las 24 horas, los 7 días: ante una caída, ante las palabras «S.O.S.» o «auxilio», o cuando el propio sistema detecta la caída, el familiar recibe el aviso al momento. Con el 82 % de las personas de 10 años o más con celular (UIT, 2025), la protección puede llegar a miles de millones de personas sin instalar un solo equipo.",
+ "cel_imp": "Cada persona puede descargar SOSistem© en su celular, activarlo y enlazarlo con un familiar las 24 horas, los 7 días: ante una caída, ante las palabras «S.O.S.» o «auxilio», o cuando el propio sistema detecta la caída, el familiar recibe el aviso al momento. Con el 82 % de las personas de 10 años o más con celular (UIT, 2025), la protección puede llegar a miles de millones de personas sin instalar un solo equipo.",
  "cel_imp_b": "Sin grabar video, voz ni conversaciones: solo es ayuda al momento.",
  "cel_como_t": "Cómo funciona",
  "cel_como": [
-  "<b>Descargar y activar</b> SOSistem™, sin registro.",
+  "<b>Descargar y activar</b> SOSistem©, sin registro.",
   "<b>Enlazar con un familiar</b> con la misma frase en ambos equipos, una sola vez.",
   "<b>Detectar</b> la caída, las palabras de auxilio o la inmovilidad, aunque la persona no pueda tocar la pantalla.",
   "<b>Avisar al momento</b> al familiar; si nadie atiende, el aviso escala hasta el 911.",
@@ -454,7 +454,7 @@
  "cel_sens_fij": "Radar mmWave, movimiento, distancia, volumen de sonido, humo, gas, oxígeno, hidrógeno, amoniaco, calor, frío, luz y oscuridad, agua en el piso, masa, espacio y capacidad, inventario de personas y tiempos de permanencia.",
  "cel_estado": "<b>Estado:</b> la Terminal en el celular funciona en versión de prueba abierta al público, con la voz siempre activa y enlace entre celular y pantalla por frase; el enlace familiar permanente 24/7 está en desarrollo.",
  "cel_foto": "Prueba de «Persona en el suelo» con aviso N0–N3",
- "acc_lead": "En una emergencia, no todas las personas pueden oír, ver o hablar. SOSistem™ comunica cada aviso en cuatro vías complementarias para que la alerta y la ayuda lleguen a todos.",
+ "acc_lead": "En una emergencia, no todas las personas pueden oír, ver o hablar. SOSistem© comunica cada aviso en cuatro vías complementarias para que la alerta y la ayuda lleguen a todos.",
  "acc_br_t": "Braille: cómo pedir ayuda sin ver la pantalla (propuesta)",
  "acc_br": [
   "<b>Placa braille</b> junto a cada terminal y en las cabinas, con la palabra «SOS» y la indicación del botón de ayuda.",
@@ -466,7 +466,7 @@
  "ali_cols": [
   "Marco mundial",
   "Qué dice (texto oficial)",
-  "Contribución de SOSistem™"
+  "Contribución de SOSistem©"
  ],
  "ali": [
   [
@@ -572,7 +572,7 @@
  ],
  "inv_t": "Inversión y servicio",
  "inv": "El alcance, la inversión y el servicio se definen según las necesidades de cada lugar, después de un diagnóstico sin costo. La propuesta económica se presenta por separado.",
- "nota_911": "SOSistem™ no sustituye a los servicios oficiales de emergencia.",
+ "nota_911": "SOSistem© no sustituye a los servicios oficiales de emergencia.",
  "aliados_t": "Convocatoria a aliados",
  "aliados": [
   "<b>Gobiernos y protección civil:</b> pilotos en escuelas y oficinas de atención al público.",
@@ -580,7 +580,7 @@
   "<b>Organismos multilaterales:</b> réplica regional dentro de «Alertas tempranas para todos».",
   "<b>Academia:</b> validación científica de tiempos de aviso y falsas alarmas."
  ],
- "firma_autor": "Autor de Sistema S.O.S.© y SOSistem™",
+ "firma_autor": "Autor de Sistema S.O.S.© y SOSistem©",
  "firma_leyenda": "Más de 20 años en puertos; cursos internacionales OEA-CIP, OMI, Universidad de Cantabria, ValenciaPort y China.",
  "firma_g": [
   "MBA · CETYS Universidad · Cédula profesional",

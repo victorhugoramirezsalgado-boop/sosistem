@@ -5,12 +5,12 @@
 <script src="assets/auditoria.js?v=7.1.0"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Analizador de ondas · SOSistem™</title>
-<meta name="description" content="Analizador de ondas de SOSistem™: ondas bajas y altas por bandas, espectro, cascada y deducción del origen probable, sin grabar ni enviar datos.">
+<title>Analizador de ondas · SOSistem©</title>
+<meta name="description" content="Analizador de ondas de SOSistem©: ondas bajas y altas por bandas, espectro, cascada y deducción del origen probable, sin grabar ni enviar datos.">
 <meta name="theme-color" content="#f4f5f7">
 <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
 <style>
-  /* Sistema visual unificado SOSistem™ — claro, fino (Siemens/Honeywell/Dyson):
+  /* Sistema visual unificado SOSistem© — claro, fino (Siemens/Honeywell/Dyson):
      marino #0f1b2d · azul ISO #005387 · naranja acento #E8720C · beige #ede6d6 · blanco · negro.
      Estados sutiles: verde #237f52 · ámbar #b9881a · gris #8a909b · rojo alarma #9b2423 */
   :root{--bg:#f4f5f7;--s1:#ffffff;--line:#e6e8ec;--line2:#d4d7dd;--ink:#0f1b2d;--ink2:#5b6675;--gris:#8a909b;
@@ -148,7 +148,7 @@
 </head>
 <body>
 <main class="on">
-  <div class="cab"><b>SOSistem™</b><a href="terminal.html">← Terminal</a></div>
+  <div class="cab"><b>SOSistem©</b><a href="terminal.html">← Terminal</a></div>
   <h1 id="on-tit" title="Toque para escuchar en Morse">Analizador de ondas</h1>
   <p class="note" style="margin-top:0">Ondas bajas y altas con gráfica, y qué podrían ser. No graba audio ni envía datos.</p>
 
@@ -326,7 +326,7 @@
     <button type="button" class="sec" id="on-desc">Descargar reporte (JSON)</button>
   </section>
 
-  <p class="note">SOSistem™ · Sistema S.O.S.© (Safe Creative 2609046908578) · Analizador de ondas · © Víctor Hugo Ramírez Salgado · <a href="terminos-pruebas.html" style="color:var(--ink2)">Términos de la versión de prueba</a></p>
+  <p class="note">SOSistem© · Sistema S.O.S.© (Safe Creative 2609046908578) · Analizador de ondas · © Víctor Hugo Ramírez Salgado · <a href="terminos-pruebas.html" style="color:var(--ink2)">Términos de la versión de prueba</a></p>
   <div id="amp-capa" role="dialog" aria-label="Gráfica ampliada">
     <div class="amp-top"><span id="amp-tit">Gráfica</span><button type="button" class="amp-x" id="amp-cerrar">✕ Cerrar</button></div>
     <div id="amp-lienzo" class="girar"></div>
@@ -450,14 +450,14 @@
       + "h2{font-size:12px;margin:10px 0 3px;color:#b4560a}"
       + "table{width:100%;border-collapse:collapse;font-size:9.5px}th,td{border:1px solid #bbb;padding:2px 4px;text-align:left}th{background:#eee}"
       + "tr:nth-child(even){background:#fafafa}</style></head><body>"
-      + "<h1>Analizador de ondas · SOSistem™</h1>"
+      + "<h1>Analizador de ondas · SOSistem©</h1>"
       + "<p class=cab>Registro del "+ini+" al "+fin+" · © Víctor Hugo Ramírez Salgado · Sistema S.O.S.© (Safe Creative 2609046908578)</p>"
       + resumen
       + tabla("Picos de sonido (micrófono)", (R.hallazgos||[]).slice(-40), [["Hora","hora"],["Hz","frecuencia_hz"],["dB","nivel_db"],["Deducción","deduccion"]])
       + tabla("Vibración (acelerómetro)", (R.vibracion||[]).slice(-40), [["Hora","hora"],["Hz","frecuencia_hz"],["m/s²","amplitud_ms2"],["Letra","letra"],["Deducción","deduccion"]])
       + tabla("Letras por tono", (R.letras||[]).slice(-40), [["Hora","hora"],["Letra","letra"],["Hz","frecuencia_hz"],["dB","sobre_fondo_db"]])
       + ((R.geiger||[]).length ? tabla("Radiación (Geiger)", R.geiger.slice(-40), [["Hora","hora"],["CPM","cpm"],["µSv/h","usv_h"]]) : "")
-      + "<script src="assets/buscador.js?v=2"></script>
+      + "<script src="assets/buscador.js?v=3"></script>
 </body></html>";
     w.document.write(html); w.document.close();
     setTimeout(function(){ w.print(); }, 400);

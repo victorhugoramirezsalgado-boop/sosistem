@@ -1,5 +1,5 @@
 {
- "_nota": "Content of the SOSistem™ global executive summary (herramientas/ejecutiva-global.mjs). Each language has its own file with the same keys. <b>, <i> and <br> are allowed.",
+ "_nota": "Content of the SOSistem© global executive summary (herramientas/ejecutiva-global.mjs). Each language has its own file with the same keys. <b>, <i> and <br> are allowed.",
  "lang": "en",
  "locale": "en-US",
  "doc_titulo": "Global executive summary",
@@ -75,7 +75,7 @@
   "Ley Federal del Trabajo. (n.d.). Article 994. Cámara de Diputados. Retrieved {hoy}, from <a href=\"https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf\">www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf</a>",
   "OASIS. (2010). <i>Common Alerting Protocol version 1.2</i>. <a href=\"https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html\">docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html</a>",
   "Pacheco, A. (2025, January 9). <i>Estados que registraron más sismos en 2024</i> [with data from the Annual Report of the Servicio Sismológico Nacional, UNAM]. adn40. <a href=\"https://www.adn40.mx/mexico/2025-01-09/estados-registraron-mas-sismos-2024-fallas-geologicas/\">www.adn40.mx/mexico/2025-01-09/estados-registraron-mas-sismos-2024-fallas-geologicas/</a>",
-  "Ramírez Salgado, V. H. ({anio}). <i>SOSistem™: Sistema S.O.S.©, versión {ver}</i> [Website and technical documentation]. <a href=\"https://sosistem.com/\">sosistem.com/</a>",
+  "Ramírez Salgado, V. H. ({anio}). <i>SOSistem©: Sistema S.O.S.©, versión {ver}</i> [Website and technical documentation]. <a href=\"https://sosistem.com/\">sosistem.com/</a>",
   "Secretaría de Economía. (2002). <i>NOM-008-SCFI-2002. Sistema General de Unidades de Medida</i>. Diario Oficial de la Federación.",
   "Secretaría de Economía. (n.d.). <i>Ensenada: perfil del municipio</i> [DataMéxico]. Retrieved {hoy}, from <a href=\"https://www.economia.gob.mx/datamexico/es/profile/geo/ensenada\">www.economia.gob.mx/datamexico/es/profile/geo/ensenada</a>",
   "Secretaría de Educación Pública. (2025). <i>Principales cifras del Sistema Educativo Nacional 2024-2025</i>. <a href=\"https://www.planeacion.sep.gob.mx/Doc/estadistica_e_indicadores/principales_cifras/principales_cifras_2024_2025.pdf\">www.planeacion.sep.gob.mx/Doc/estadistica_e_indicadores/principales_cifras/principales_cifras_2024_2025.pdf</a>",
@@ -226,7 +226,7 @@
   ]
  ],
  "simbolos_n": "Numbers and symbols follow the international standard on quantities and units ISO 80000-1 and, in Mexico, NOM-008-SCFI-2002 (General System of Units of Measurement). Data come from official sources or international organizations and are cited by author and year.",
- "r_lead": "SOSistem™ detects within seconds a person on the floor, an earthquake, a gas leak or a violent situation in restrooms, changing rooms, cabins and confined spaces, with no cameras and no recording, and escalates the alert all the way to 911.",
+ "r_lead": "SOSistem© detects within seconds a person on the floor, an earthquake, a gas leak or a violent situation in restrooms, changing rooms, cabins and confined spaces, with no cameras and no recording, and escalates the alert all the way to 911.",
  "r_prob_t": "The problem",
  "r_prob": "Every year <b>684,000 people die from falls</b> and <b>37.3 million</b> falls require medical attention (WHO, 2021). Nearly <b>3 million people</b> die from work-related causes (ILO, 2023). Where law and dignity rule out cameras, an emergency can go unnoticed for critical minutes.",
  "r_sol_t": "The solution",
@@ -235,7 +235,7 @@
  "r_esc": "<b>82 %</b> of people aged 10 and over own a mobile phone (ITU, 2025): every phone can be a sensor, a screen or both. In Mexico alone there are <b>258,522 schools</b> (SEP, 2025) and <b>17.7 million</b> people aged 60 and over (INEGI, 2026).",
  "r_ali_t": "The alignment",
  "r_ali": "Contributes to SDGs 3, 8.8 and 11.5, to target (g) of the Sendai Framework and to the “Early Warnings for All” initiative (see chapter 7). Where early warning is limited, disaster mortality is <b>nearly six times higher</b> (UNDRR and WMO, 2024).",
- "r_dif_t": "What sets SOSistem™ apart",
+ "r_dif_t": "What sets SOSistem© apart",
  "r_dif": [
   [
    "No cameras",
@@ -323,7 +323,7 @@
   "mxp_t": "seaports in Mexico",
   "mxp_f": "The Logistics World, 2024"
  },
- "u_lead": "SOSistem™ works wherever people are in spaces that cannot be monitored with cameras. The table presents the <b>scope of service</b> with official figures and an <b>illustrative 1 % scenario</b> to gauge reach. It is not a sales projection: scope and investment are defined according to the needs of each site.",
+ "u_lead": "SOSistem© works wherever people are in spaces that cannot be monitored with cameras. The table presents the <b>scope of service</b> with official figures and an <b>illustrative 1 % scenario</b> to gauge reach. It is not a sales projection: scope and investment are defined according to the needs of each site.",
  "u_cols": [
   "Universe",
   "Size",
@@ -437,11 +437,11 @@
  "img_pie": "Images: renders and reference screens of the system.",
  "cel_lead": "<b>Mobile phones, tablets, computers and other devices, online or offline,</b> can work as <b>sensors</b>, as <b>observation and information terminals (screens)</b>, or as <b>both at once</b>.",
  "cel_imp_t": "Impact",
- "cel_imp": "Anyone can download SOSistem™ to their phone, activate it and link it to a family member 24 hours a day, 7 days a week: upon a fall, upon the words “S.O.S.” or “help”, or when the system itself detects the fall, the family member is alerted instantly. With 82 % of people aged 10 and over owning a mobile phone (ITU, 2025), protection can reach billions of people without installing a single device.",
+ "cel_imp": "Anyone can download SOSistem© to their phone, activate it and link it to a family member 24 hours a day, 7 days a week: upon a fall, upon the words “S.O.S.” or “help”, or when the system itself detects the fall, the family member is alerted instantly. With 82 % of people aged 10 and over owning a mobile phone (ITU, 2025), protection can reach billions of people without installing a single device.",
  "cel_imp_b": "No video, voice or conversations are recorded: it is only real-time help.",
  "cel_como_t": "How it works",
  "cel_como": [
-  "<b>Download and activate</b> SOSistem™, no sign-up required.",
+  "<b>Download and activate</b> SOSistem©, no sign-up required.",
   "<b>Link with a family member</b> using the same phrase on both devices, only once.",
   "<b>Detect</b> the fall, the words for help or immobility, even if the person cannot touch the screen.",
   "<b>Alert instantly</b> the family member; if no one responds, the alert escalates to 911.",
@@ -454,7 +454,7 @@
  "cel_sens_fij": "mmWave radar, motion, distance, sound level, smoke, gas, oxygen, hydrogen, ammonia, heat, cold, light and darkness, water on the floor, mass, space and capacity, people count and dwell times.",
  "cel_estado": "<b>Status:</b> the phone Terminal is available as a public test version, with voice always active and phone-to-screen linking by phrase; the permanent 24/7 family link is under development.",
  "cel_foto": "“Person on the floor” test with N0–N3 alert",
- "acc_lead": "In an emergency, not everyone can hear, see or speak. SOSistem™ delivers every alert through four complementary channels so that alerts and help reach everyone.",
+ "acc_lead": "In an emergency, not everyone can hear, see or speak. SOSistem© delivers every alert through four complementary channels so that alerts and help reach everyone.",
  "acc_br_t": "Braille: how to call for help without seeing the screen (proposal)",
  "acc_br": [
   "<b>Braille plate</b> next to each terminal and in the cabins, with the word “SOS” and directions to the help button.",
@@ -466,7 +466,7 @@
  "ali_cols": [
   "Global framework",
   "What it says (official text)",
-  "SOSistem™ contribution"
+  "SOSistem© contribution"
  ],
  "ali": [
   [
@@ -572,7 +572,7 @@
  ],
  "inv_t": "Investment and service",
  "inv": "Scope, investment and service are defined according to the needs of each site, following a free assessment. The financial proposal is presented separately.",
- "nota_911": "SOSistem™ does not replace official emergency services.",
+ "nota_911": "SOSistem© does not replace official emergency services.",
  "aliados_t": "Call for partners",
  "aliados": [
   "<b>Governments and civil protection:</b> pilots in schools and public-facing offices.",
@@ -580,7 +580,7 @@
   "<b>Multilateral organizations:</b> regional replication within “Early Warnings for All”.",
   "<b>Academia:</b> scientific validation of alert times and false alarms."
  ],
- "firma_autor": "Author of Sistema S.O.S.© and SOSistem™",
+ "firma_autor": "Author of Sistema S.O.S.© and SOSistem©",
  "firma_leyenda": "More than 20 years in ports; international courses with OAS-CIP, IMO, University of Cantabria, ValenciaPort and China.",
  "firma_g": [
   "MBA · CETYS Universidad · Professional licence",

@@ -1,4 +1,4 @@
-/* SOSistem™ · Módulo de Colaboración · © Víctor Hugo Ramírez Salgado */
+/* SOSistem© · Módulo de Colaboración · © Víctor Hugo Ramírez Salgado */
 .cb-main { padding: 28px 0 64px; }
 .cb-cab h1 { margin: 10px 0 6px; }
 .cb-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 14px 0 12px; margin-bottom: 8px; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
@@ -79,7 +79,7 @@ body.cb-dentro::before { content: attr(data-marca) "   " attr(data-marca) "   " 
 .cb-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #0f1b2d; color: #fff; padding: 10px 16px; border-radius: 10px; z-index: 300; max-width: 90vw; box-shadow: 0 6px 20px #0005; }
 @media print {
   html:not(.cb-imprime-ct) body > * { display: none !important; }
-  html:not(.cb-imprime-ct) body::after { content: "SOSistem™ · Información reservada: este módulo no se imprime."; display: block; font: 700 18px sans-serif; padding: 40px; }
+  html:not(.cb-imprime-ct) body::after { content: "SOSistem© · Información reservada: este módulo no se imprime."; display: block; font: 700 18px sans-serif; padding: 40px; }
   html.cb-imprime-ct body > *:not(main), html.cb-imprime-ct main > *:not(#t-reconocimiento), html.cb-imprime-ct #t-reconocimiento > *:not(#c-doc), html.cb-imprime-ct body::before { display: none !important; }
   html.cb-imprime-ct #t-reconocimiento { display: block !important; }
   html.cb-imprime-ct .cb-ct { border: none; margin: 0; max-width: none; }

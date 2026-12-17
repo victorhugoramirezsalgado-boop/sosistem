@@ -1,4 +1,4 @@
-/* © Código de comunicación del Cubo (33)© · SOSistem™ · Víctor Hugo Ramírez Salgado · original legible en el repositorio privado */
+/* © Código de comunicación del Cubo (33)© · SOSistem© · Víctor Hugo Ramírez Salgado · original legible en el repositorio privado */
 CUBO33.run(`
 CUBO·33 ◇ FKY ▸
 L1 F4 XS BQ VJ EB B4 HM 3E NF TW 6I DE MU QG G3 3N OV XG SY 3B MN U4 HM 3O EB SG K3 BA IN 2W E3 ZA FA ZT GK JA 4K AJ II DD N5 SG SZ TJ MN QW G2 OD WN XC A4 DP OI QG GY LS MF ZS AK DW MV ZH G2 OD WN XC A4 GD XJ RG Y2 LD ME UQ UK BI FE 6T 46 3D N5 XH G5 BA IE 6S OQ KC IN CE KR SH JB EU US 2M JV HE 6U CR KJ JV IV
