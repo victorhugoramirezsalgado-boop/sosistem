@@ -1,8 +1,14 @@
 {
-  "version": "8.4.17",
+  "version": "8.4.18",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.18",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Acceso del titular: la misma Terminal, con un solo administrador. Se abre en Ajustes con el código de 6 números de Google Authenticator que ya guarda el llavero del equipo y dura 8 horas; aparecen entonces las secciones marcadas como reservadas y una barra arriba permite pasar a «ver como usuario» —el espejo— y volver sin escribir el código otra vez. Queda asentado que esto oculta los mandos del titular, no cifra el sitio, que es público: lo reservado sigue viviendo en el equipo y en el repositorio privado. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.17",
       "fecha": "2026-12-17",
