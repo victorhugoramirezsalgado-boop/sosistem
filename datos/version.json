@@ -1,8 +1,14 @@
 {
-  "version": "8.4.12",
+  "version": "8.4.13",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.13",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Buscador de pantallas en todas las páginas del sitio y de la Beta: el botón «Buscar» abre una caja donde se escribe «estadísticas», «terminal», «ondas», «Caja Blanca» y lleva directo a esa pantalla, filtrando conforme se escribe y sin distinguir acentos. La dirección terminal.html?rol=terminal abre el equipo como terminal. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.12",
       "fecha": "2026-12-17",
