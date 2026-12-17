@@ -66,11 +66,17 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
 .util{background:var(--bg-alt);border-bottom:1px solid var(--line);font-size:.95rem;color:var(--muted)}
 .util .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:flex-end;align-items:center;padding-block:.35rem}
 .mision{background:var(--az-banda,#0F2A4A);color:#fff;border-bottom:3px solid #DB641C}
-.mision .wrap{padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));display:grid;gap:.45rem}
-.mision p{margin:0;font-size:.97rem;line-height:1.45;text-align:left}
+.mision .wrap{padding:18px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));display:block;text-align:center}
+.mision .mis-logo{display:inline-block;line-height:0;margin:0 auto .6rem}
+.mision .mis-logo img{display:block;width:86px;height:86px}
+.mision .lema{margin:0 0 .7rem;font-weight:800;font-size:1.45rem;line-height:1.25;letter-spacing:.01em;color:#fff}
+.mision .mis-t{margin:0 0 .5rem;font-size:1.12rem;font-weight:800;color:#F0A066;letter-spacing:.02em}
+.mision .mis-t sup{font-size:.5em;vertical-align:super}
+.mision .mis-txt{max-width:70ch;margin:0 auto;display:grid;gap:.5rem;padding-right:58px;padding-left:58px}
+@media (max-width:520px){.mision .mis-txt{padding-right:52px;padding-left:8px}}
+.mision .mis-txt p{margin:0;font-size:1rem;line-height:1.5;text-align:justify;text-justify:inter-word;hyphens:auto}
 .mision b{color:#F0A066}
-.mision .lema{grid-column:1/-1;font-weight:800;font-size:1.15rem;letter-spacing:.01em;color:#fff}
-@media (min-width:860px){.mision .wrap{grid-template-columns:1fr 1fr;gap:1.4rem}}
+@media (min-width:860px){.mision .lema{font-size:1.7rem}}
 .util a{text-decoration:none}
 .util-g{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.3rem .9rem}
 .util-g b{font-weight:700;color:var(--brand-text,#A9480F)}
@@ -80,7 +86,9 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
 /* Encabezado */
 .site-head{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--surface)}
-.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.8rem}
+.site-head .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.8rem;flex-wrap:wrap}
+.site-head .sos-ya{order:3;width:100%;justify-content:center;margin:.55rem auto 0}
+@media (min-width:981px){.site-head .sos-ya{order:0;width:auto;margin:0}}
 .nav{display:flex;gap:1.6rem;font-size:1.08rem;font-weight:600}
 .nav a{text-decoration:none;padding-block:.4rem}
 .nav a:hover{color:var(--brand-text)}
@@ -109,7 +117,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .head-actions .btn{display:none}
 }
 /* Botón SOS directo (9-nov-2026): abre la Terminal lista para encender con un toque */
-.sos-ya{display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding:0 .85rem;border-radius:999px;background:#c62828;color:#fff;font-weight:800;font-size:.95rem;letter-spacing:.05em;text-decoration:none;border:2px solid #fff;box-shadow:0 0 0 2px #c62828;white-space:nowrap;flex-shrink:0}
+.sos-ya{display:inline-flex;align-items:center;gap:.5rem;min-height:52px;padding:.3rem 1.4rem;border-radius:999px;background:#c62828;color:#fff;font-weight:800;font-size:1.12rem;letter-spacing:.04em;text-decoration:none;border:2px solid #fff;box-shadow:0 0 0 2px #c62828,0 3px 10px rgba(0,0,0,.25);white-space:nowrap;flex-shrink:0}
+.sos-ya .sy-t{line-height:1.05}
+.sos-ya .sy-t sup{font-size:.5em;vertical-align:super}
+.sos-ya .sy-e{font-weight:600;font-size:.78em;opacity:.92;border-left:1px solid rgba(255,255,255,.55);padding-left:.55rem}
+@media (max-width:520px){.sos-ya{font-size:.98rem;padding:.25rem 1rem;min-height:46px}}
 .sos-ya:hover{filter:brightness(1.08)}
 .sos-ya i{width:8px;height:8px;border-radius:50%;background:#fff;animation:sosLat 1.2s ease-in-out infinite}
 @keyframes sosLat{50%{opacity:.2}}
@@ -491,8 +503,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div class="util">
   <div class="wrap">
     <span class="util-g" style="margin-left:auto"><b>El sistema:</b>
-      <a href="anterior.html#funciona">Cómo funciona</a>
-      <a href="#clientes">Para quién</a>
+      <a href="#servicios">¿Qué?</a>
+      <a href="#industrias">¿Quién?</a>
+      <a href="#sensores">¿Cuál?</a>
+      <a href="anterior.html#piloto">¿Cuándo?</a>
+      <a href="anterior.html#funciona">¿Cómo?</a>
+      <a href="#porque">¿Por qué?</a>
       <a href="#indice">Mapa del sitio</a></span>
     <span class="util-g"><b>Documentación:</b>
       <a href="versiones.html">Versiones</a>
@@ -508,10 +524,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 </div>
 
-<div class="mision"><div class="wrap">
-  <p class="lema">Cada vida importa. Cada segundo cuenta.</p>
-  <p><b>Misión.</b> Que ninguna emergencia dentro de un espacio cerrado pase inadvertida: detectarla en el instante en que ocurre y avisar a quien puede ayudar, sin cámaras y sin grabaciones.</p>
-  <p><b>Objetivo.</b> Reducir el tiempo que transcurre entre el hecho y la ayuda, porque cada vida importa y cada segundo cuenta.</p>
+<div class="mision" id="porque"><div class="wrap">
+  <a class="mis-logo" href="./" aria-label="SOSistem, portada"><img src="assets/logo-sello.svg" width="86" height="86" alt="" data-hipercubo></a>
+  <p class="lema no-traducir">Cada vida importa.<br>Cada segundo cuenta.<br>Cada sensor ayuda.</p>
+  <h2 class="mis-t"><span class="no-traducir">¿Por qué SOSistem©?</span></h2>
+  <div class="mis-txt">
+    <p><b>Misión.</b> Que ninguna emergencia dentro de un espacio cerrado pase inadvertida: detectarla en el instante en que ocurre y avisar a quien puede ayudar, sin cámaras y sin grabaciones.</p>
+    <p><b>Objetivo.</b> Reducir el tiempo que transcurre entre el hecho y la ayuda, porque cada vida importa y cada segundo cuenta.</p>
+  </div>
 </div></div>
 <header class="site-head">
   <div class="wrap">
@@ -534,7 +554,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </nav>
     <div class="head-actions">
       <button class="icon-btn" type="button" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-      <a class="sos-ya no-traducir" href="sos/" aria-label="S.S.O.S. Terminal: pantalla de emergencia, encender los sensores"><i aria-hidden="true"></i>S.S.O.S. <span style="font-weight:600;font-size:.82em;letter-spacing:.02em">· Terminal</span></a>
+      <a class="sos-ya no-traducir" href="sos/" aria-label="S.S.O.S. Terminal: pantalla de emergencia, encender los sensores"><i aria-hidden="true"></i><span class="sy-t">S.S.O.S.<sup>©</sup> Terminal</span><span class="sy-e">Entrar</span></a>
       <a class="btn btn-brand btn-square" href="#contacto">Contáctenos</a>
       <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -909,6 +929,7 @@ L3 G
 })();
 </script>
 <script src="assets/cubo-rt.js?v=6.1"></script>
+<script src="assets/hipercubo.js?v=1"></script>
 <script src="assets/logo-giro.js?v=6.1"></script>
 <script>addEventListener("load",function(){window.SOSLogoGiro&&SOSLogoGiro.poner();});</script>
 <script src="assets/banderas.js?v=7.5.0"></script>

@@ -1,8 +1,14 @@
 {
-  "version": "8.4.24",
+  "version": "8.4.25",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.25",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Portada reordenada: el Hipercubo© girando encabeza la página, centrado, y debajo el lema en tres líneas —«Cada vida importa. Cada segundo cuenta. Cada sensor ayuda.»—, el título «¿Por qué SOSistem©?» y la misión y el objetivo en texto justificado, con margen para que los botones flotantes no tapen palabras. El botón rojo pasa a «S.S.O.S.© Terminal · Entrar», centrado y más grande, en su propio renglón para no encimarse con el logotipo. La barra superior adopta las seis preguntas del formato del titular: qué, quién, cuál, cuándo, cómo y por qué. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.24",
       "fecha": "2026-12-17",
