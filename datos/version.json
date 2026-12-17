@@ -1,8 +1,14 @@
 {
-  "version": "8.4.10",
+  "version": "8.4.11",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.11",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Terminal: enlace entre celulares en redes distintas (datos y wifi) mediante un servidor TURN público y gratuito (Open Relay Project), con el relevo MQTT como respaldo; queda preparada la opción de un servidor TURN con cuenta propia (p. ej. Cloudflare) sin publicar su clave. Elegido por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.10",
       "fecha": "2026-12-17",
