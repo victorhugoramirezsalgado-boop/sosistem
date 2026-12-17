@@ -457,7 +457,7 @@
       + tabla("Vibración (acelerómetro)", (R.vibracion||[]).slice(-40), [["Hora","hora"],["Hz","frecuencia_hz"],["m/s²","amplitud_ms2"],["Letra","letra"],["Deducción","deduccion"]])
       + tabla("Letras por tono", (R.letras||[]).slice(-40), [["Hora","hora"],["Letra","letra"],["Hz","frecuencia_hz"],["dB","sobre_fondo_db"]])
       + ((R.geiger||[]).length ? tabla("Radiación (Geiger)", R.geiger.slice(-40), [["Hora","hora"],["CPM","cpm"],["µSv/h","usv_h"]]) : "")
-      + "<script src="assets/buscador.js?v=4"></script>
+      + "<script src="assets/buscador.js?v=5"></script>
 </body></html>";
     w.document.write(html); w.document.close();
     setTimeout(function(){ w.print(); }, 400);

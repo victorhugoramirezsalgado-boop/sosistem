@@ -1,8 +1,14 @@
 {
-  "version": "8.4.18",
+  "version": "8.4.19",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.19",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Regreso a la página principal desde cualquier pantalla: junto a la lupa, en la orilla derecha, se agrega un botón azul de casa que lleva al inicio; «Inicio» queda además como primer resultado del buscador. Antes, desde el índice y otras pantallas no había manera de volver sin usar el botón del navegador. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.18",
       "fecha": "2026-12-17",
