@@ -1,8 +1,14 @@
 {
-  "version": "8.4.8",
+  "version": "8.4.9",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.9",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Terminal: tres toques en cualquier parte libre de la pantalla encienden los sensores; en Ajustes se elige si encienden con pantalla normal u oscura (modo bolsillo). Pensado para Atajos del iPhone: dos toques en la parte trasera abren la página y tres toques en la pantalla encienden los sensores. Página SOS: el botón «Todo bien» pasa a verde fuerte. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.8",
       "fecha": "2026-12-17",
