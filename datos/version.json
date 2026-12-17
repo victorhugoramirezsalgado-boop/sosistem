@@ -7,7 +7,7 @@
       "v": "8.4.4",
       "fecha": "2026-12-17",
       "serie": "B",
-      "resumen": "Terminal: el botón SOS de la portada fija el umbral de ruido en 95 dB (antes hasta 85 dB), para que solo lo active un grito de auxilio o una explosión y no la voz fuerte. Autorizado por el titular el 17 dic 2026."
+      "resumen": "Terminal: el botón SOS de la portada fija el umbral de ruido en 100 dB sostenidos durante 3.5 s (antes 85 dB durante 0.6 s), para que solo lo active una alarma, un grito de auxilio prolongado o una explosión, y no la voz fuerte; un impulso de 115 dB o más (explosión) se reporta al instante. Autorizado por el titular el 17 dic 2026."
     },
     {
       "v": "8.4.3",
