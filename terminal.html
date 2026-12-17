@@ -259,6 +259,11 @@
       <p class="t-nota">Cada evento lleva un folio consecutivo que no se repite. «En GitHub» compara con el control del repositorio privado: si falta un folio, ese evento no llegó.</p>
     </div>
     <div class="t-card">
+      <div class="t-fila"><h2>Caja Blanca</h2><button type="button" class="t-mini" id="btn-caja-blanca">Respaldar todo el historial</button></div>
+      <div class="t-mono" id="caja-blanca-estado">Sin respaldos.</div>
+      <p class="t-nota">La caja negra guarda cada prueba nueva; la <b>Caja Blanca</b> sube de una vez <b>todo lo acumulado en este equipo</b>, incluso lo que ya se había enviado, para rescatar los folios que nunca salieron del celular. Se guarda en el repositorio privado, en <b>pruebas/caja-blanca/</b>, con fecha y hora. Requiere el token guardado con Google Authenticator en Ajustes.</p>
+    </div>
+    <div class="t-card">
       <h2>Eventos por hora (últimas 24 h)</h2>
       <canvas id="g-horas" height="110"></canvas>
     </div>
@@ -431,7 +436,7 @@
 <script src="assets/llavero.js?v=7.1.0"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/codigo-cubico.js"></script>
-<script src="assets/terminal.js?v=8.4.11"></script>
+<script src="assets/terminal.js?v=8.4.12"></script>
 <script src="assets/calor.js?v=7.1.0"></script>
 <script src="assets/detectar-ya.js?v=7.1.0"></script>
 <script src="assets/modo-facil.js?v=7.1.0"></script>

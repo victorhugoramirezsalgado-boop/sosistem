@@ -1,8 +1,14 @@
 {
-  "version": "8.4.11",
+  "version": "8.4.12",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.12",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Terminal: nueva Caja Blanca. Con un botón sube al repositorio privado todo el historial acumulado en el equipo, incluso lo ya enviado, para rescatar los folios que nunca salieron del celular; queda en pruebas/caja-blanca/ con fecha, hora y folio máximo. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.11",
       "fecha": "2026-12-17",
