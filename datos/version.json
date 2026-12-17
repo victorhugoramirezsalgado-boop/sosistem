@@ -1,8 +1,14 @@
 {
-  "version": "8.4.20",
+  "version": "8.4.21",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.21",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "El botón rojo de la portada ya dice a dónde lleva: «SOS · Terminal», en lugar de sólo «SOS», que no explicaba nada. Se corrige además una mención suelta de la marca en la consola de la portada, que seguía con el símbolo de marca en trámite donde corresponde el de derechos de autor. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.20",
       "fecha": "2026-12-17",
