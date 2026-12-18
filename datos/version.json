@@ -1,8 +1,14 @@
 {
-  "version": "8.4.25",
+  "version": "8.4.26",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.26",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Por instrucción del titular, el símbolo de marca desaparece del sitio: la marca se escribe con el de derechos de autor en todas las páginas, y un archivo nuevo corrige también el que algunos guiones antiguos insertaban al dibujar el nombre. Se conserva, dicho con palabras, el hecho de que la marca mixta de clase 9 está en trámite ante el IMPI con expediente 3741790. En la barra superior se retiran las seis preguntas literales: eran el método de trabajo para ordenar el contenido, no etiquetas para el visitante, y vuelven «Por qué SOSistem», «Cómo funciona» y «Para quién». Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.25",
       "fecha": "2026-12-17",
