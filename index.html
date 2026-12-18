@@ -85,6 +85,20 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
 .cobertura td{border-bottom:1px solid var(--line,#DDE2EA);padding:.5rem .6rem;vertical-align:top}
 .cobertura td:nth-child(2){white-space:nowrap;font-size:1.05rem}
 .cobertura .cob-n{font-size:.93rem}
+.cob-t{width:100%;border-collapse:collapse;margin:1rem 0 .7rem;font-size:.95rem}
+.cob-t th{background:#0F2A4A;color:#fff;text-align:left;padding:.55rem .65rem}
+.cob-t td{border-bottom:1px solid var(--line,#DDE2EA);padding:.55rem .65rem;vertical-align:top}
+.cob-t td:nth-child(2){white-space:nowrap;font-weight:800;font-size:1.12rem;color:#0F2A4A}
+.cob-t .cob-tot td{background:#E8DCC8;font-weight:800;border-bottom:0}
+.cob-t .cob-tot td:nth-child(2){font-size:1.3rem;color:#A9480F}
+.cobertura .cob-l{margin:.7rem 0 .2rem;padding-left:1.1rem;display:grid;gap:.5rem}
+.cobertura .cob-l li{font-size:.95rem;line-height:1.5;text-align:justify}
+@media (max-width:640px){.cob-t,.cob-t tbody,.cob-t tr,.cob-t td{display:block;width:auto}.cob-t th{display:none}.cob-t tr{border:1px solid var(--line,#DDE2EA);border-radius:10px;margin:0 0 .6rem;background:#fff;padding:.3rem 0}.cob-t td{border:0;padding:.3rem .7rem}.cob-t td:first-child{font-weight:700}.cob-t .cob-tot{background:#E8DCC8}}
+.cob-stats{margin:1rem 0 .6rem}
+.cob-stats .stat b{color:#0F2A4A}
+.cob-stats .cob-baja b{color:#9B2423}
+.cobertura .cob-l{margin:.6rem 0 .2rem;padding-left:1.1rem;display:grid;gap:.45rem}
+.cobertura .cob-l li{font-size:.95rem;line-height:1.5;text-align:justify}
 @media (max-width:640px){.cobertura table,.cobertura tbody,.cobertura tr,.cobertura td{display:block;width:auto}.cobertura th{display:none}.cobertura tr{border:1px solid var(--line,#DDE2EA);border-radius:10px;margin:0 0 .6rem;background:#fff}.cobertura td{border:0;padding:.35rem .7rem}.cobertura td:first-child{font-weight:700;padding-top:.6rem}.cobertura td:last-child{padding-bottom:.6rem}}
 .util a{text-decoration:none}
 .util-g{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.3rem .9rem}
@@ -696,14 +710,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="cobertura">
         <h3>Lo que los registros sí dicen, y lo que todavía no</h3>
         <p>Esta sección se publica porque el sistema se ofrece para cuidar vidas, y quien lo evalúe tiene derecho a ver las cifras completas, no solo las favorables. Todas salen de archivos exportados por el propio sistema y resguardados en el repositorio del autor.</p>
-        <table>
-          <tr><th>Medida</th><th>Dato</th><th>Qué significa</th></tr>
-          <tr><td>Eventos detectados y calificados</td><td><b>21</b></td><td>Del 3 al 17 de diciembre de 2026, en un solo equipo. Veinte en modo prueba y uno en modo real. Ninguno resultó falsa alarma.</td></tr>
-          <tr><td>Muestras del acelerómetro</td><td><b>54&nbsp;818</b></td><td>En 32 minutos de medición. El sensor registra con fidelidad: ante un movimiento violento marcó 175.9 m/s², contra 9.8 en reposo.</td></tr>
-          <tr><td>Registros de respaldo</td><td><b>1&nbsp;605</b></td><td>118 de la bitácora de audio y 1&nbsp;487 de la auditoría de privacidad, esta última numerada del 1 al 1&nbsp;487 sin huecos y con su cadena verificada.</td></tr>
-          <tr><td>La alarma sonó</td><td><b>39 de 40</b></td><td>97.5&nbsp;% de las órdenes, con una mediana de 58 milisegundos y un máximo de 207. La única que falló está documentada: el 17 de diciembre a las 02:57:23 el audio del navegador estaba suspendido al llegar la orden; se reanudó en 57 milisegundos, pero no se pudo medir que el sonido saliera. Hubo además dos alertas que no llegaron a ordenar sonido porque el Morse y la sirena estaban desactivados en el perfil del equipo.</td></tr>
-          <tr><td>Tiempo con los sensores encendidos</td><td><b>0.12&nbsp;%</b></td><td>32 minutos medidos en 18 días. Es la cifra que más falta por mejorar: el sistema solo mide cuando alguien lo enciende, y una emergencia ocurrida fuera de esos minutos no se habría registrado.</td></tr>
+        <table class="cob-t">
+          <tr><th>Concepto</th><th>Cantidad</th><th>Qué es</th></tr>
+          <tr><td>Pruebas detectadas y calificadas</td><td>73</td><td>52 en octubre y 21 entre el 3 y el 17 de diciembre, en dos equipos distintos. Ninguna resultó falsa alarma.</td></tr>
+          <tr><td>Minutos de medición continua</td><td>32</td><td>Minutos en que los sensores estuvieron midiendo y dejaron resumen guardado.</td></tr>
+          <tr><td>Muestras de sensor registradas</td><td>54&nbsp;818</td><td>Lecturas del acelerómetro. Ante un movimiento violento marcó 175.9&nbsp;m/s², contra 9.8 en reposo.</td></tr>
+          <tr><td>Registros de la bitácora de audio</td><td>118</td><td>Cada orden de sonido y cada alerta, con el tiempo que tardó y la causa si no sonó.</td></tr>
+          <tr><td>Registros de la auditoría de privacidad</td><td>1&nbsp;487</td><td>Treinta días seguidos, numerados del 1 al 1&nbsp;487 sin huecos y con su cadena verificada.</td></tr>
+          <tr><td>Validaciones de sistema documentadas</td><td>4</td><td>Enlace entre dos equipos, aviso al teléfono propio, corrección de falsos disparos por ruido y comprobación de la cadena de auditoría.</td></tr>
+          <tr class="cob-tot"><td>Total de registros documentados</td><td>56&nbsp;532</td><td>Suma de todas las filas anteriores.</td></tr>
         </table>
+        <ul class="cob-l">
+          <li><b>Las 73 son las pruebas</b>; las demás filas son el respaldo que las sostiene. Se presentan en renglones distintos a propósito: un evento detectado y una lectura de sensor no son lo mismo, y confundirlos invalidaría ambas cifras ante quien las revise.</li>
+          <li><b>Los sensores estuvieron encendidos el 0.12&nbsp;% del tiempo</b>, 32 minutos en 18 días. Es la cifra que más falta por mejorar: el sistema solo mide cuando alguien lo enciende, y una emergencia ocurrida fuera de esos minutos no se habría registrado.</li>
+          <li><b>La única orden de sonido que no sonó</b> fue el 17 de diciembre a las 02:57:23: el audio del navegador estaba suspendido al llegar la orden, se reanudó en 57&nbsp;milisegundos y no se pudo medir que el sonido saliera. Otras dos alertas no llegaron a ordenar sonido porque el Morse y la sirena estaban desactivados en el perfil del equipo.</li>
+        </ul>
         <p class="cob-n"><b>Lo que esto no acredita.</b> El equipo no estaba midiendo durante el sismo que el Servicio Sismológico Nacional reporta cerca de San Felipe la madrugada del 17 de diciembre de 2026, de modo que no pudo detectarlo. Un evento de esa fecha quedó rotulado como vibración sísmica pese a haberse originado por voz; se corrigió el registro y no se cuenta como detección. El único sismo que el sistema declara haber detectado es el de octubre de 2026, respaldado por captura de pantalla y pendiente de cotejo.</p>
         <p class="cob-n"><b>Lo que se hizo al respecto.</b> El 17 de diciembre de 2026 se publicaron la comprobación de continuidad cada 15 segundos, el modo de operación sin interrupción y el estado visible del envío automático, de modo que la cobertura deje de depender de que alguien se acuerde de encender el sistema. El efecto de esos cambios se medirá y se publicará aquí.</p>
       </div>

@@ -1,8 +1,14 @@
 {
-  "version": "8.4.36",
+  "version": "8.4.37",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.37",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "El apartado de cifras pasa a tabla de resumen ejecutivo, con una fila por concepto y el gran total al pie: 73 pruebas detectadas y calificadas, 32 minutos de medición continua, 54 818 muestras de sensor, 118 registros de la bitácora de audio, 1 487 de la auditoría de privacidad y 4 validaciones de sistema, que suman 56 532 registros documentados. Las pruebas se mantienen en su propia fila, separadas del respaldo: un evento detectado y una lectura de sensor no son lo mismo, y presentarlos revueltos invalidaría ambas cifras ante quien las revise. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.36",
       "fecha": "2026-12-17",
