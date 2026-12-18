@@ -1,8 +1,15 @@
 {
- "version": "8.4.45",
+ "version": "8.4.46",
  "fecha": "2026-12-17",
  "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
  "historial": [
+  {
+   "version": "8.4.46",
+   "fecha": "2026-12-17",
+   "cambios": [
+    "Se publica el logotipo de SOSistem© tal como se presentó ante el IMPI (marca mixta, clase 9, expediente 3741790), en la sección de Registros"
+   ]
+  },
   {
    "version": "8.4.45",
    "fecha": "2026-12-17",
