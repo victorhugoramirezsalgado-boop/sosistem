@@ -1,8 +1,14 @@
 {
-  "version": "8.4.26",
+  "version": "8.4.27",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.27",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Salida manual del historial: en «Exportar y enviar» se agrega «Descargar JSON sin cifrar», que saca del equipo el historial íntegro en un archivo legible, sin token de GitHub y sin código de autenticador. Sirve cuando el envío directo al repositorio no es posible: el archivo se comparte por el medio que el titular prefiera y se incorpora al repositorio privado desde ahí. El botón anterior se conserva y sigue cifrando con la frase de la bóveda cuando está puesta. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.26",
       "fecha": "2026-12-17",
