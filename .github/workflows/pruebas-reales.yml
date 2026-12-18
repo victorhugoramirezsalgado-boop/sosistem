@@ -34,11 +34,14 @@ jobs:
         id: probar
         continue-on-error: true
         run: SITIO=https://sosistem.com node herramientas/pruebas-reales.mjs
+      - name: Resumen de pruebas del sistema
+        if: always()
+        run: python3 herramientas/resumen_pruebas.py
       - name: Guardar el reporte
         run: |
           git config user.name "SOSistem pruebas reales"
           git config user.email "actions@users.noreply.github.com"
-          git add pruebas-reales beta/datos/pruebas-reales.json
+          git add pruebas-reales beta/datos/pruebas-reales.json datos/pruebas-sistema.json
           git commit -m "Pruebas reales del sitio publicado [skip ci]" || exit 0
           for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
       - name: Resultado
