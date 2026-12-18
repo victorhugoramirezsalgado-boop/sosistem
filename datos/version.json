@@ -1,8 +1,14 @@
 {
-  "version": "8.4.33",
+  "version": "8.4.34",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.34",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Corrección de una cifra de la portada que no se sostenía. Al revisar el detalle del evento de tipo sismo del 17 de diciembre resultó que no fue una detección sísmica: el propio registro anota «origen: voz» y «Activado por voz; el sensor no lo confirmó», con tiempo de detección en cero. Se disparó por una frase hablada. La portada decía dos sismos detectados por el equipo y vuelve a decir uno, el de octubre. Queda asentado en el historial de pruebas para que no se vuelva a presentar como detección. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.33",
       "fecha": "2026-12-17",
