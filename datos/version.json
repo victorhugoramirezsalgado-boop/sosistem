@@ -1,8 +1,14 @@
 {
-  "version": "8.4.35",
+  "version": "8.4.36",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.36",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Se publica también el porqué de la única orden de sonido que no sonó, que es el dato que un evaluador buscará primero: el 17 de diciembre a las 02:57:23 el audio del navegador estaba suspendido cuando llegó la orden; se reanudó en 57 milisegundos, pero no se pudo medir que el sonido saliera. Se asientan además las dos alertas que no llegaron a ordenar sonido porque el Morse y la sirena estaban desactivados en el perfil del equipo. La propia caja negra registró las tres causas en el momento, sin intervención posterior. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.35",
       "fecha": "2026-12-17",
