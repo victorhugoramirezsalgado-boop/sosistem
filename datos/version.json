@@ -1,18 +1,8 @@
 {
-  "version": "8.4.47",
-  "fecha": "2026-12-18",
+  "version": "8.4.46",
+  "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
-    {
-      "version": "8.4.47",
-      "fecha": "2026-12-18",
-      "cambios": [
-        "Pruebas separadas en reales, del sistema, de terminales y de usuarios, con actualización automática",
-        "Pruebas reales con los registros de la tableta (52 + 30)",
-        "Eventos sísmicos registrados por el sensor, acumulado: 1 sismo real con señal enviada + 8 movimientos que coinciden con sismos confirmados por el USGS",
-        "Sismos de la región en los últimos 7 días, en vivo desde el catálogo del USGS"
-      ]
-    },
     {
       "version": "8.4.46",
       "fecha": "2026-12-17",
