@@ -1,8 +1,17 @@
 {
- "version": "8.4.44",
+ "version": "8.4.45",
  "fecha": "2026-12-17",
  "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
  "historial": [
+  {
+   "version": "8.4.45",
+   "fecha": "2026-12-17",
+   "cambios": [
+    "«Nuestro propósito» en lugar de misión y objetivo",
+    "El hipercubo queda de marca de agua al 10 % detrás del propósito, más grande que el texto",
+    "El Índice sube a la barra de arriba, junto al idioma; en la franja blanca quedan solo los dos botones de la Terminal"
+   ]
+  },
   {
    "version": "8.4.44",
    "fecha": "2026-12-17",

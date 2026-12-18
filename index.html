@@ -78,6 +78,12 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
 .mision .mis-txt{max-width:70ch;margin:0 auto;display:grid;gap:.5rem;padding-right:58px;padding-left:58px}
 @media (max-width:520px){.mision .mis-txt{padding-right:52px;padding-left:8px}}
 .mision .mis-txt p{margin:0;font-size:1rem;line-height:1.5;text-align:justify;text-justify:inter-word;hyphens:auto}
+.mision .wrap{position:relative}
+.mision .mis-fondo{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:min(430px,88vw);height:min(430px,88vw);opacity:.10;pointer-events:none;z-index:0}
+.mision .mis-fondo img,.mision .mis-fondo .hc-w{width:100%;height:100%;display:block}
+.mision .lema,.mision .mis-t,.mision .mis-txt,.mision .mis-logo{position:relative;z-index:1}
+.util-indice{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line,#DDE2EA);background:transparent;color:inherit;font:inherit;font-weight:700;border-radius:999px;padding:.2rem .7rem;cursor:pointer}
+.util-indice:hover{border-color:var(--brand,#DB641C);color:var(--brand-text,#A9480F)}
 .mision b{color:#F0A066}
 @media (min-width:860px){.mision .lema{font-size:1.7rem}}
 .cobertura{margin-top:1.6rem;border:2px solid var(--brand,#DB641C);border-radius:14px;padding:1.1rem 1.2rem;background:var(--bg-alt,#F6F3EE)}
@@ -128,7 +134,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--surface);border-bottom:1px solid var(--line);padding:.5rem max(16px, env(safe-area-inset-right, 0px)) 1rem max(16px, env(safe-area-inset-left, 0px))}
   .nav.open{display:flex}
   .nav a{padding:1rem .2rem;border-bottom:1px solid var(--line);font-size:1.25rem;font-weight:700}
-  .menu-btn{display:inline-flex}
 }
 @media (max-width:600px){
   .site-head .wrap{gap:.5rem}
@@ -545,6 +550,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <a href="anterior.html#fuentes">Referencias</a>
       <a href="#registros">Registros</a>
       <a href="#contacto">Contacto</a></span>
+    <button class="util-indice" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Índice</button>
     <label for="lang" style="display:flex;gap:.35rem;align-items:center">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
       <span class="sr">Idioma</span>
@@ -556,10 +562,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div class="mision" id="porque"><div class="wrap">
   <a class="mis-logo" href="./" aria-label="SOSistem, portada"><img class="logo-cubo" id="logo-img" src="assets/logo-sello.svg" width="86" height="86" alt=""></a>
   <p class="lema no-traducir">Cada vida importa.<br>Cada segundo cuenta.<br>Cada sensor ayuda.</p>
-  <h2 class="mis-t"><span class="no-traducir">¿Por qué SOSistem©?</span></h2>
-  <div class="mis-txt">
-    <p><b>Misión.</b> Que ninguna emergencia dentro de un espacio cerrado pase inadvertida: detectarla en el instante en que ocurre y avisar a quien puede ayudar, sin cámaras y sin grabaciones.</p>
-    <p><b>Objetivo.</b> Reducir el tiempo que transcurre entre el hecho y la ayuda, porque cada vida importa y cada segundo cuenta.</p>
+  <h2 class="mis-t">Nuestro propósito <span class="no-traducir">· SOSistem©</span></h2>
+  <div class="mis-fondo" aria-hidden="true"><img src="assets/logo-sello.svg" width="320" height="320" alt="" data-hipercubo></div>
+    <div class="mis-txt">
+    <p><b>Lo que buscamos.</b> Que ninguna emergencia dentro de un espacio cerrado pase inadvertida: detectarla en el instante en que ocurre y avisar a quien puede ayudar, sin cámaras y sin grabaciones.</p>
+    <p><b>Nuestra meta.</b> Reducir el tiempo que transcurre entre el hecho y la ayuda, porque cada vida importa y cada segundo cuenta.</p>
   </div>
 </div></div>
 <header class="site-head">
@@ -580,8 +587,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <button class="icon-btn" type="button" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
       <a class="sos-ya no-traducir" href="sos/" aria-label="S.S.O.S. Terminal: pantalla de emergencia, encender los sensores"><i aria-hidden="true"></i><span class="sy-t">S.S.O.S.<sup>©</sup> Terminal</span><span class="sy-e">Emergencia</span></a>
       <a class="sos-ya sos-mo no-traducir" href="terminal.html" aria-label="S.S.O.S. Terminal: monitoreo, sensores y eventos"><span class="sy-t">S.S.O.S.<sup>©</sup> Terminal</span><span class="sy-e">Monitoreo</span></a>
-      <a class="btn btn-brand btn-square" href="#contacto">Contáctenos</a>
-      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
