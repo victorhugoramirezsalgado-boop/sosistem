@@ -1,8 +1,14 @@
 {
-  "version": "8.4.28",
+  "version": "8.4.29",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.29",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "La caja negra ya se puede cerrar: se agrega un botón de cierre visible en su esquina y también cierra con la tecla de escape. Antes, una vez abierta no había manera de salir de ella desde el teléfono. «Borrar enviados» deja de borrar en silencio: ahora avisa cuántos registros va a borrar, aclara que los no enviados se quedan, pide confirmación y dice cuántos quedaron. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.28",
       "fecha": "2026-12-17",
