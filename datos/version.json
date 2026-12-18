@@ -1,8 +1,14 @@
 {
-  "version": "8.4.29",
+  "version": "8.4.30",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.30",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "La auditoría de privacidad reportaba cortes en su cadena de verificación que no existían: leía y exportaba los registros en el orden del reloj, de modo que varios del mismo instante salían barajados y rompían la comprobación sin que faltara nada. Ahora ambas operaciones ordenan por número de serie. Comprobado sobre una descarga real de 30 días: 1 487 registros del 1 al 1 487, sin huecos y con todos los eslabones válidos, donde antes se declaraban tres cortes. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.29",
       "fecha": "2026-12-17",
