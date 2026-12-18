@@ -77,6 +77,15 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
 .mision .mis-txt p{margin:0;font-size:1rem;line-height:1.5;text-align:justify;text-justify:inter-word;hyphens:auto}
 .mision b{color:#F0A066}
 @media (min-width:860px){.mision .lema{font-size:1.7rem}}
+.cobertura{margin-top:1.6rem;border:2px solid var(--brand,#DB641C);border-radius:14px;padding:1.1rem 1.2rem;background:var(--bg-alt,#F6F3EE)}
+.cobertura h3{margin:0 0 .5rem;font-size:1.12rem}
+.cobertura p{margin:.5rem 0;text-align:justify;font-size:.97rem;line-height:1.5}
+.cobertura table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.95rem}
+.cobertura th{background:#0F2A4A;color:#fff;text-align:left;padding:.5rem .6rem}
+.cobertura td{border-bottom:1px solid var(--line,#DDE2EA);padding:.5rem .6rem;vertical-align:top}
+.cobertura td:nth-child(2){white-space:nowrap;font-size:1.05rem}
+.cobertura .cob-n{font-size:.93rem}
+@media (max-width:640px){.cobertura table,.cobertura tbody,.cobertura tr,.cobertura td{display:block;width:auto}.cobertura th{display:none}.cobertura tr{border:1px solid var(--line,#DDE2EA);border-radius:10px;margin:0 0 .6rem;background:#fff}.cobertura td{border:0;padding:.35rem .7rem}.cobertura td:first-child{font-weight:700;padding-top:.6rem}.cobertura td:last-child{padding-bottom:.6rem}}
 .util a{text-decoration:none}
 .util-g{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.3rem .9rem}
 .util-g b{font-weight:700;color:var(--brand-text,#A9480F)}
@@ -683,6 +692,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <div class="stat"><b>22</b><p>idiomas, más braille, Morse, banderas y señas</p></div>
       </div>
       <p class="fine">Pruebas internas del autor; pendientes de evaluación independiente.</p>
+
+      <div class="cobertura">
+        <h3>Lo que los registros sí dicen, y lo que todavía no</h3>
+        <p>Esta sección se publica porque el sistema se ofrece para cuidar vidas, y quien lo evalúe tiene derecho a ver las cifras completas, no solo las favorables. Todas salen de archivos exportados por el propio sistema y resguardados en el repositorio del autor.</p>
+        <table>
+          <tr><th>Medida</th><th>Dato</th><th>Qué significa</th></tr>
+          <tr><td>Eventos detectados y calificados</td><td><b>21</b></td><td>Del 3 al 17 de diciembre de 2026, en un solo equipo. Veinte en modo prueba y uno en modo real. Ninguno resultó falsa alarma.</td></tr>
+          <tr><td>Muestras del acelerómetro</td><td><b>54&nbsp;818</b></td><td>En 32 minutos de medición. El sensor registra con fidelidad: ante un movimiento violento marcó 175.9 m/s², contra 9.8 en reposo.</td></tr>
+          <tr><td>Registros de respaldo</td><td><b>1&nbsp;605</b></td><td>118 de la bitácora de audio y 1&nbsp;487 de la auditoría de privacidad, esta última numerada del 1 al 1&nbsp;487 sin huecos y con su cadena verificada.</td></tr>
+          <tr><td>La alarma sonó</td><td><b>39 de 40</b></td><td>97.5&nbsp;% de las órdenes, con una mediana de 58 milisegundos y un máximo de 207.</td></tr>
+          <tr><td>Tiempo con los sensores encendidos</td><td><b>0.12&nbsp;%</b></td><td>32 minutos medidos en 18 días. Es la cifra que más falta por mejorar: el sistema solo mide cuando alguien lo enciende, y una emergencia ocurrida fuera de esos minutos no se habría registrado.</td></tr>
+        </table>
+        <p class="cob-n"><b>Lo que esto no acredita.</b> El equipo no estaba midiendo durante el sismo que el Servicio Sismológico Nacional reporta cerca de San Felipe la madrugada del 17 de diciembre de 2026, de modo que no pudo detectarlo. Un evento de esa fecha quedó rotulado como vibración sísmica pese a haberse originado por voz; se corrigió el registro y no se cuenta como detección. El único sismo que el sistema declara haber detectado es el de octubre de 2026, respaldado por captura de pantalla y pendiente de cotejo.</p>
+        <p class="cob-n"><b>Lo que se hizo al respecto.</b> El 17 de diciembre de 2026 se publicaron la comprobación de continuidad cada 15 segundos, el modo de operación sin interrupción y el estado visible del envío automático, de modo que la cobertura deje de depender de que alguien se acuerde de encender el sistema. El efecto de esos cambios se medirá y se publicará aquí.</p>
+      </div>
     </div>
   </section>
 

@@ -1,8 +1,14 @@
 {
-  "version": "8.4.34",
+  "version": "8.4.35",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.35",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Se publican las cifras completas, incluidas las que no favorecen. Bajo «Innovación que ya funciona» se agrega el apartado «Lo que los registros sí dicen, y lo que todavía no», con los 21 eventos calificados, las 54 818 muestras del acelerómetro, los 1 605 registros de respaldo, el 97.5 % de órdenes de sonido que sonaron y, sobre todo, el dato que más falta por mejorar: los sensores estuvieron encendidos el 0.12 % del tiempo, 32 minutos en 18 días. Se asienta también que el equipo no estaba midiendo durante el sismo que el Servicio Sismológico Nacional reporta cerca de San Felipe la madrugada del 17 de diciembre, de modo que no pudo detectarlo, y que un evento de esa fecha rotulado como vibración sísmica se originó por voz y no se cuenta como detección. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.34",
       "fecha": "2026-12-17",
