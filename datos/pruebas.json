@@ -1,0 +1,106 @@
+{
+ "sistema": "SOSistem©",
+ "autor": "© 2026 Víctor Hugo Ramírez Salgado, autor y titular",
+ "lugar": "Ensenada, Baja California, México",
+ "generado": "2026-12-17T17:27:29-08:00",
+ "fuente": "repositorio privado sistema-sos, carpeta pruebas/terminal",
+ "eventos": 22,
+ "eventos_reales": 2,
+ "minutos_medidos": 512,
+ "muestras_acelerometro": 1565846,
+ "muestras_sonido": 0,
+ "latidos": 0,
+ "registros_audio": 118,
+ "registros_auditoria": 1487,
+ "renglones_hojas": 4,
+ "archivos_cifrados": 0,
+ "respuesta_mediana_s": 4.81,
+ "cadena_continua": true,
+ "primer_evento": "2026-11-16T03:43:32-08:00",
+ "ultimo_evento": "2026-12-17T03:03:35-08:00",
+ "tablas": [
+  {
+   "clave": "eventos",
+   "titulo": "Eventos detectados y atendidos",
+   "total": 22,
+   "detalle": [
+    {
+     "que": "Palabra de auxilio",
+     "n": 15
+    },
+    {
+     "que": "Caida sin respuesta",
+     "n": 2
+    },
+    {
+     "que": "Perdida de senal",
+     "n": 2
+    },
+    {
+     "que": "frio",
+     "n": 1
+    },
+    {
+     "que": "Calor o fuego",
+     "n": 1
+    },
+    {
+     "que": "Movimiento sismico",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "clave": "minutos",
+   "titulo": "Minutos medidos por los sensores",
+   "total": 512,
+   "detalle": [
+    {
+     "que": "Muestras de acelerometro",
+     "n": 1565846
+    },
+    {
+     "que": "Muestras de sonido",
+     "n": 0
+    },
+    {
+     "que": "Latidos de 15 segundos",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "clave": "audio",
+   "titulo": "Bitacora de audio (caja negra)",
+   "total": 118,
+   "detalle": [
+    {
+     "que": "Ordenes de alarma",
+     "n": 31
+    },
+    {
+     "que": "Veces que sono",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "clave": "auditoria",
+   "titulo": "Auditoria de privacidad",
+   "total": 1487,
+   "detalle": [
+    {
+     "que": "Cadena de serie continua",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "clave": "hojas",
+   "titulo": "Hojas diarias (renglones)",
+   "total": 4,
+   "detalle": []
+  }
+ ],
+ "gran_total": 1567989
+}

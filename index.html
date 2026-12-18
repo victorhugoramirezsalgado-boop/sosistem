@@ -711,6 +711,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
       <p class="fine">Pruebas internas del autor; pendientes de evaluación independiente.</p>
 
+      <div class="cobertura" id="envivo">
+        <h3>Registro en vivo</h3>
+        <p>Estas cifras no se escriben a mano: las calcula el propio repositorio cada media hora a partir de los archivos que las terminales suben, y se publican aquí tal como salen. Si un equipo registra algo nuevo, aparece solo.</p>
+        <div class="stats">
+          <div class="stat"><b data-cifra="minutos_medidos">—</b><p>minutos en que los sensores midieron y dejaron resumen guardado</p></div>
+          <div class="stat"><b data-cifra="muestras_acelerometro">—</b><p>muestras del acelerómetro guardadas en esos minutos</p></div>
+          <div class="stat"><b data-cifra="eventos">—</b><p>eventos detectados y resguardados en el repositorio, con su folio</p></div>
+          <div class="stat"><b data-cifra="registros_audio">—</b><p>renglones de la bitácora de audio: cada orden de sonido y su tiempo</p></div>
+          <div class="stat"><b data-cifra="registros_auditoria">—</b><p>registros de auditoría de privacidad, encadenados por huella</p></div>
+          <div class="stat cob-tot"><b data-cifra="gran_total">—</b><p>registros y muestras en total, suma de todo lo anterior</p></div>
+        </div>
+        <p class="fine">Actualizado: <span id="ev-fecha">—</span> · fuente: archivos exportados por el sistema y resguardados en el repositorio del autor (VHRS). <span id="ev-cad"></span></p>
+      </div>
+
       <div class="cobertura">
         <h3>Lo que los registros sí dicen, y lo que todavía no</h3>
         <p>Esta sección se publica porque el sistema se ofrece para cuidar vidas, y quien lo evalúe tiene derecho a ver las cifras completas, no solo las favorables. Todas salen de archivos exportados por el propio sistema y resguardados en el repositorio del autor.</p>
@@ -1061,5 +1075,26 @@ L3 G
 <script src="assets/marca.js?v=8.3.0" defer></script>
 <script src="assets/visitas.js?v=1" defer></script>
 <script src="assets/marca-simbolo.js?v=1"></script><script src="assets/buscador.js?v=5"></script>
+<script>
+/* Registro en vivo: lee datos/pruebas.json, que un proceso automatico recalcula cada media hora. */
+(function(){
+  var F=function(n){return (typeof n==="number")?n.toLocaleString("es-MX").replace(/,/g,"\u00a0"):"\u2014";};
+  function pintar(d){
+    document.querySelectorAll("[data-cifra]").forEach(function(e){
+      var v=d[e.getAttribute("data-cifra")]; if(typeof v==="number") e.textContent=F(v);
+    });
+    var f=document.getElementById("ev-fecha");
+    if(f&&d.generado){ var t=new Date(d.generado);
+      f.textContent=t.toLocaleString("es-MX",{dateStyle:"long",timeStyle:"short"});
+      var h=Math.round((Date.now()-t.getTime())/60000);
+      f.textContent+=h<60?" (hace "+h+" min)":"";
+    }
+    var c=document.getElementById("ev-cad");
+    if(c) c.textContent=d.cadena_continua?"Cadena de auditoria verificada, sin huecos.":"";
+  }
+  function leer(){ fetch("datos/pruebas.json?v="+Date.now()).then(function(r){return r.json();}).then(pintar).catch(function(){}); }
+  leer(); setInterval(leer, 1800000);
+})();
+</script>
 </body>
 </html>

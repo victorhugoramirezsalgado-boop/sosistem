@@ -1,8 +1,16 @@
 {
- "version": "8.4.42",
+ "version": "8.4.43",
  "fecha": "2026-12-17",
  "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
  "historial": [
+  {
+   "version": "8.4.43",
+   "fecha": "2026-12-17",
+   "cambios": [
+    "«Registro en vivo»: las cifras se recalculan solas cada media hora desde el repositorio y se publican sin escribirlas a mano",
+    "Se incorporó la terminal de octubre–noviembre: 512 minutos medidos y 1 565 846 muestras de acelerómetro"
+   ]
+  },
   {
    "version": "8.4.42",
    "fecha": "2026-12-17",
