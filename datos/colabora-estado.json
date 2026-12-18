@@ -1,9 +1,9 @@
 {
   "meta": 1000,
-  "pruebas_reales": 0,
+  "pruebas_reales": 73,
   "colaboradores": 0,
   "horas": 0,
   "dias": 0,
-  "actualizado": "2026-10-30T19:00:00-07:00",
-  "nota": "Solo cifras validadas por el administrador; sin datos personales. Se actualiza desde Administrador › Colaboración."
+  "actualizado": "2026-12-17T16:35:00-08:00",
+  "nota": "Solo cifras validadas por el administrador; sin datos personales. Al 17 dic 2026: 52 eventos de la terminal T-H2HO (octubre, evidencia por captura) y 21 de la terminal T-VD6G (3 al 17 de diciembre, con archivo en el repositorio privado). Son equipos y periodos distintos, sin traslape."
 }

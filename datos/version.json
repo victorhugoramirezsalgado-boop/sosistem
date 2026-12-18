@@ -1,8 +1,14 @@
 {
-  "version": "8.4.27",
+  "version": "8.4.28",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.28",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "La portada publica la cifra de pruebas verificada: 73, suma de los 52 eventos de la terminal T-H2HO en octubre y los 21 de la terminal T-VD6G entre el 3 y el 17 de diciembre. Son equipos y periodos distintos, sin traslape, y los 21 quedaron respaldados con los archivos de la propia Terminal en el repositorio privado, donde tres fuentes independientes coinciden en esa cifra. Se corrige también el conteo de sismos —dos detectados por el equipo, uno con señal enviada— y la versión que se anuncia. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.27",
       "fecha": "2026-12-17",
