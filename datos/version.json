@@ -1,8 +1,16 @@
 {
- "version": "8.4.41",
+ "version": "8.4.42",
  "fecha": "2026-12-17",
  "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
  "historial": [
+  {
+   "version": "8.4.42",
+   "fecha": "2026-12-17",
+   "cambios": [
+    "Dos botones: «S.S.O.S.© Terminal · Emergencia» en rojo y «S.S.O.S.© Terminal · Monitoreo» en naranja, un poco más chico",
+    "Se quitó el logo de la franja blanca para no confundir; el cubo que gira queda en la franja azul de arriba"
+   ]
+  },
   {
    "version": "8.4.41",
    "fecha": "2026-12-17",

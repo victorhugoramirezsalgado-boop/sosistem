@@ -142,7 +142,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sos-ya .sy-t{line-height:1.05}
 .sos-ya .sy-t sup{font-size:.5em;vertical-align:super}
 .sos-ya .sy-e{font-weight:600;font-size:.78em;opacity:.92;border-left:1px solid rgba(255,255,255,.55);padding-left:.55rem}
-@media (max-width:520px){.sos-ya{font-size:.98rem;padding:.25rem 1rem;min-height:46px}}
+.sos-mo{background:#DB641C;border-color:#fff;box-shadow:0 0 0 2px #A9480F,0 3px 10px rgba(0,0,0,.25);min-height:46px;font-size:1rem;padding:.25rem 1.2rem}
+.site-head .sos-mo{order:4;width:100%;justify-content:center;margin:.4rem auto 0}
+@media (min-width:981px){.site-head .sos-mo{order:0;width:auto;margin:0}}
+@media (max-width:980px){
+  .site-head .head-actions{flex-wrap:wrap;justify-content:center;width:100%;order:3}
+  .site-head .sos-ya{order:3;width:100%;margin:.5rem auto 0}
+  .site-head .sos-mo{order:4;width:100%;margin:.4rem auto 0}
+}
+@media (max-width:520px){.sos-ya{font-size:.92rem;padding:.25rem .8rem;min-height:46px;letter-spacing:.02em}.sos-mo{font-size:.85rem;min-height:42px}}
 .sos-ya:hover{filter:brightness(1.08)}
 .sos-ya i{width:8px;height:8px;border-radius:50%;background:#fff;animation:sosLat 1.2s ease-in-out infinite}
 @keyframes sosLat{50%{opacity:.2}}
@@ -553,11 +561,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </div></div>
 <header class="site-head">
   <div class="wrap">
-    <a class="logo" href="./" aria-label="SOSistem, portada">
-      <img class="logo-cubo" id="logo-img" src="assets/logo-sello.svg" width="48" height="48" alt="">
-      <span class="logo-txt"><span class="word"><b>SOS</b>istem<sup>©</sup></span>
-      <span class="sx no-traducir" role="img" aria-label="SOS en banderas, Morse, braille y Lengua de Señas Mexicana"><span class="sx-f"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><rect x="20" y="13.33" width="20" height="13.34" fill="#00247D"/><rect width="60" height="40" fill="none" stroke="#9aa3b2" stroke-width="2"/></svg><svg viewBox="0 0 60 40"><polygon points="0,0 0,40 60,40" fill="#FFD100"/><polygon points="0,0 60,0 60,40" fill="#D21034"/></svg><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><rect x="20" y="13.33" width="20" height="13.34" fill="#00247D"/><rect width="60" height="40" fill="none" stroke="#9aa3b2" stroke-width="2"/></svg></span><span class="sx-d"></span><span class="sx-m"><svg viewBox="0 0 107 6" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="3" r="3"/><circle cx="11" cy="3" r="3"/><circle cx="19" cy="3" r="3"/><rect x="27" width="15" height="6" rx="3"/><rect x="45" width="15" height="6" rx="3"/><rect x="63" width="15" height="6" rx="3"/><circle cx="85" cy="3" r="3"/><circle cx="93" cy="3" r="3"/><circle cx="101" cy="3" r="3"/></g></svg></span><span class="sx-d"></span><span class="sx-b">⠎⠕⠎</span><span class="sx-d"></span><span class="sx-h"><img src="assets/img/lsm-mano/s.webp" alt="" width="10" height="20"><img src="assets/img/lsm-mano/o.webp" alt="" width="10" height="20"><img src="assets/img/lsm-mano/s.webp" alt="" width="10" height="20"></span></span></span>
-    </a>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#servicios">Soluciones</a>
       <a href="#sensores">Sensores</a>
@@ -573,6 +576,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="head-actions">
       <button class="icon-btn" type="button" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
       <a class="sos-ya no-traducir" href="sos/" aria-label="S.S.O.S. Terminal: pantalla de emergencia, encender los sensores"><i aria-hidden="true"></i><span class="sy-t">S.S.O.S.<sup>©</sup> Terminal</span><span class="sy-e">Emergencia</span></a>
+      <a class="sos-ya sos-mo no-traducir" href="terminal.html" aria-label="S.S.O.S. Terminal: monitoreo, sensores y eventos"><span class="sy-t">S.S.O.S.<sup>©</sup> Terminal</span><span class="sy-e">Monitoreo</span></a>
       <a class="btn btn-brand btn-square" href="#contacto">Contáctenos</a>
       <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
