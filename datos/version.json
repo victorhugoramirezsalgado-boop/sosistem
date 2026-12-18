@@ -1,8 +1,14 @@
 {
-  "version": "8.4.37",
+  "version": "8.4.38",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.38",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Las cifras grandes suben a los recuadros de «Innovación que ya funciona», donde se ven de entrada: junto a las 73 pruebas reales aparecen ahora los 56 532 registros documentados que las respaldan y las 54 818 muestras de sensor tomadas en 32 minutos de medición. El desglose completo, con el gran total y las salvedades, sigue debajo en el apartado de cifras. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.37",
       "fecha": "2026-12-17",
