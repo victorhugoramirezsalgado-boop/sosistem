@@ -1,8 +1,14 @@
 {
-  "version": "8.4.38",
+  "version": "8.4.39",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.39",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "El apartado de cifras adopta el mismo formato de recuadros con número grande en naranja que ya usaba «Innovación que ya funciona», en lugar de la tabla: 73 pruebas, 32 minutos de medición, 54 818 muestras de sensor, 118 registros de audio, 1 487 de auditoría y 4 validaciones, con el total de 56 532 registros documentados destacado en su propio recuadro y, junto a él y en rojo, el 0.12 % de tiempo con los sensores encendidos, que es lo que más falta por mejorar. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.38",
       "fecha": "2026-12-17",
