@@ -717,8 +717,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <div class="stat"><b>1</b><p>sismo real detectado por el equipo, con señal enviada</p></div>
         <div class="stat"><b>8.4</b><p>versión pública con Terminal de pruebas abierta</p></div>
         <div class="stat"><b>22</b><p>idiomas, más braille, Morse, banderas y señas</p></div>
-        <div class="stat"><b>56&nbsp;532</b><p>registros documentados que respaldan esas pruebas</p></div>
-        <div class="stat"><b>54&nbsp;818</b><p>muestras de sensor registradas en 32 minutos de medición</p></div>
+        <div class="stat"><b data-cifra="gran_total">56&nbsp;532</b><p>registros documentados que respaldan esas pruebas</p></div>
+        <div class="stat"><b data-cifra="muestras_acelerometro">54&nbsp;818</b><p>muestras de sensor registradas en <span data-cifra="minutos_medidos">32</span> minutos de medición</p></div>
       </div>
       <p class="fine">Pruebas internas del autor; pendientes de evaluación independiente.</p>
 
@@ -741,13 +741,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <p>Esta sección se publica porque el sistema se ofrece para cuidar vidas, y quien lo evalúe tiene derecho a ver las cifras completas, no solo las favorables. Todas salen de archivos exportados por el propio sistema y resguardados en el repositorio del autor.</p>
         <div class="stats">
           <div class="stat"><b>73</b><p>pruebas detectadas y calificadas: 52 en octubre y 21 entre el 3 y el 17 de diciembre, en dos equipos. Ninguna resultó falsa alarma</p></div>
-          <div class="stat"><b>32</b><p>minutos de medición continua en que los sensores midieron y dejaron resumen guardado</p></div>
-          <div class="stat"><b>54&nbsp;818</b><p>muestras del acelerómetro. Ante un movimiento violento marcó 175.9 m/s², contra 9.8 en reposo</p></div>
-          <div class="stat"><b>118</b><p>registros de la bitácora de audio: cada orden de sonido y cada alerta, con el tiempo que tardó</p></div>
-          <div class="stat"><b>1&nbsp;487</b><p>registros de auditoría en treinta días, numerados del 1 al 1&nbsp;487 sin huecos y con su cadena verificada</p></div>
+          <div class="stat"><b data-cifra="minutos_medidos">32</b><p>minutos de medición continua en que los sensores midieron y dejaron resumen guardado</p></div>
+          <div class="stat"><b data-cifra="muestras_acelerometro">54&nbsp;818</b><p>muestras del acelerómetro. Ante un movimiento violento marcó 175.9 m/s², contra 9.8 en reposo</p></div>
+          <div class="stat"><b data-cifra="registros_audio">118</b><p>registros de la bitácora de audio: cada orden de sonido y cada alerta, con el tiempo que tardó</p></div>
+          <div class="stat"><b data-cifra="registros_auditoria">1&nbsp;487</b><p>registros de auditoría, numerados del 1 al <span data-cifra="registros_auditoria">1&nbsp;487</span> sin huecos y con su cadena verificada</p></div>
           <div class="stat"><b>4</b><p>validaciones de sistema: enlace entre equipos, aviso al teléfono propio, corrección de falsos disparos y cadena de auditoría</p></div>
-          <div class="stat cob-tot"><b>56&nbsp;532</b><p>registros documentados en total, suma de todo lo anterior</p></div>
-          <div class="stat cob-baja"><b>0.12&nbsp;%</b><p>del tiempo con los sensores encendidos: 32 minutos en 18 días. Es lo que más falta por mejorar</p></div>
+          <div class="stat cob-tot"><b data-cifra="gran_total">56&nbsp;532</b><p>registros documentados en total, suma de todo lo anterior</p></div>
+          <div class="stat cob-baja"><b data-pct>0.12&nbsp;%</b><p>del tiempo con los sensores encendidos: <span data-cifra="minutos_medidos">32</span> minutos en <span data-dias>18</span> días. Es lo que más falta por mejorar</p></div>
         </div>
         <ul class="cob-l">
           <li><b>Las 73 son las pruebas</b>; las demás filas son el respaldo que las sostiene. Se presentan en renglones distintos a propósito: un evento detectado y una lectura de sensor no son lo mismo, y confundirlos invalidaría ambas cifras ante quien las revise.</li>
@@ -1101,6 +1101,11 @@ L3 G
       f.textContent=t.toLocaleString("es-MX",{dateStyle:"long",timeStyle:"short"});
       var h=Math.round((Date.now()-t.getTime())/60000);
       f.textContent+=h<60?" (hace "+h+" min)":"";
+    }
+    if(d.primer_evento&&d.ultimo_evento&&typeof d.minutos_medidos==="number"){
+      var dd=Math.max(1,Math.round((new Date(d.ultimo_evento)-new Date(d.primer_evento))/864e5));
+      document.querySelectorAll("[data-dias]").forEach(function(e){e.textContent=dd;});
+      document.querySelectorAll("[data-pct]").forEach(function(e){e.textContent=(d.minutos_medidos/(dd*1440)*100).toFixed(2)+"\u00a0%";});
     }
     var c=document.getElementById("ev-cad");
     if(c) c.textContent=d.cadena_continua?"Cadena de auditoria verificada, sin huecos.":"";
