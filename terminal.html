@@ -16,7 +16,7 @@
 <link rel="manifest" href="manifest-terminal.webmanifest">
 <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icono-180.png">
-<link rel="stylesheet" href="assets/terminal.css?v=7.1.0">
+<link rel="stylesheet" href="assets/terminal.css?v=8.4.40">
 </head>
 <body>
 <header class="t-top">
@@ -407,8 +407,9 @@
 <div class="t-toast" id="toast" role="status" hidden></div>
 <!-- Modo bolsillo: pantalla negra (casi sin consumo en pantallas OLED) con los sensores trabajando -->
 <div class="t-bolsillo" id="bolsillo" hidden>
+  <button type="button" id="bo-luz" aria-label="Bajar la luz de la pantalla">◐</button>
   <div><b id="bo-estado">MONITOREO</b><span id="bo-hora">--:--</span><small id="bo-info">Sensores activos · datos enviándose</small></div>
-  <p>Toca dos veces para volver. No bloquees el celular: Safari detiene los sensores con la pantalla bloqueada.</p>
+  <p>Toca dos veces para volver. El círculo de la esquina baja la luz. No bloquees el celular: Safari detiene los sensores con la pantalla bloqueada.</p>
 </div>
 
 <!-- Aviso de versión de prueba: se acepta una vez por equipo; sin registro ni datos personales -->
@@ -446,7 +447,7 @@
 <script src="assets/llavero.js?v=7.1.0"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/codigo-cubico.js"></script>
-<script src="assets/terminal.js?v=8.4.33"></script>
+<script src="assets/terminal.js?v=8.4.40"></script>
 <script src="assets/calor.js?v=7.1.0"></script>
 <script src="assets/detectar-ya.js?v=7.1.0"></script>
 <script src="assets/modo-facil.js?v=7.1.0"></script>

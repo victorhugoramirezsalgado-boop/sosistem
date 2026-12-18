@@ -1,8 +1,14 @@
 {
-  "version": "8.4.39",
+  "version": "8.4.40",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.40",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "El modo bolsillo gana tres niveles de luz, a petición del titular, que pidió poder bajarla hasta su mínimo. Un círculo en la esquina de la pantalla negra recorre luz normal, tenue y casi apagada, y el nivel queda guardado para la siguiente vez. En el nivel mínimo la pantalla queda prácticamente a oscuras, de modo que el equipo pueda quedarse vigilando toda la noche sin alumbrar la habitación ni gastar batería en iluminar. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.39",
       "fecha": "2026-12-17",
