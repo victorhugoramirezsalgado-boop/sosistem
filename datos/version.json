@@ -1,8 +1,14 @@
 {
-  "version": "8.4.32",
+  "version": "8.4.33",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.33",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Latido de continuidad: cada 15 segundos la Terminal comprueba que sigue en pie, con conexión y sin haberse interrumpido, y deja constancia de ello. No se guarda un renglón por latido —serían 5 760 al día por equipo, que llenarían la memoria del aparato y el repositorio— sino la cuenta dentro de cada minuto: cuántos latidos tocaban y cuántos salieron bien. Queda así la prueba de que el sistema no se apagó ni perdió la señal, con la misma fuerza y a la doscientas cuarentava parte del peso. El minuto se guarda aunque solo haya latidos. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.32",
       "fecha": "2026-12-17",
