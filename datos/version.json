@@ -1,8 +1,14 @@
 {
-  "version": "8.4.31",
+  "version": "8.4.32",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.32",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "Se corrige una pérdida de evidencia en el registro continuo: el minuto de lecturas solo se guardaba si había muestras de movimiento, de modo que un equipo quieto, o con el permiso de movimiento negado, perdía el minuto entero y con él la prueba de los decibeles. Ahora el minuto se guarda si hubo lecturas de movimiento o de sonido, y anota por separado cuántas muestras aportó cada sensor. Comprobado sobre la entrega de hoy: de 32 minutos registrados en quince días, con 54 818 muestras del acelerómetro, ninguno conservaba dato de decibeles pese a que quince de los veintiún eventos fueron de voz. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.31",
       "fecha": "2026-12-17",
