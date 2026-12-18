@@ -69,6 +69,9 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
 .mision .wrap{padding:18px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));display:block;text-align:center}
 .mision .mis-logo{display:inline-block;line-height:0;margin:0 auto .6rem}
 .mision .mis-logo img{display:block;width:86px;height:86px}
+.mision .mis-logo{padding:30px 0 22px}
+.mision .mis-logo .logo-giro{--lg:43px;width:86px;height:86px;margin:0 auto;perspective:170px}
+.mision .mis-logo:hover .lg-cubo{animation-play-state:paused}
 .mision .lema{margin:0 0 .7rem;font-weight:800;font-size:1.45rem;line-height:1.25;letter-spacing:.01em;color:#fff}
 .mision .mis-t{margin:0 0 .5rem;font-size:1.12rem;font-weight:800;color:#F0A066;letter-spacing:.02em}
 .mision .mis-t sup{font-size:.5em;vertical-align:super}
@@ -551,7 +554,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </div>
 
 <div class="mision" id="porque"><div class="wrap">
-  <a class="mis-logo" href="./" aria-label="SOSistem, portada"><img src="assets/logo-sello.svg" width="86" height="86" alt="" data-hipercubo></a>
+  <a class="mis-logo" href="./" aria-label="SOSistem, portada"><img class="logo-cubo" id="logo-img" src="assets/logo-sello.svg" width="86" height="86" alt=""></a>
   <p class="lema no-traducir">Cada vida importa.<br>Cada segundo cuenta.<br>Cada sensor ayuda.</p>
   <h2 class="mis-t"><span class="no-traducir">¿Por qué SOSistem©?</span></h2>
   <div class="mis-txt">
@@ -1095,6 +1098,11 @@ L3 G
   function leer(){ fetch("datos/pruebas.json?v="+Date.now()).then(function(r){return r.json();}).then(pintar).catch(function(){}); }
   leer(); setInterval(leer, 1800000);
 })();
+</script>
+<script>
+/* El cubo real de SOSistem(c) gira en la franja azul de arriba. */
+(function(){function p(){window.SOSLogoGiro&&SOSLogoGiro.poner();}
+if(document.readyState!=="loading")setTimeout(p,60);else document.addEventListener("DOMContentLoaded",function(){setTimeout(p,60);});})();
 </script>
 </body>
 </html>
