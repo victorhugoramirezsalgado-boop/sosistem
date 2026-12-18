@@ -288,6 +288,9 @@
       </div>
       <button class="t-btn pri" type="button" id="btn-sync">Enviar a mi GitHub privado</button>
       <div class="t-mono" id="sync-estado">Sin envíos.</div>
+      <div class="t-fila" style="margin-top:10px"><h3 style="margin:0;font-size:1rem">Envío automático</h3><button type="button" class="t-mini" id="btn-desatendido">Modo desatendido</button></div>
+      <div class="t-mono" id="auto-estado">Revisando…</div>
+      <p class="t-nota">La Terminal envía sola cada 10 minutos, al terminar cada evento y en cuanto vuelve la conexión. Si el envío se detiene, aquí se dice por qué.<br><b>Modo desatendido:</b> guarda el token en este equipo para que el envío no se detenga nunca, sin pedir el código de Google Authenticator. Úselo solo en equipos que usted controla: quien tenga el aparato desbloqueado podría leer ese token.</p>
       <div class="t-mono" id="guardado-auto">Guardado automático activo. Sin voz, video ni imágenes.</div>
       <p class="t-nota" id="boveda-aviso"></p>
       <div class="t-grid2">
@@ -443,7 +446,7 @@
 <script src="assets/llavero.js?v=7.1.0"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/codigo-cubico.js"></script>
-<script src="assets/terminal.js?v=8.4.27"></script>
+<script src="assets/terminal.js?v=8.4.31"></script>
 <script src="assets/calor.js?v=7.1.0"></script>
 <script src="assets/detectar-ya.js?v=7.1.0"></script>
 <script src="assets/modo-facil.js?v=7.1.0"></script>

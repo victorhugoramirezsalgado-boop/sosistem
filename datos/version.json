@@ -1,8 +1,14 @@
 {
-  "version": "8.4.30",
+  "version": "8.4.31",
   "fecha": "2026-12-17",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "v": "8.4.31",
+      "fecha": "2026-12-17",
+      "serie": "B",
+      "resumen": "El envío automático deja de ser invisible. En la pestaña Eventos aparece su estado: si está activo, en pausa o detenido, desde cuándo, cuántos eventos esperan salir y, cuando falla, el motivo dicho de forma que se sepa qué hacer —token vencido, token sin permiso de escritura, repositorio mal escrito—. Antes un envío rechazado quedaba enterrado en el diagnóstico y el titular solo lo notaba al revisar. Se agrega además el «modo desatendido»: guarda el token en el equipo para que el envío no se detenga nunca ni vuelva a pedir el código de Google Authenticator, con el aviso de que solo debe usarse en equipos propios, porque quien tenga el aparato desbloqueado podría leer ese token. Autorizado por el titular el 17 dic 2026."
+    },
     {
       "v": "8.4.30",
       "fecha": "2026-12-17",
