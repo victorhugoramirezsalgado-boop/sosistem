@@ -1,0 +1,19 @@
+{
+  "actualizado": "2026-12-18T10:52:00-08:00",
+  "fuente": "Terminal SOSistem, pestaña Estadísticas: verificación con catálogos USGS y EMSC (ventana -15/+5 min, radio 400 km)",
+  "revisados": 17,
+  "total": 27,
+  "coincidencias": 8,
+  "sismos": 5,
+  "no_confirmados": 3,
+  "registros": [
+    {"fecha": "2026-12-09T13:34:44", "magnitud": 1.48, "distancia_km": 275, "desfase_s": -165, "catalogo": "USGS"},
+    {"fecha": "2026-11-15T14:47:03", "magnitud": 0.53, "distancia_km": 197, "desfase_s": -42, "catalogo": "USGS"},
+    {"fecha": "2026-11-12T02:36:13", "magnitud": 1.46, "distancia_km": 168, "desfase_s": 234, "catalogo": "USGS"},
+    {"fecha": "2026-11-12T02:02:20", "magnitud": 0.73, "distancia_km": 135, "desfase_s": 66, "catalogo": "USGS"},
+    {"fecha": "2026-11-12T02:01:21", "magnitud": 0.73, "distancia_km": 135, "desfase_s": 7, "catalogo": "USGS"},
+    {"fecha": "2026-11-12", "magnitud": 0.73, "distancia_km": 135, "desfase_s": -23, "catalogo": "USGS"},
+    {"fecha": "2026-11-11T09:06:51", "magnitud": 2.05, "distancia_km": 155, "desfase_s": 476, "catalogo": "USGS y EMSC"},
+    {"fecha": "2026-11-11T09:05:56", "magnitud": 2.05, "distancia_km": 155, "desfase_s": 421, "catalogo": "USGS y EMSC"}
+  ]
+}
