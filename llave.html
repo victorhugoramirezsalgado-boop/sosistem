@@ -59,6 +59,21 @@ small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);pa
   <small>Se cierra sola si la pantalla se apaga o la app pasa a segundo plano.</small>
 </div>
 <div class="card">
+  <b>Código que cambia (segundo factor)</b>
+  <p><small>Un código de 6 dígitos que se renueva cada cierto tiempo y se muestra en OTRO equipo (iPad, otro teléfono o, más adelante, el llavero/ESP32). Si se activa, para abrir se pide su Código Cúbico© y además este código.</small></p>
+  <div class="row"><span>Cambia cada</span><select id="tPer"></select></div>
+  <div class="row" id="tPers" style="gap:6px;flex-wrap:wrap"><span>A su medida:</span>
+   <span><input id="tD" type="number" min="0" max="2" value="0" style="width:52px;font-size:16px"> días</span>
+   <span><input id="tH" type="number" min="0" max="23" value="0" style="width:52px;font-size:16px"> h</span>
+   <span><input id="tM" type="number" min="0" max="59" value="0" style="width:52px;font-size:16px"> min</span>
+   <span><input id="tS" type="number" min="0" max="59" value="0" style="width:52px;font-size:16px"> s</span></div>
+  <small>Use la lista o póngalo a su medida (por ejemplo 1 día y 30 min). Mínimo 30 s, máximo 2 días.</small>
+  <button id="tAct" class="sec">Activar código que cambia</button>
+  <div style="height:8px"></div>
+  <button id="tGen" class="sec">Usar ESTE equipo como generador</button>
+  <div id="tVista" class="oculto" style="text-align:center;margin-top:10px"><div id="tCod" style="font:800 40px monospace;letter-spacing:6px;color:var(--verde)"></div><small id="tRes"></small></div>
+</div>
+<div class="card">
   <button id="btnSos" class="sos">CANCELAR TODO (SOS)</button>
   <p><small>En la versión final: también por etiqueta NFC, nodo ESP32 de SOSistem™ o llamada al 767 con clave de cancelación.</small></p>
 </div>
@@ -110,6 +125,27 @@ function pedir(t){return new Promise(res=>{const P=$("panel"),C=$("pCampo");$("p
   if(dirs.length<2)return alert("La figura necesita al menos 2 trazos (por ejemplo, una V).");
   const C=$("pCampo");C.value+="◇"+dirs.join("")+"◇";ruta=[];pinta();$("pFig").classList.add("oculto")};
  pinta()})();
+const PER=[[86400,"1 día"],[43200,"12 h"],[21600,"6 h"],[10800,"3 h"],[3600,"1 h"],[1800,"30 min"],[900,"15 min"],[300,"5 min"],[60,"1 min"],[30,"30 s"]];
+$("tPer").innerHTML=PER.map(([v,t])=>`<option value="${v}">${t}</option>`).join("")+`<option value="0">A su medida</option>`;
+function perSel(){const v=+$("tPer").value;if(v)return v;return (+$("tD").value||0)*86400+(+$("tH").value||0)*3600+(+$("tM").value||0)*60+(+$("tS").value||0)}
+const perTxt=x=>[[86400,"día"],[3600,"h"],[60,"min"],[1,"s"]].reduce((a,[u,n])=>{const q=Math.floor(x/u);x%=u;return q?a+(a?" ":"")+q+" "+(n==="día"&&q>1?"días":n):a},"");
+["tD","tH","tM","tS"].forEach(i=>$(i).oninput=()=>{$("tPer").value="0"});
+const B32="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+const b32e=u=>{let b="",o="";u.forEach(x=>b+=x.toString(2).padStart(8,"0"));for(let i=0;i<b.length;i+=5)o+=B32[parseInt(b.slice(i,i+5).padEnd(5,"0"),2)];return o};
+const b32d=s=>{let b="";s.replace(/[^A-Z2-7]/gi,"").toUpperCase().split("").forEach(c=>b+=B32.indexOf(c).toString(2).padStart(5,"0"));const o=[];for(let i=0;i+8<=b.length;i+=8)o.push(parseInt(b.slice(i,i+8),2));return new Uint8Array(o)};
+async function totp(sec,per,desf=0){const c=Math.floor(Date.now()/1000/per)+desf,m=new Uint8Array(8);let x=c;for(let i=7;i>=0;i--){m[i]=x%256;x=Math.floor(x/256)}
+ const k=await crypto.subtle.importKey("raw",b32d(sec),{name:"HMAC",hash:"SHA-1"},false,["sign"]);const h=new Uint8Array(await crypto.subtle.sign("HMAC",k,m));const o=h[19]&15;
+ return String(((h[o]&127)<<24|h[o+1]<<16|h[o+2]<<8|h[o+3])%1e6).padStart(6,"0")}
+$("tAct").onclick=async()=>{const g=ls("llave_cod");if(!g||!g.startsWith("v2:"))return alert("Primero cree su Código Cúbico©.");
+ const a=await pedir("Su Código Cúbico© (para activar)");if(!a||await h(a)!==g)return alert("Código incorrecto.");
+ const per=perSel();if(per<30||per>172800)return alert("El tiempo debe ser de 30 s a 2 días.");const sec=b32e(crypto.getRandomValues(new Uint8Array(20)));ls("llave_totp",JSON.stringify({sec,per}));
+ alert("Activado: cambia cada "+perTxt(per)+".\n\nCLAVE DEL GENERADOR (se muestra una sola vez):\n\n"+sec.match(/.{1,4}/g).join(" ")+"\n\nEn el OTRO equipo abra esta misma página, toque «Usar ESTE equipo como generador», escriba esta clave y el mismo tiempo ("+perTxt(per)+").")};
+let tInt=0;$("tGen").onclick=async()=>{let c=JSON.parse(ls("llave_gen")||"null");
+ if(!c||confirm("¿Capturar una clave nueva de generador?")){const sec=await pedir("Clave del generador (32 letras y números)");if(!sec)return;c={sec:sec.replace(/\s/g,"").toUpperCase(),per:perSel()};if(c.per<30||c.per>172800)return alert("Ponga el mismo tiempo que en el otro equipo (30 s a 2 días).");ls("llave_gen",JSON.stringify(c))}
+ $("tVista").classList.remove("oculto");clearInterval(tInt);const f=async()=>{$("tCod").textContent=await totp(c.sec,c.per);const r=c.per-Math.floor(Date.now()/1000)%c.per;
+  $("tRes").textContent="cambia en "+(r>=3600?Math.floor(r/3600)+" h ":"")+(r>=60?Math.floor(r%3600/60)+" min ":"")+r%60+" s"};f();tInt=setInterval(f,1000)};
+async function segundo(){const t=JSON.parse(ls("llave_totp")||"null");if(!t)return true;const v=(await pedir("Código que cambia (6 dígitos, del otro equipo)")||"").replace(/\D/g,"");
+ for(const d of[0,-1,1])if(v===await totp(t.sec,t.per,d))return true;alert("Código que cambia incorrecto o vencido.");return false}
 async function h(t){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(t),"PBKDF2",false,["deriveBits"]);
  const d=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode("cubo33|llave|VHRS"),iterations:600000,hash:"SHA-256"},k,256);return "v2:"+b64(d)}
 function abrir(){const max=Math.max(...Object.values(cfg).map(Number));if(!max)return alert("Todos los grupos están cerrados. Elija un tiempo.");hasta=Date.now()+max*60000;ls("llave_hasta",hasta);tic()}
@@ -127,7 +163,7 @@ $("btnCodigo").onclick=async()=>{const g=ls("llave_cod");
  if(!g||!g.startsWith("v2:")){if(g)alert("Su código anterior era corto. Cree uno nuevo, más fuerte.");return crear()}
  const it=JSON.parse(ls("llave_int")||'{"n":0,"t":0}');if(Date.now()<it.t)return alert("Bloqueada por intentos fallidos. Espere "+Math.ceil((it.t-Date.now())/60000)+" min.");
  const a=await pedir("Su Código Cúbico©");if(!a)return;
- if(await h(a)===g){ls("llave_int",null);abrir()}else{it.n++;if(it.n>=5)it.t=Date.now()+15*60000*2**(it.n-5);ls("llave_int",JSON.stringify(it));alert("Código incorrecto ("+it.n+" intento"+(it.n>1?"s":"")+").")}};
+ if(await h(a)===g){ls("llave_int",null);if(await segundo())abrir()}else{it.n++;if(it.n>=5)it.t=Date.now()+15*60000*2**(it.n-5);ls("llave_int",JSON.stringify(it));alert("Código incorrecto ("+it.n+" intento"+(it.n>1?"s":"")+").")}};
 $("btnRecup").onclick=async()=>{const g=ls("llave_rec");if(!g)return alert("No hay código de recuperación en este teléfono. Se crea al guardar un Código Cúbico© nuevo.");
  const it=JSON.parse(ls("llave_int")||'{"n":0,"t":0}');if(Date.now()<it.t)return alert("Bloqueada por intentos fallidos. Espere "+Math.ceil((it.t-Date.now())/60000)+" min.");
  const a=await pedir("Código de recuperación (20 caracteres)");if(!a)return;
