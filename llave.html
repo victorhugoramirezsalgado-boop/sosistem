@@ -63,11 +63,11 @@ small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);pa
   <p><small>Un código de 6 dígitos que se renueva cada cierto tiempo y se muestra en OTRO equipo (iPad, otro teléfono o, más adelante, el llavero/ESP32). Si se activa, para abrir se pide su Código Cúbico© y además este código.</small></p>
   <div class="row"><span>Cambia cada</span><select id="tPer"></select></div>
   <div class="row" id="tPers" style="gap:6px;flex-wrap:wrap"><span>A su medida:</span>
-   <span><input id="tD" type="number" min="0" max="2" value="0" style="width:52px;font-size:16px"> días</span>
+   <span><input id="tD" type="number" min="0" max="30" value="0" style="width:52px;font-size:16px"> días</span>
    <span><input id="tH" type="number" min="0" max="23" value="0" style="width:52px;font-size:16px"> h</span>
    <span><input id="tM" type="number" min="0" max="59" value="0" style="width:52px;font-size:16px"> min</span>
    <span><input id="tS" type="number" min="0" max="59" value="0" style="width:52px;font-size:16px"> s</span></div>
-  <small>Use la lista o póngalo a su medida (por ejemplo 1 día y 30 min). Mínimo 30 s, máximo 2 días.</small>
+  <small>Use la lista o póngalo a su medida (por ejemplo 1 día y 30 min). Mínimo 30 s, máximo 30 días (entre más corto, más seguro).</small>
   <button id="tAct" class="sec">Activar código que cambia</button>
   <div style="height:8px"></div>
   <button id="tGen" class="sec">Usar ESTE equipo como generador</button>
@@ -138,10 +138,10 @@ async function totp(sec,per,desf=0){const c=Math.floor(Date.now()/1000/per)+desf
  return String(((h[o]&127)<<24|h[o+1]<<16|h[o+2]<<8|h[o+3])%1e6).padStart(6,"0")}
 $("tAct").onclick=async()=>{const g=ls("llave_cod");if(!g||!g.startsWith("v2:"))return alert("Primero cree su Código Cúbico©.");
  const a=await pedir("Su Código Cúbico© (para activar)");if(!a||await h(a)!==g)return alert("Código incorrecto.");
- const per=perSel();if(per<30||per>172800)return alert("El tiempo debe ser de 30 s a 2 días.");const sec=b32e(crypto.getRandomValues(new Uint8Array(20)));ls("llave_totp",JSON.stringify({sec,per}));
+ const per=perSel();if(per<30||per>2592000)return alert("El tiempo debe ser de 30 s a 30 días.");const sec=b32e(crypto.getRandomValues(new Uint8Array(20)));ls("llave_totp",JSON.stringify({sec,per}));
  alert("Activado: cambia cada "+perTxt(per)+".\n\nCLAVE DEL GENERADOR (se muestra una sola vez):\n\n"+sec.match(/.{1,4}/g).join(" ")+"\n\nEn el OTRO equipo abra esta misma página, toque «Usar ESTE equipo como generador», escriba esta clave y el mismo tiempo ("+perTxt(per)+").")};
 let tInt=0;$("tGen").onclick=async()=>{let c=JSON.parse(ls("llave_gen")||"null");
- if(!c||confirm("¿Capturar una clave nueva de generador?")){const sec=await pedir("Clave del generador (32 letras y números)");if(!sec)return;c={sec:sec.replace(/\s/g,"").toUpperCase(),per:perSel()};if(c.per<30||c.per>172800)return alert("Ponga el mismo tiempo que en el otro equipo (30 s a 2 días).");ls("llave_gen",JSON.stringify(c))}
+ if(!c||confirm("¿Capturar una clave nueva de generador?")){const sec=await pedir("Clave del generador (32 letras y números)");if(!sec)return;c={sec:sec.replace(/\s/g,"").toUpperCase(),per:perSel()};if(c.per<30||c.per>2592000)return alert("Ponga el mismo tiempo que en el otro equipo (30 s a 30 días).");ls("llave_gen",JSON.stringify(c))}
  $("tVista").classList.remove("oculto");clearInterval(tInt);const f=async()=>{$("tCod").textContent=await totp(c.sec,c.per);const r=c.per-Math.floor(Date.now()/1000)%c.per;
   $("tRes").textContent="cambia en "+(r>=3600?Math.floor(r/3600)+" h ":"")+(r>=60?Math.floor(r%3600/60)+" min ":"")+r%60+" s"};f();tInt=setInterval(f,1000)};
 async function segundo(){const t=JSON.parse(ls("llave_totp")||"null");if(!t)return true;const v=(await pedir("Código que cambia (6 dígitos, del otro equipo)")||"").replace(/\D/g,"");
