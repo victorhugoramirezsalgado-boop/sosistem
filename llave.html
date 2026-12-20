@@ -43,7 +43,7 @@ small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);pa
 </div>
 <div class="card oculto" id="panel" style="--line:#C9CCCE;--s1:#F4EFE6;--ink:#2B2D2F;--ink2:#5A5F63;--acento:#2F6B4F">
   <b id="pTit">Código Cúbico©</b>
-  <div style="display:flex;gap:8px;margin:10px 0"><input id="pCampo" type="password" autocomplete="off" inputmode="none" style="flex:1;font-size:18px;padding:10px;border-radius:10px;border:2px solid var(--gc)"><button id="pVer" class="sec" style="width:auto;padding:10px 14px">👁</button></div>
+  <div style="display:flex;gap:8px;margin:10px 0"><input id="pCampo" type="password" autocomplete="off" inputmode="none" style="flex:1;font-size:18px;padding:10px;border-radius:10px;border:2px solid var(--gc)"><button id="pVer" class="sec" style="width:auto;padding:10px 14px">👁</button><button id="pTel" class="sec" style="width:auto;padding:10px 12px">⌨ Teléfono</button></div>
   <div style="display:flex;align-items:center;gap:12px;margin:6px 0"><div id="pEsc" title="Doble toque: dibujar señal" style="width:56px;height:56px;perspective:300px;cursor:pointer;flex:0 0 56px">
    <div id="pCubo" style="width:56px;height:56px;position:relative;transform-style:preserve-3d;transition:transform .45s">
     <b style="position:absolute;inset:0;display:grid;place-items:center;background:#2F6B4F;color:#F4EFE6;border-radius:6px;font:800 18px system-ui;transform:translateZ(28px)">V</b><b style="position:absolute;inset:0;display:grid;place-items:center;background:#5A5F63;color:#F4EFE6;border-radius:6px;font:800 18px system-ui;transform:rotateY(90deg) translateZ(28px)">H</b><b style="position:absolute;inset:0;display:grid;place-items:center;background:#1F4E79;color:#F4EFE6;border-radius:6px;font:800 18px system-ui;transform:rotateY(180deg) translateZ(28px)">33</b><b style="position:absolute;inset:0;display:grid;place-items:center;background:#E3B23C;color:#2B2D2F;border-radius:6px;font:800 18px system-ui;transform:rotateY(-90deg) translateZ(28px)">©</b><b style="position:absolute;inset:0;display:grid;place-items:center;background:#E8DCC4;color:#2B2D2F;border-radius:6px;font:800 18px system-ui;transform:rotateX(90deg) translateZ(28px)">✎</b><b style="position:absolute;inset:0;display:grid;place-items:center;background:#C9CCCE;color:#2B2D2F;border-radius:6px;font:800 18px system-ui;transform:rotateX(-90deg) translateZ(28px)">●</b></div></div><small>El cubo gira con cada carácter: cuarto de vuelta horizontal, luego sobre la arista de abajo y luego sobre la de arriba. Doble toque al cubo para dibujar su señal.</small></div>
@@ -64,7 +64,7 @@ small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);pa
   </div>
   <div id="pTeclado"></div>
   <div style="display:flex;gap:8px;margin-top:10px"><button id="pTodo" class="sec">🧽 Borrar todo</button><button id="pNo" class="sec">Cancelar</button><button id="pSi" class="ok">Aceptar</button></div>
-  <small>Escriba con el Teclado Cúbico© (gire el cubo para cambiar de cara: letras, números y signos, acentos, símbolos). Toque el campo dos veces si prefiere el teclado del teléfono.</small>
+  <small>Escriba con el Teclado Cúbico© (gire el cubo para cambiar de cara: letras, números y signos, acentos, símbolos). Si prefiere el teclado del teléfono, toque «⌨ Teléfono»; para regresar al cubo, «⌨ Cubo».</small>
 </div>
 <div class="card" id="grupos">
   <b>Grupos y tiempo abierto</b>
@@ -126,8 +126,8 @@ function cuadros(){const C=$("pCampo");const nl=(C.value.match(/◇[^◇]+◇|[\
 function pedir(t){return new Promise(res=>{const P=$("panel"),C=$("pCampo");$("pTit").textContent=t;C.value="";largoAnt=0;C.type="password";C.oninput=cuadros;setTimeout(cuadros,0);$("pFig").classList.add("oculto");P.classList.remove("oculto");
  if(!tcMontado&&self.TecladoCubico){try{self.TecladoCubico.montar($("pTeclado"),C);tcMontado=true}catch(e){}}
  C.ondblclick=()=>{C.inputMode="text";C.blur();C.focus()};
- P.scrollIntoView({behavior:"smooth"});const fin=v=>{P.classList.add("oculto");C.inputMode="none";res(v)};
- $("pSi").onclick=()=>fin(C.value);$("pTodo").onclick=()=>{C.value="";cuadros()};$("pNo").onclick=()=>fin(null);$("pVer").onclick=()=>{C.type=C.type==="password"?"text":"password";cuadros()}})}
+ P.scrollIntoView({behavior:"smooth"});const fin=v=>{P.classList.add("oculto");C.inputMode="none";$("pTel").textContent="⌨ Teléfono";res(v)};
+ $("pSi").onclick=()=>fin(C.value);$("pTodo").onclick=()=>{C.value="";cuadros()};$("pTel").onclick=()=>{const on=C.inputMode!=="text";C.inputMode=on?"text":"none";$("pTel").textContent=on?"⌨ Cubo":"⌨ Teléfono";C.blur();if(on)setTimeout(()=>C.focus(),50)};$("pNo").onclick=()=>fin(null);$("pVer").onclick=()=>{C.type=C.type==="password"?"text":"password";cuadros()}})}
 (function(){const N=6,cv=$("pCv"),cx=cv.getContext("2d"),S=300,M=30,P=(S-2*M)/(N-1);let ruta=[],dib=false,pos=null;
  const xy=i=>[M+(i%N)*P,M+Math.floor(i/N)*P];
  function pinta(){cx.clearRect(0,0,S,S);cx.lineWidth=8;cx.lineCap="round";cx.lineJoin="round";
