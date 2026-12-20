@@ -31,6 +31,8 @@ small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);pa
   <button id="btnAlta" class="sec">1. Registrar mi rostro o huella (una sola vez)</button>
   <div style="height:10px"></div>
   <button id="btnAbrir" class="ok">2. Abrir la Llave del día</button>
+  <div style="height:10px"></div>
+  <button id="btnCodigo" class="sec">Abrir con mi Código Cúbico© (si Face ID no se deja)</button>
   <p><small>Usa Face ID o la huella del teléfono con el estándar WebAuthn (passkeys). La llave nunca sale del chip del teléfono.</small></p>
 </div>
 <div class="card" id="grupos">
@@ -59,11 +61,16 @@ function pinta(){$("lista").innerHTML=G.map(([n])=>`<div class="row"><span>${n}<
 const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
 $("btnAlta").onclick=async()=>{try{const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"Llave del Cubo"},user:{id:rnd(16),name:"VHRS",displayName:"Víctor Hugo Ramírez Salgado"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"preferred"},timeout:60000}});
- ls("llave_id",b64(c.rawId));alert("Listo: rostro/huella registrado en este teléfono.")}catch(e){alert("No se pudo registrar: "+e.message)}};
+ ls("llave_id",b64(c.rawId));alert("Listo: rostro/huella registrado en este teléfono.")}catch(e){alert("El iPhone no dejó registrar Face ID ("+e.name+"). Use por ahora «Abrir con mi Código Cúbico©». Revise: Ajustes › su nombre › iCloud › Contraseñas › Sincronizar este iPhone (encendido).")}};
 $("btnAbrir").onclick=async()=>{const id=ls("llave_id");if(!id)return alert("Primero registre su rostro o huella (paso 1).");
  try{await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:unb(id)}],userVerification:"required",timeout:60000}});
  const max=Math.max(...Object.values(cfg).map(Number));if(!max)return alert("Todos los grupos están cerrados. Elija un tiempo.");
  hasta=Date.now()+max*60000;ls("llave_hasta",hasta);tic()}catch(e){alert("No se abrió: "+e.message)}};
+async function h(t){const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("cubo33|"+t));return b64(d)}
+function abrir(){const max=Math.max(...Object.values(cfg).map(Number));if(!max)return alert("Todos los grupos están cerrados. Elija un tiempo.");hasta=Date.now()+max*60000;ls("llave_hasta",hasta);tic()}
+$("btnCodigo").onclick=async()=>{const g=ls("llave_cod");
+ if(!g){const a=prompt("Cree su Código Cúbico© (mínimo 6 caracteres):");if(!a||a.length<6)return alert("Muy corto.");if(prompt("Repítalo:")!==a)return alert("No coinciden.");ls("llave_cod",await h(a));return alert("Código guardado en este teléfono (cifrado).")}
+ const a=prompt("Su Código Cúbico©:");if(a&&await h(a)===g)abrir();else if(a)alert("Código incorrecto.")};
 function cerrar(m){hasta=0;ls("llave_hasta",null);tic();if(m)alert(m)}
 $("btnSos").onclick=()=>{if(confirm("¿Cancelar todo ahora?"))cerrar("Llave cancelada. Todo cerrado.")};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&hasta)cerrar()});
