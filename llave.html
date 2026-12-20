@@ -118,8 +118,9 @@ async function crear(){const a=await pedir("Cree su Código Cúbico© (mínimo 1
  if(!fuerte(a)){alert("Muy débil. Mínimo 12 caracteres con mayúsculas, minúsculas, números y al menos un símbolo (por ejemplo # $ % & * ! ?).");return false}
  if(await pedir("Repita su Código Cúbico©")!==a){alert("No coinciden.");return false}ls("llave_cod",await h(a));ls("llave_int",null);
  const AB="ABCDEFGHJKMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint8Array(20));let rc="";r.forEach((b,i)=>{rc+=AB[b%AB.length]+(i%4===3&&i<19?"-":"")});
- alert("Código guardado (cifrado).\n\nSU CÓDIGO DE RECUPERACIÓN (se muestra UNA sola vez):\n\n"+rc+"\n\nAnótelo en papel y guárdelo lejos del teléfono.\n\nEnseguida dibuje su garabato de recuperación: para recuperar se pedirán los dos.");
- let gf=null;for(let k=0;k<3&&!gf;k++){const v=await pedir("Garabato de recuperación: toque ✎ Dibujar figura, dibújelo y toque Aceptar");const m=v&&v.match(/◇[^◇]+◇/g);if(m)gf=m.join("");else alert("Falta el garabato. Toque ✎ Dibujar figura.")}
+ alert("Código guardado (cifrado).\n\nSU CÓDIGO DE RECUPERACIÓN (se muestra UNA sola vez):\n\n"+rc+"\n\nAnótelo en papel y guárdelo lejos del teléfono.\n\nEnseguida dibuje su garabato de recuperación 3 veces (tienen que salir iguales). Para recuperar se pedirán los dos: el papel y el garabato.");
+ let gf=null;for(let k=0;k<3&&!gf;k++){const vs=[];for(let n=1;n<=3;n++){const v=await pedir("Garabato de recuperación ("+n+" de 3): toque ✎ Dibujar figura, dibújelo y toque Aceptar");const m=v&&v.match(/◇[^◇]+◇/g);if(!m){alert("Falta el garabato. Toque ✎ Dibujar figura.");break}vs.push(m.join(""))}
+  if(vs.length===3&&vs.every(x=>x===vs[0]))gf=vs[0];else if(vs.length===3)alert("Las 3 veces no salieron iguales. Hágalo otra vez, siempre con los mismos trazos y en el mismo orden.")}
  if(!gf){ls("llave_rec",null);alert("Sin garabato no se activó la recuperación. Vuelva a crear su código para activarla.");return true}
  ls("llave_rec",await h("REC|"+rc+"|"+gf));alert("Recuperación activada: código en papel + garabato.");return true}
 $("btnCodigo").onclick=async()=>{const g=ls("llave_cod");
