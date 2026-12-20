@@ -35,6 +35,8 @@ small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);pa
   <button id="btnCodigo" class="sec">Abrir con mi Código Cúbico© (si Face ID no se deja)</button>
   <div style="height:10px"></div>
   <button id="btnCambiar" class="sec">Cambiar mi Código Cúbico©</button>
+  <div style="height:10px"></div>
+  <button id="btnRecup" class="sec">Olvidé mi código: usar código de recuperación</button>
   <p><small>Código Cúbico©: mínimo 12 caracteres (mayúsculas, minúsculas, números y un símbolo), cifrado en el teléfono con PBKDF2 (600,000 vueltas); 5 intentos fallidos bloquean 15 min y el bloqueo se duplica en cada falla extra. Face ID o la huella usan el estándar WebAuthn (passkeys). La llave nunca sale del chip del teléfono.</small></p>
 </div>
 <div class="card oculto" id="panel" style="--line:#C9CCCE;--s1:#F4EFE6;--ink:#2B2D2F;--ink2:#5A5F63;--acento:#2F6B4F">
@@ -114,12 +116,20 @@ function abrir(){const max=Math.max(...Object.values(cfg).map(Number));if(!max)r
 function fuerte(a){return a&&a.length>=12&&/[a-z]/.test(a)&&/[A-Z]/.test(a)&&/[0-9]/.test(a)&&/[^A-Za-z0-9]/.test(a)}
 async function crear(){const a=await pedir("Cree su Código Cúbico© (mínimo 12: mayúsculas, minúsculas, números y un símbolo)");if(!a)return false;
  if(!fuerte(a)){alert("Muy débil. Mínimo 12 caracteres con mayúsculas, minúsculas, números y al menos un símbolo (por ejemplo # $ % & * ! ?).");return false}
- if(await pedir("Repita su Código Cúbico©")!==a){alert("No coinciden.");return false}ls("llave_cod",await h(a));ls("llave_int",null);alert("Código guardado en este teléfono (cifrado).");return true}
+ if(await pedir("Repita su Código Cúbico©")!==a){alert("No coinciden.");return false}ls("llave_cod",await h(a));ls("llave_int",null);
+ const AB="ABCDEFGHJKMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint8Array(20));let rc="";r.forEach((b,i)=>{rc+=AB[b%AB.length]+(i%4===3&&i<19?"-":"")});
+ ls("llave_rec",await h("REC|"+rc));
+ alert("Código guardado (cifrado).\n\nSU CÓDIGO DE RECUPERACIÓN (se muestra UNA sola vez):\n\n"+rc+"\n\nAnótelo en papel y guárdelo en un lugar seguro, lejos del teléfono. Sirve para crear un código nuevo si olvida el suyo.");return true}
 $("btnCodigo").onclick=async()=>{const g=ls("llave_cod");
  if(!g||!g.startsWith("v2:")){if(g)alert("Su código anterior era corto. Cree uno nuevo, más fuerte.");return crear()}
  const it=JSON.parse(ls("llave_int")||'{"n":0,"t":0}');if(Date.now()<it.t)return alert("Bloqueada por intentos fallidos. Espere "+Math.ceil((it.t-Date.now())/60000)+" min.");
  const a=await pedir("Su Código Cúbico©");if(!a)return;
  if(await h(a)===g){ls("llave_int",null);abrir()}else{it.n++;if(it.n>=5)it.t=Date.now()+15*60000*2**(it.n-5);ls("llave_int",JSON.stringify(it));alert("Código incorrecto ("+it.n+" intento"+(it.n>1?"s":"")+").")}};
+$("btnRecup").onclick=async()=>{const g=ls("llave_rec");if(!g)return alert("No hay código de recuperación en este teléfono. Se crea al guardar un Código Cúbico© nuevo.");
+ const it=JSON.parse(ls("llave_int")||'{"n":0,"t":0}');if(Date.now()<it.t)return alert("Bloqueada por intentos fallidos. Espere "+Math.ceil((it.t-Date.now())/60000)+" min.");
+ const a=await pedir("Código de recuperación (20 caracteres)");if(!a)return;
+ if(await h("REC|"+a.trim().toUpperCase())===g){alert("Correcto. Ahora cree su Código Cúbico© nuevo.");crear()}
+ else{it.n++;if(it.n>=5)it.t=Date.now()+15*60000*2**(it.n-5);ls("llave_int",JSON.stringify(it));alert("Código de recuperación incorrecto.")}};
 $("btnCambiar").onclick=async()=>{const g=ls("llave_cod");if(g&&g.startsWith("v2:")){const a=await pedir("Código Cúbico© actual");if(!a||await h(a)!==g)return alert("Código actual incorrecto.")}crear()};
 function cerrar(m){hasta=0;ls("llave_hasta",null);tic();if(m)alert(m)}
 $("btnSos").onclick=()=>{if(confirm("¿Cancelar todo ahora?"))cerrar("Llave cancelada. Todo cerrado.")};
