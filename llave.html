@@ -21,6 +21,7 @@ select{font-size:15px;padding:6px;border-radius:8px;border:1px solid var(--gc)}
 .est{font-size:15px;margin:8px 0}.cerr{color:var(--roj);font-weight:700}.abie{color:var(--verde);font-weight:700}
 small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);padding:16px}
 .oculto{display:none}
+#pTeclado .tc-k[data-a="borrar"]{background:#E8DCC4;font-weight:800}#pTeclado .tc-k[data-a="borrar"]::after{content:" Borrar";font-size:14px}
 .cubito{width:16px;height:16px;border:2px solid #2F6B4F;position:relative;animation:gc 2s linear infinite}.cubito:after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid #2F6B4F}@keyframes gc{to{transform:rotate(360deg)}}
 </style>
 </head>
@@ -62,7 +63,7 @@ small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);pa
    <small>Deslice el dedo de punto a punto. Cuenta la forma, no el lugar ni el tamaño: una V arriba, abajo, chica o grande es la misma V. Siga la misma dirección y el mismo orden de trazos.</small>
   </div>
   <div id="pTeclado"></div>
-  <div style="display:flex;gap:8px;margin-top:10px"><button id="pNo" class="sec">Cancelar</button><button id="pSi" class="ok">Aceptar</button></div>
+  <div style="display:flex;gap:8px;margin-top:10px"><button id="pTodo" class="sec">🧽 Borrar todo</button><button id="pNo" class="sec">Cancelar</button><button id="pSi" class="ok">Aceptar</button></div>
   <small>Escriba con el Teclado Cúbico© (gire el cubo para cambiar de cara: letras, números y signos, acentos, símbolos). Toque el campo dos veces si prefiere el teclado del teléfono.</small>
 </div>
 <div class="card" id="grupos">
@@ -126,7 +127,7 @@ function pedir(t){return new Promise(res=>{const P=$("panel"),C=$("pCampo");$("p
  if(!tcMontado&&self.TecladoCubico){try{self.TecladoCubico.montar($("pTeclado"),C);tcMontado=true}catch(e){}}
  C.ondblclick=()=>{C.inputMode="text";C.blur();C.focus()};
  P.scrollIntoView({behavior:"smooth"});const fin=v=>{P.classList.add("oculto");C.inputMode="none";res(v)};
- $("pSi").onclick=()=>fin(C.value);$("pNo").onclick=()=>fin(null);$("pVer").onclick=()=>{C.type=C.type==="password"?"text":"password";cuadros()}})}
+ $("pSi").onclick=()=>fin(C.value);$("pTodo").onclick=()=>{C.value="";cuadros()};$("pNo").onclick=()=>fin(null);$("pVer").onclick=()=>{C.type=C.type==="password"?"text":"password";cuadros()}})}
 (function(){const N=6,cv=$("pCv"),cx=cv.getContext("2d"),S=300,M=30,P=(S-2*M)/(N-1);let ruta=[],dib=false,pos=null;
  const xy=i=>[M+(i%N)*P,M+Math.floor(i/N)*P];
  function pinta(){cx.clearRect(0,0,S,S);cx.lineWidth=8;cx.lineCap="round";cx.lineJoin="round";
