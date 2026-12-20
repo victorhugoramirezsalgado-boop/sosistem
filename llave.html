@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Llave del Cubo© · Prototipo</title>
+<style>
+:root{--verde:#2F6B4F;--gi:#5A5F63;--gc:#C9CCCE;--bei:#E8DCC4;--con:#F4EFE6;--az:#1F4E79;--roj:#C0392B;--neg:#2B2D2F;--ama:#E3B23C}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--con);color:var(--neg)}
+header{background:var(--verde);color:var(--con);padding:16px 18px;display:flex;align-items:center;gap:12px}
+.logo{width:28px;height:28px;border:2px solid var(--con);position:relative;animation:g 60s steps(60) infinite}
+.logo:after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--con)}
+@keyframes g{to{transform:rotate(360deg)}}
+h1{font-size:20px;margin:0}main{padding:16px;max-width:520px;margin:auto}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px #0002}
+button{font-size:17px;border:0;border-radius:12px;padding:14px;width:100%;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #0003}
+.ok{background:var(--verde);color:var(--con)}.sos{background:var(--roj);color:#fff}.sec{background:var(--bei);color:var(--neg)}
+.row{display:flex;justify-content:space-between;align-items:center;background:var(--bei);border-radius:10px;padding:10px 12px;margin:8px 0}
+select{font-size:15px;padding:6px;border-radius:8px;border:1px solid var(--gc)}
+.est{font-size:15px;margin:8px 0}.cerr{color:var(--roj);font-weight:700}.abie{color:var(--verde);font-weight:700}
+small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);padding:16px}
+.oculto{display:none}
+</style>
+</head>
+<body>
+<header><div class="logo"></div><h1>Llave del Cubo© <small style="color:var(--bei)">prototipo</small></h1></header>
+<main>
+<div class="card">
+  <div class="est">Estado: <span id="estado" class="cerr">CERRADA</span> <span id="resta"></span></div>
+  <button id="btnAlta" class="sec">1. Registrar mi rostro o huella (una sola vez)</button>
+  <div style="height:10px"></div>
+  <button id="btnAbrir" class="ok">2. Abrir la Llave del día</button>
+  <p><small>Usa Face ID o la huella del teléfono con el estándar WebAuthn (passkeys). La llave nunca sale del chip del teléfono.</small></p>
+</div>
+<div class="card" id="grupos">
+  <b>Grupos y tiempo abierto</b>
+  <div id="lista"></div>
+  <small>Se cierra sola si la pantalla se apaga o la app pasa a segundo plano.</small>
+</div>
+<div class="card">
+  <button id="btnSos" class="sos">CANCELAR TODO (SOS)</button>
+  <p><small>En la versión final: también por etiqueta NFC, nodo ESP32 de SOSistem™ o llamada al 767 con clave de cancelación.</small></p>
+</div>
+<div class="card">
+  <b>Siguiente fase: autollenado propio</b>
+  <p><small>Para que la Llave del Cubo© llene claves en otras apps y páginas, se registra como proveedor de credenciales de iOS (app nativa con extensión de Autorrelleno). Así aparece en Ajustes › General › Autorrelleno y contraseñas, en lugar de Chrome o Apple.</small></p>
+</div>
+</main>
+<footer>© 2026 Víctor Hugo Ramírez Salgado, autor y titular · Llave del Cubo© · Código Cúbico© · Prototipo de demostración: no guarda contraseñas.</footer>
+<script>
+const G=[["Bancos",30],["Correo",60],["iCloud",30],["Redes sociales",1440],["Streaming",1440],["Tiendas",0]];
+const OP=[[0,"Cerrado"],[0.5,"Una vez (30 s)"],[30,"30 min"],[60,"1 h"],[120,"2 h"],[1440,"24 h"],[2880,"48 h"],[5760,"96 h"],[10080,"1 semana"]];
+const $=id=>document.getElementById(id);let hasta=0,timer=0;
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}}
+const cfg=JSON.parse(ls("llave_cfg")||"null")||Object.fromEntries(G);
+function pinta(){$("lista").innerHTML=G.map(([n])=>`<div class="row"><span>${n}</span><select data-g="${n}">${OP.map(([m,t])=>`<option value="${m}" ${+cfg[n]===m?"selected":""}>${t}</option>`).join("")}</select></div>`).join("");
+ document.querySelectorAll("select").forEach(s=>s.onchange=()=>{cfg[s.dataset.g]=+s.value;ls("llave_cfg",JSON.stringify(cfg))})}
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+$("btnAlta").onclick=async()=>{try{const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"Llave del Cubo"},user:{id:rnd(16),name:"VHRS",displayName:"Víctor Hugo Ramírez Salgado"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"preferred"},timeout:60000}});
+ ls("llave_id",b64(c.rawId));alert("Listo: rostro/huella registrado en este teléfono.")}catch(e){alert("No se pudo registrar: "+e.message)}};
+$("btnAbrir").onclick=async()=>{const id=ls("llave_id");if(!id)return alert("Primero registre su rostro o huella (paso 1).");
+ try{await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:unb(id)}],userVerification:"required",timeout:60000}});
+ const max=Math.max(...Object.values(cfg).map(Number));if(!max)return alert("Todos los grupos están cerrados. Elija un tiempo.");
+ hasta=Date.now()+max*60000;ls("llave_hasta",hasta);tic()}catch(e){alert("No se abrió: "+e.message)}};
+function cerrar(m){hasta=0;ls("llave_hasta",null);tic();if(m)alert(m)}
+$("btnSos").onclick=()=>{if(confirm("¿Cancelar todo ahora?"))cerrar("Llave cancelada. Todo cerrado.")};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&hasta)cerrar()});
+function tic(){clearInterval(timer);const r=hasta-Date.now();if(r<=0){$("estado").textContent="CERRADA";$("estado").className="cerr";$("resta").textContent="";return}
+ $("estado").textContent="ABIERTA";$("estado").className="abie";
+ const abiertos=G.filter(([n])=>Date.now()+0<hasta&&+cfg[n]>0).map(([n])=>n).join(", ");
+ const m=Math.floor(r/60000),s=Math.floor(r%60000/1000);$("resta").textContent=`· quedan ${m} min ${s} s · ${abiertos}`;timer=setInterval(tic,1000)}
+hasta=+ls("llave_hasta")||0;pinta();tic();
+</script>
+</body>
+</html>
