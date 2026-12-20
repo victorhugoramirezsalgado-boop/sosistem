@@ -35,7 +35,7 @@ small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);pa
   <button id="btnCodigo" class="sec">Abrir con mi Código Cúbico© (si Face ID no se deja)</button>
   <div style="height:10px"></div>
   <button id="btnCambiar" class="sec">Cambiar mi Código Cúbico©</button>
-  <p><small>Código Cúbico©: mínimo 12 caracteres (mayúsculas, minúsculas y números), cifrado en el teléfono con PBKDF2 (600,000 vueltas); 5 intentos fallidos bloquean 15 min y el bloqueo se duplica en cada falla extra. Face ID o la huella usan el estándar WebAuthn (passkeys). La llave nunca sale del chip del teléfono.</small></p>
+  <p><small>Código Cúbico©: mínimo 12 caracteres (mayúsculas, minúsculas, números y un símbolo), cifrado en el teléfono con PBKDF2 (600,000 vueltas); 5 intentos fallidos bloquean 15 min y el bloqueo se duplica en cada falla extra. Face ID o la huella usan el estándar WebAuthn (passkeys). La llave nunca sale del chip del teléfono.</small></p>
 </div>
 <div class="card" id="grupos">
   <b>Grupos y tiempo abierto</b>
@@ -71,9 +71,9 @@ $("btnAbrir").onclick=async()=>{const id=ls("llave_id");if(!id)return alert("Pri
 async function h(t){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(t),"PBKDF2",false,["deriveBits"]);
  const d=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode("cubo33|llave|VHRS"),iterations:600000,hash:"SHA-256"},k,256);return "v2:"+b64(d)}
 function abrir(){const max=Math.max(...Object.values(cfg).map(Number));if(!max)return alert("Todos los grupos están cerrados. Elija un tiempo.");hasta=Date.now()+max*60000;ls("llave_hasta",hasta);tic()}
-function fuerte(a){return a&&a.length>=12&&/[a-z]/.test(a)&&/[A-Z]/.test(a)&&/[0-9]/.test(a)}
-async function crear(){const a=prompt("Cree su Código Cúbico© (mínimo 12: mayúsculas, minúsculas y números; puede ser una frase):");if(!a)return false;
- if(!fuerte(a)){alert("Muy débil. Mínimo 12 caracteres con mayúsculas, minúsculas y números.");return false}
+function fuerte(a){return a&&a.length>=12&&/[a-z]/.test(a)&&/[A-Z]/.test(a)&&/[0-9]/.test(a)&&/[^A-Za-z0-9]/.test(a)}
+async function crear(){const a=prompt("Cree su Código Cúbico© (mínimo 12: mayúsculas, minúsculas, números y al menos un símbolo; puede ser una frase):");if(!a)return false;
+ if(!fuerte(a)){alert("Muy débil. Mínimo 12 caracteres con mayúsculas, minúsculas, números y al menos un símbolo (por ejemplo # $ % & * ! ?).");return false}
  if(prompt("Repítalo:")!==a){alert("No coinciden.");return false}ls("llave_cod",await h(a));ls("llave_int",null);alert("Código guardado en este teléfono (cifrado).");return true}
 $("btnCodigo").onclick=async()=>{const g=ls("llave_cod");
  if(!g||!g.startsWith("v2:")){if(g)alert("Su código anterior era corto. Cree uno nuevo, más fuerte.");return crear()}
