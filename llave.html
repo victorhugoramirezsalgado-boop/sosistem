@@ -37,6 +37,13 @@ small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);pa
   <button id="btnCambiar" class="sec">Cambiar mi Código Cúbico©</button>
   <p><small>Código Cúbico©: mínimo 12 caracteres (mayúsculas, minúsculas, números y un símbolo), cifrado en el teléfono con PBKDF2 (600,000 vueltas); 5 intentos fallidos bloquean 15 min y el bloqueo se duplica en cada falla extra. Face ID o la huella usan el estándar WebAuthn (passkeys). La llave nunca sale del chip del teléfono.</small></p>
 </div>
+<div class="card oculto" id="panel" style="--line:#C9CCCE;--s1:#F4EFE6;--ink:#2B2D2F;--ink2:#5A5F63;--acento:#2F6B4F">
+  <b id="pTit">Código Cúbico©</b>
+  <div style="display:flex;gap:8px;margin:10px 0"><input id="pCampo" type="password" autocomplete="off" inputmode="none" style="flex:1;font-size:18px;padding:10px;border-radius:10px;border:2px solid var(--gc)"><button id="pVer" class="sec" style="width:auto;padding:10px 14px">👁</button></div>
+  <div id="pTeclado"></div>
+  <div style="display:flex;gap:8px;margin-top:10px"><button id="pNo" class="sec">Cancelar</button><button id="pSi" class="ok">Aceptar</button></div>
+  <small>Escriba con el Teclado Cúbico© (gire el cubo para cambiar de cara: letras, números y signos, acentos, símbolos). Toque el campo dos veces si prefiere el teclado del teléfono.</small>
+</div>
 <div class="card" id="grupos">
   <b>Grupos y tiempo abierto</b>
   <div id="lista"></div>
@@ -52,6 +59,8 @@ small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);pa
 </div>
 </main>
 <footer>© 2026 Víctor Hugo Ramírez Salgado, autor y titular · Llave del Cubo© · Código Cúbico© · Prototipo de demostración: no guarda contraseñas.</footer>
+<script src="beta/assets/cubo-rt.js?v=llave1"></script>
+<script src="beta/assets/cc-teclado.js?v=llave1"></script>
 <script>
 const G=[["Bancos",30],["Correo",60],["iCloud",30],["Redes sociales",1440],["Streaming",1440],["Tiendas",0]];
 const OP=[[0,"Cerrado"],[0.5,"Una vez (30 s)"],[30,"30 min"],[60,"1 h"],[120,"2 h"],[1440,"24 h"],[2880,"48 h"],[5760,"96 h"],[10080,"1 semana"]];
@@ -68,19 +77,25 @@ $("btnAbrir").onclick=async()=>{const id=ls("llave_id");if(!id)return alert("Pri
  try{await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:unb(id)}],userVerification:"required",timeout:60000}});
  const max=Math.max(...Object.values(cfg).map(Number));if(!max)return alert("Todos los grupos están cerrados. Elija un tiempo.");
  hasta=Date.now()+max*60000;ls("llave_hasta",hasta);tic()}catch(e){alert("No se abrió: "+e.message)}};
+let tcMontado=false;
+function pedir(t){return new Promise(res=>{const P=$("panel"),C=$("pCampo");$("pTit").textContent=t;C.value="";C.type="password";P.classList.remove("oculto");
+ if(!tcMontado&&self.TecladoCubico){try{self.TecladoCubico.montar($("pTeclado"),C);tcMontado=true}catch(e){}}
+ C.ondblclick=()=>{C.inputMode="text";C.blur();C.focus()};
+ P.scrollIntoView({behavior:"smooth"});const fin=v=>{P.classList.add("oculto");C.inputMode="none";res(v)};
+ $("pSi").onclick=()=>fin(C.value);$("pNo").onclick=()=>fin(null);$("pVer").onclick=()=>{C.type=C.type==="password"?"text":"password"}})}
 async function h(t){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(t),"PBKDF2",false,["deriveBits"]);
  const d=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode("cubo33|llave|VHRS"),iterations:600000,hash:"SHA-256"},k,256);return "v2:"+b64(d)}
 function abrir(){const max=Math.max(...Object.values(cfg).map(Number));if(!max)return alert("Todos los grupos están cerrados. Elija un tiempo.");hasta=Date.now()+max*60000;ls("llave_hasta",hasta);tic()}
 function fuerte(a){return a&&a.length>=12&&/[a-z]/.test(a)&&/[A-Z]/.test(a)&&/[0-9]/.test(a)&&/[^A-Za-z0-9]/.test(a)}
-async function crear(){const a=prompt("Cree su Código Cúbico© (mínimo 12: mayúsculas, minúsculas, números y al menos un símbolo; puede ser una frase):");if(!a)return false;
+async function crear(){const a=await pedir("Cree su Código Cúbico© (mínimo 12: mayúsculas, minúsculas, números y un símbolo)");if(!a)return false;
  if(!fuerte(a)){alert("Muy débil. Mínimo 12 caracteres con mayúsculas, minúsculas, números y al menos un símbolo (por ejemplo # $ % & * ! ?).");return false}
- if(prompt("Repítalo:")!==a){alert("No coinciden.");return false}ls("llave_cod",await h(a));ls("llave_int",null);alert("Código guardado en este teléfono (cifrado).");return true}
+ if(await pedir("Repita su Código Cúbico©")!==a){alert("No coinciden.");return false}ls("llave_cod",await h(a));ls("llave_int",null);alert("Código guardado en este teléfono (cifrado).");return true}
 $("btnCodigo").onclick=async()=>{const g=ls("llave_cod");
  if(!g||!g.startsWith("v2:")){if(g)alert("Su código anterior era corto. Cree uno nuevo, más fuerte.");return crear()}
  const it=JSON.parse(ls("llave_int")||'{"n":0,"t":0}');if(Date.now()<it.t)return alert("Bloqueada por intentos fallidos. Espere "+Math.ceil((it.t-Date.now())/60000)+" min.");
- const a=prompt("Su Código Cúbico©:");if(!a)return;
+ const a=await pedir("Su Código Cúbico©");if(!a)return;
  if(await h(a)===g){ls("llave_int",null);abrir()}else{it.n++;if(it.n>=5)it.t=Date.now()+15*60000*2**(it.n-5);ls("llave_int",JSON.stringify(it));alert("Código incorrecto ("+it.n+" intento"+(it.n>1?"s":"")+").")}};
-$("btnCambiar").onclick=async()=>{const g=ls("llave_cod");if(g&&g.startsWith("v2:")){const a=prompt("Código actual:");if(!a||await h(a)!==g)return alert("Código actual incorrecto.")}crear()};
+$("btnCambiar").onclick=async()=>{const g=ls("llave_cod");if(g&&g.startsWith("v2:")){const a=await pedir("Código Cúbico© actual");if(!a||await h(a)!==g)return alert("Código actual incorrecto.")}crear()};
 function cerrar(m){hasta=0;ls("llave_hasta",null);tic();if(m)alert(m)}
 $("btnSos").onclick=()=>{if(confirm("¿Cancelar todo ahora?"))cerrar("Llave cancelada. Todo cerrado.")};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&hasta)cerrar()});
