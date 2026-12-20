@@ -1,13 +1,13 @@
 {
- "reportes": 256,
- "verificaciones": 5342,
- "correctas": 5323,
+ "reportes": 257,
+ "verificaciones": 5362,
+ "correctas": 5343,
  "porcentaje": 99.6,
- "terminal_verificaciones": 1536,
- "terminal_correctas": 1523,
+ "terminal_verificaciones": 1542,
+ "terminal_correctas": 1529,
  "equipos": [
   "computadora",
   "iPhone"
  ],
- "ultima": "2026-12-20T10:09:12.777Z"
+ "ultima": "2026-12-20T10:12:53.887Z"
 }
