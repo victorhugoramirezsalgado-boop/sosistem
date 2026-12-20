@@ -41,6 +41,12 @@ small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);pa
   <b id="pTit">Código Cúbico©</b>
   <div style="display:flex;gap:8px;margin:10px 0"><input id="pCampo" type="password" autocomplete="off" inputmode="none" style="flex:1;font-size:18px;padding:10px;border-radius:10px;border:2px solid var(--gc)"><button id="pVer" class="sec" style="width:auto;padding:10px 14px">👁</button></div>
   <label style="display:block;margin:6px 0;font-size:15px"><input type="checkbox" id="pRev"> Revolver las teclas (cambian de lugar en cada toque, para que nadie copie de dónde toca)</label>
+  <button id="pFigBtn" class="sec" style="margin:4px 0">✎ Dibujar figura en la cara del cubo (cuadrícula 6 × 6)</button>
+  <div id="pFig" class="oculto" style="text-align:center;margin:8px 0">
+   <canvas id="pCv" width="300" height="300" style="width:260px;height:260px;background:#F4EFE6;border:3px solid #2F6B4F;border-radius:12px;touch-action:none"></canvas>
+   <div style="display:flex;gap:8px;margin-top:6px"><button id="pFigBorra" class="sec">Borrar trazo</button><button id="pFigOk" class="ok">Usar figura</button></div>
+   <small>Deslice el dedo de punto a punto. El trazo se pega a los puntos, así siempre sale exacto (mínimo 4 puntos).</small>
+  </div>
   <div id="pTeclado"></div>
   <div style="display:flex;gap:8px;margin-top:10px"><button id="pNo" class="sec">Cancelar</button><button id="pSi" class="ok">Aceptar</button></div>
   <small>Escriba con el Teclado Cúbico© (gire el cubo para cambiar de cara: letras, números y signos, acentos, símbolos). Toque el campo dos veces si prefiere el teclado del teléfono.</small>
@@ -79,11 +85,26 @@ $("btnAbrir").onclick=async()=>{const id=ls("llave_id");if(!id)return alert("Pri
  const max=Math.max(...Object.values(cfg).map(Number));if(!max)return alert("Todos los grupos están cerrados. Elija un tiempo.");
  hasta=Date.now()+max*60000;ls("llave_hasta",hasta);tic()}catch(e){alert("No se abrió: "+e.message)}};
 let tcMontado=false;
-function pedir(t){return new Promise(res=>{const P=$("panel"),C=$("pCampo");$("pTit").textContent=t;C.value="";C.type="password";P.classList.remove("oculto");
+function pedir(t){return new Promise(res=>{const P=$("panel"),C=$("pCampo");$("pTit").textContent=t;C.value="";C.type="password";$("pFig").classList.add("oculto");P.classList.remove("oculto");
  if(!tcMontado&&self.TecladoCubico){try{self.TecladoCubico.montar($("pTeclado"),C);tcMontado=true}catch(e){}}
  C.ondblclick=()=>{C.inputMode="text";C.blur();C.focus()};
  P.scrollIntoView({behavior:"smooth"});const fin=v=>{P.classList.add("oculto");C.inputMode="none";res(v)};
  $("pSi").onclick=()=>fin(C.value);$("pNo").onclick=()=>fin(null);$("pVer").onclick=()=>{C.type=C.type==="password"?"text":"password"}})}
+(function(){const N=6,cv=$("pCv"),cx=cv.getContext("2d"),S=300,M=30,P=(S-2*M)/(N-1);let ruta=[],dib=false,pos=null;
+ const xy=i=>[M+(i%N)*P,M+Math.floor(i/N)*P];
+ function pinta(){cx.clearRect(0,0,S,S);cx.lineWidth=8;cx.lineCap="round";cx.lineJoin="round";cx.strokeStyle="#2F6B4F";
+  if(ruta.length){cx.beginPath();ruta.forEach((i,k)=>{const[x,y]=xy(i);k?cx.lineTo(x,y):cx.moveTo(x,y)});if(dib&&pos)cx.lineTo(pos[0],pos[1]);cx.stroke()}
+  for(let i=0;i<N*N;i++){const[x,y]=xy(i);cx.beginPath();cx.arc(x,y,ruta.includes(i)?10:6,0,7);cx.fillStyle=ruta.includes(i)?"#2F6B4F":"#5A5F63";cx.fill()}}
+ const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*S/r.width,(e.clientY-r.top)*S/r.height]};
+ function toca(p){for(let i=0;i<N*N;i++){const[x,y]=xy(i);if(Math.hypot(p[0]-x,p[1]-y)<P*0.38&&ruta[ruta.length-1]!==i){ruta.push(i);break}}}
+ cv.onpointerdown=e=>{dib=true;cv.setPointerCapture(e.pointerId);pos=pt(e);toca(pos);pinta()};
+ cv.onpointermove=e=>{if(!dib)return;pos=pt(e);toca(pos);pinta()};
+ cv.onpointerup=()=>{dib=false;pinta()};
+ $("pFigBtn").onclick=()=>{$("pFig").classList.toggle("oculto");ruta=[];pinta()};
+ $("pFigBorra").onclick=()=>{ruta=[];pinta()};
+ $("pFigOk").onclick=()=>{if(ruta.length<4)return alert("Mínimo 4 puntos.");const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const C=$("pCampo");C.value+="◇"+ruta.map(i=>A[i]).join("")+"◇";ruta=[];pinta();$("pFig").classList.add("oculto")};
+ pinta()})();
 async function h(t){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(t),"PBKDF2",false,["deriveBits"]);
  const d=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode("cubo33|llave|VHRS"),iterations:600000,hash:"SHA-256"},k,256);return "v2:"+b64(d)}
 function abrir(){const max=Math.max(...Object.values(cfg).map(Number));if(!max)return alert("Todos los grupos están cerrados. Elija un tiempo.");hasta=Date.now()+max*60000;ls("llave_hasta",hasta);tic()}
