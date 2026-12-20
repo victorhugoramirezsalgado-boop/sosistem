@@ -49,9 +49,8 @@ small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);pa
   <div id="pCuad" style="display:flex;flex-wrap:wrap;gap:4px;min-height:34px;margin:4px 0"></div>
   <div id="pFza" style="font-size:13px;color:var(--gi);margin-bottom:4px"></div>
   <label style="display:block;margin:6px 0;font-size:15px"><input type="checkbox" id="pRev"> Revolver las teclas (cambian de lugar en cada toque, para que nadie copie de dónde toca)</label>
-  <button id="pFigBtn" class="sec" style="margin:4px 0">✎ Señal: dibujar en la cara del cubo (o doble toque al cubo)</button>
+  <button id="pFigBtn" class="sec" style="margin:4px 0">✎🖱 Pintarrón: dibujar su señal (dedo, ratón o lápiz)</button>
   <label class="sec" style="display:block;text-align:center;padding:10px;border-radius:12px;background:var(--bei);font-weight:700;cursor:pointer;margin:4px 0">🖼 Subir imagen como señal (Paint, foto, dibujo)<input id="pImg" type="file" accept="image/*" style="display:none"></label>
-  <label style="display:block;text-align:center;padding:10px;border-radius:12px;background:var(--bei);font-weight:700;cursor:pointer;margin:4px 0">📷 Foto de su señal dibujada en papel<input id="pFoto" type="file" accept="image/*" capture="environment" style="display:none"></label>
   <div id="pFig" class="oculto" style="text-align:center;margin:8px 0">
    <canvas id="pCv" tabindex="0" width="300" height="300" style="outline-offset:3px;width:260px;height:260px;background:#F4EFE6;border:3px solid #2F6B4F;border-radius:12px;touch-action:none"></canvas>
    <div id="pPad" style="display:grid;grid-template-columns:repeat(3,48px);gap:4px;justify-content:center;margin-top:6px"><button type="button" class="sec" data-d="-1,-1" style="padding:8px;min-height:44px">↖</button><button type="button" class="sec" data-d="0,-1" style="padding:8px;min-height:44px">↑</button><button type="button" class="sec" data-d="1,-1" style="padding:8px;min-height:44px">↗</button><button type="button" class="sec" data-d="-1,0" style="padding:8px;min-height:44px">←</button><button type="button" class="sec" data-d="c" style="padding:8px;min-height:44px">●</button><button type="button" class="sec" data-d="1,0" style="padding:8px;min-height:44px">→</button><button type="button" class="sec" data-d="-1,1" style="padding:8px;min-height:44px">↙</button><button type="button" class="sec" data-d="0,1" style="padding:8px;min-height:44px">↓</button><button type="button" class="sec" data-d="1,1" style="padding:8px;min-height:44px">↘</button></div>
@@ -148,16 +147,7 @@ function pedir(t){return new Promise(res=>{const P=$("panel"),C=$("pCampo");$("p
  const tr=$("pTrack");tr.onpointerdown=e=>{tr.setPointerCapture(e.pointerId);ult=[e.clientX,e.clientY]};
  tr.onpointermove=e=>{if(!ult)return;mx=Math.max(0,Math.min(S,mx+(e.clientX-ult[0])*1.6));my=Math.max(0,Math.min(S,my+(e.clientY-ult[1])*1.6));ult=[e.clientX,e.clientY];if(pluma){pos=[mx,my];toca(pos)}dibMouse()};
  tr.onpointerup=()=>{ult=null};
- $("pFoto").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const im=await createImageBitmap(f);const W=200,H=Math.round(200*im.height/im.width)||200;
-  const c2=document.createElement("canvas");c2.width=W;c2.height=H;const x2=c2.getContext("2d");x2.drawImage(im,0,0,W,H);const px=x2.getImageData(0,0,W,H).data,g=new Float32Array(W*H);
-  let hist=new Array(256).fill(0);for(let i=0;i<W*H;i++){const v=Math.round(.3*px[i*4]+.59*px[i*4+1]+.11*px[i*4+2]);g[i]=v;hist[v]++}
-  let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];let sB=0,wB=0,mx2=0,th=128;for(let i=0;i<256;i++){wB+=hist[i];if(!wB)continue;const wF=W*H-wB;if(!wF)break;sB+=i*hist[i];const d=sB/wB-(sum-sB)/wF,v=wB*wF*d*d;if(v>mx2){mx2=v;th=i}}
-  let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(g[y*W+x]<th){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}
-  if(x1<0)return alert("No se encontró el dibujo. Use papel blanco y tinta oscura.");
-  let bitsF="";for(let cy=0;cy<N;cy++)for(let cxx=0;cxx<N;cxx++){let o=0,t=0;for(let y=y0+Math.floor(cy*(y1-y0+1)/N);y<y0+Math.floor((cy+1)*(y1-y0+1)/N);y++)for(let x=x0+Math.floor(cxx*(x1-x0+1)/N);x<x0+Math.floor((cxx+1)*(x1-x0+1)/N);x++){t++;if(g[y*W+x]<th)o++}bitsF+=t&&o/t>.08?"1":"0"}
-  ruta=[];pinta();cx.fillStyle="rgba(90,95,99,.35)";for(let i=0;i<N*N;i++)if(bitsF[i]==="1"){const[a,b]=xy(i);cx.fillRect(a-P/2+3,b-P/2+3,P-6,P-6)}$("pFig").classList.remove("oculto");
-  if(!confirm("Así quedó su señal en la cuadrícula. ¿Está bien?\n\nOjo: por foto no se sabe el orden de los trazos, y la luz o la inclinación pueden cambiar el resultado. Para entrar, use papel blanco, tinta oscura y foto de frente."))return;
-  const C=$("pCampo");C.value+="◇F"+parseInt(bitsF,2).toString(36)+"◇";cuadros()};
+
  $("pImg").onchange=async e=>{const f=e.target.files[0];if(!f)return;const d=new Uint8Array(await crypto.subtle.digest("SHA-256",await f.arrayBuffer()));
   if(!confirm("¿Usar esta imagen como señal?\n\nImportante: para entrar tendrá que subir EXACTAMENTE el mismo archivo. Si lo edita, lo recorta o lo vuelve a guardar, ya no sirve. Guárdelo en un lugar seguro."))return e.target.value="";
   const C=$("pCampo");C.value+="◇IMG:"+b64(d).replace(/[^A-Za-z0-9]/g,"").slice(0,32)+"◇";e.target.value="";cuadros()};
