@@ -50,7 +50,7 @@ small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);pa
   <div id="pCols" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0"><small>🎨 Color (opcional):</small></div>
   <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0"><small>🌐 Idioma:</small><select id="pLang" style="font-size:15px;padding:6px;border-radius:8px"></select>
    <small style="margin-left:6px">🔄 Voltear la siguiente:</small><button type="button" class="sec" data-v="1" style="width:auto;padding:6px 10px">↔</button><button type="button" class="sec" data-v="2" style="width:auto;padding:6px 10px">↕</button><button type="button" class="sec" data-v="3" style="width:auto;padding:6px 10px">⟳</button>
-   <button type="button" class="sec" id="pJunta" style="width:auto;padding:6px 10px">▣ Juntar la siguiente</button></div>
+   <button type="button" class="sec" id="pJunta" style="width:auto;padding:6px 10px">▣ Juntar la siguiente (máx. 2)</button></div>
   <div id="pCuad" style="display:flex;flex-wrap:wrap;gap:4px;min-height:34px;margin:4px 0"></div>
   <div id="pFza" style="font-size:13px;color:var(--gi);margin-bottom:4px"></div>
   <label style="display:block;margin:6px 0;font-size:15px"><input type="checkbox" id="pRev"> Revolver las teclas (cambian de lugar en cada toque, para que nadie copie de dónde toca)</label>
@@ -135,7 +135,9 @@ function pedir(t){return new Promise(res=>{const P=$("panel"),C=$("pCampo");$("p
  P.scrollIntoView({behavior:"smooth"});const fin=v=>{P.classList.add("oculto");C.inputMode="none";$("pTel").textContent="⌨ Teléfono";res(v)};
  if(!$("pCols").dataset.ok){const LG=[["","— elegir —"],["es","Español"],["en","Inglés"],["fr","Francés"],["pt","Portugués"],["it","Italiano"],["de","Alemán"],["ru","Ruso"],["zh","Mandarín"],["yu","Cantonés"],["ja","Japonés"],["ko","Coreano"],["ar","Árabe"],["he","Hebreo"],["hi","Hindi"],["el","Griego"],["nh","Náhuatl"],["my","Maya"],["ls","LSM"]];
  $("pLang").innerHTML=LG.map(([c,n])=>`<option value="${c}">${n}</option>`).join("");$("pLang").onchange=()=>{if($("pLang").value){C.value+="◉"+$("pLang").value;cuadros()}$("pLang").value=""};
- $("pJunta").onclick=()=>{C.value+="◫";cuadros()};document.querySelectorAll("#panel [data-v]").forEach(b=>b.onclick=()=>{C.value+="◐"+b.dataset.v;cuadros()});
+ $("pJunta").onclick=()=>{const pz=(C.value.match(/◫|◉[a-z]{2}|◐\d|◈\d|◇[^◇]+◇|[\s\S]/gu)||[]).filter(x=>!/^(◉[a-z]{2}|◐\d|◈\d)$/.test(x));
+  if(!pz.length||pz[pz.length-1]==="◫")return alert("Primero escriba la letra o señal a la que se va a juntar.");
+  if(pz.length>=3&&pz[pz.length-2]==="◫")return alert("Máximo 2 por cuadrito. Este ya tiene 2.");C.value+="◫";cuadros()};document.querySelectorAll("#panel [data-v]").forEach(b=>b.onclick=()=>{C.value+="◐"+b.dataset.v;cuadros()});
  $("pCols").dataset.ok=1;COLS.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.title="Color "+(i+1);b.style.cssText="width:30px;height:30px;border-radius:50%;border:2px solid #2B2D2F;padding:0;box-shadow:0 2px 0 #0003;background:"+c;b.onclick=()=>{C.value+="◈"+i;cuadros()};$("pCols").appendChild(b)})}
  $("pSi").onclick=()=>fin(C.value);$("pTodo").onclick=()=>{C.value="";cuadros()};$("pTel").onclick=()=>{const on=C.inputMode!=="text";C.inputMode=on?"text":"none";$("pTel").textContent=on?"⌨ Cubo":"⌨ Teléfono";C.blur();if(on)setTimeout(()=>C.focus(),50)};$("pNo").onclick=()=>fin(null);$("pVer").onclick=()=>{C.type=C.type==="password"?"text":"password";cuadros()}})}
 (function(){const N=6,cv=$("pCv"),cx=cv.getContext("2d"),S=300,M=30,P=(S-2*M)/(N-1);let ruta=[],dib=false,pos=null;
