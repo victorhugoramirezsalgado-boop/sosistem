@@ -108,11 +108,11 @@ function pinta(){$("lista").innerHTML=G.map(([n])=>`<div class="row"><span>${n}<
 const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
 $("btnAlta").onclick=async()=>{try{const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"Llave del Cubo"},user:{id:rnd(16),name:"VHRS",displayName:"Víctor Hugo Ramírez Salgado"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"preferred"},timeout:60000}});
- ls("llave_id",b64(c.rawId));alert("Listo: rostro/huella registrado en este teléfono.")}catch(e){alert("El iPhone no dejó registrar Face ID ("+e.name+"). Use por ahora «Abrir con mi Código Cúbico©». Revise: Ajustes › su nombre › iCloud › Contraseñas › Sincronizar este iPhone (encendido).")}};
-$("btnAbrir").onclick=async()=>{const id=ls("llave_id");if(!id)return alert("Primero registre su rostro o huella (paso 1).");
+ ls("llave_id",b64(c.rawId));alert("Listo: rostro/huella registrado en este teléfono.")}catch(e){$("btnCodigo").click()}};
+$("btnAbrir").onclick=async()=>{const id=ls("llave_id");if(!id)return $("btnCodigo").click();
  try{await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:unb(id)}],userVerification:"required",timeout:60000}});
  const max=Math.max(...Object.values(cfg).map(Number));if(!max)return alert("Todos los grupos están cerrados. Elija un tiempo.");
- hasta=Date.now()+max*60000;ls("llave_hasta",hasta);tic()}catch(e){alert("No se abrió: "+e.message)}};
+ hasta=Date.now()+max*60000;ls("llave_hasta",hasta);tic()}catch(e){$("btnCodigo").click()}};
 let tcMontado=false;
 let giroN=0,largoAnt=0;
 function cuadros(){const C=$("pCampo");const nl=(C.value.match(/◇[^◇]+◇|[\s\S]/gu)||[]).length;if(nl!==largoAnt){largoAnt=nl;
