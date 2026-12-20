@@ -45,7 +45,7 @@ small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);pa
   <div id="pFig" class="oculto" style="text-align:center;margin:8px 0">
    <canvas id="pCv" width="300" height="300" style="width:260px;height:260px;background:#F4EFE6;border:3px solid #2F6B4F;border-radius:12px;touch-action:none"></canvas>
    <div style="display:flex;gap:8px;margin-top:6px"><button id="pFigBorra" class="sec">Borrar trazo</button><button id="pFigOk" class="ok">Usar figura</button></div>
-   <small>Deslice el dedo de punto a punto. El trazo se pega a los puntos, así siempre sale exacto (mínimo 4 puntos).</small>
+   <small>Deslice el dedo de punto a punto. Cuenta la forma, no el lugar ni el tamaño: una V arriba, abajo, chica o grande es la misma V. Siga la misma dirección y el mismo orden de trazos.</small>
   </div>
   <div id="pTeclado"></div>
   <div style="display:flex;gap:8px;margin-top:10px"><button id="pNo" class="sec">Cancelar</button><button id="pSi" class="ok">Aceptar</button></div>
@@ -102,8 +102,11 @@ function pedir(t){return new Promise(res=>{const P=$("panel"),C=$("pCampo");$("p
  cv.onpointerup=()=>{dib=false;pinta()};
  $("pFigBtn").onclick=()=>{$("pFig").classList.toggle("oculto");ruta=[];pinta()};
  $("pFigBorra").onclick=()=>{ruta=[];pinta()};
- $("pFigOk").onclick=()=>{if(ruta.length<4)return alert("Mínimo 4 puntos.");const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-  const C=$("pCampo");C.value+="◇"+ruta.map(i=>A[i]).join("")+"◇";ruta=[];pinta();$("pFig").classList.add("oculto")};
+ $("pFigOk").onclick=()=>{if(ruta.length<3)return alert("Mínimo 3 puntos.");
+  const R="ESNOabcd",dirs=[];for(let k=1;k<ruta.length;k++){const dx=Math.sign(ruta[k]%N-ruta[k-1]%N),dy=Math.sign(Math.floor(ruta[k]/N)-Math.floor(ruta[k-1]/N));
+   const d={"1,0":"E","-1,0":"O","0,1":"S","0,-1":"N","1,1":"a","-1,1":"b","1,-1":"c","-1,-1":"d"}[dx+","+dy];if(d&&dirs[dirs.length-1]!==d)dirs.push(d)}
+  if(dirs.length<2)return alert("La figura necesita al menos 2 trazos (por ejemplo, una V).");
+  const C=$("pCampo");C.value+="◇"+dirs.join("")+"◇";ruta=[];pinta();$("pFig").classList.add("oculto")};
  pinta()})();
 async function h(t){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(t),"PBKDF2",false,["deriveBits"]);
  const d=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode("cubo33|llave|VHRS"),iterations:600000,hash:"SHA-256"},k,256);return "v2:"+b64(d)}
