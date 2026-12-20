@@ -38,7 +38,7 @@ small{color:var(--gi)}footer{text-align:center;font-size:11px;color:var(--gi);pa
   <button id="btnCambiar" class="sec">Cambiar mi Código Cúbico©</button>
   <div style="height:10px"></div>
   <button id="btnRecup" class="sec">Olvidé mi código: código en papel + señal</button>
-  <p><small>Código Cúbico©: libre (letras, números, signos, alfabetos del mundo o señales, como usted quiera) con mínimo 19 puntos (minúscula 1, mayúscula 2, número 3, signo o alfabeto 4, señal 5, imagen 10); cifrado en el teléfono con PBKDF2 (600,000 vueltas); 5 intentos fallidos bloquean 15 min y el bloqueo se duplica en cada falla extra. Face ID o la huella usan el estándar WebAuthn (passkeys). La llave nunca sale del chip del teléfono.</small></p>
+  <p><small>Código Cúbico©: libre (letras, números, signos, alfabetos del mundo o señales, como usted quiera) con mínimo 19 puntos (minúscula 1, mayúscula 2, número 3, signo 2 · otro alfabeto 4, señal 5, imagen 10); cifrado en el teléfono con PBKDF2 (600,000 vueltas); 5 intentos fallidos bloquean 15 min y el bloqueo se duplica en cada falla extra. Face ID o la huella usan el estándar WebAuthn (passkeys). La llave nunca sale del chip del teléfono.</small></p>
 </div>
 <div class="card oculto" id="panel" style="--line:#C9CCCE;--s1:#F4EFE6;--ink:#2B2D2F;--ink2:#5A5F63;--acento:#2F6B4F">
   <b id="pTit">Código Cúbico©</b>
@@ -121,7 +121,7 @@ function cuadros(){const C=$("pCampo");const nl=(C.value.match(/◇[^◇]+◇|[\
  const ver=C.type==="text",piezas=C.value.match(/◇[^◇]+◇|[\s\S]/gu)||[];
  $("pCuad").innerHTML=piezas.map(x=>{const g=x.length>2&&x[0]==="◇";return `<span style="width:30px;height:30px;display:grid;place-items:center;border:2px solid ${g?"#2F6B4F":"#5A5F63"};border-radius:6px;background:${g?"#E8DCC4":"#fff"};font:700 15px system-ui">${g?(ver?(x.startsWith("◇IMG:")?"🖼":"✎"):"<i class=\"cubito\" style=\"border-color:#C0392B\"></i>"):ver?x.replace(/</g,"&lt;"):"<i class=\"cubito\"></i>"}</span>`}).join("");
  const pt=puntos(C.value),n=!C.value?0:pt<10?1:pt<19?2:3,col=["#C9CCCE","rgba(230,126,34,.4)","rgba(227,178,60,.4)","rgba(47,107,79,.4)"][n],msg=["","No: muy débil, siga agregando.","Vamos bien, pero le falta otro poco.","¡Listo! Ya puede aceptar."][n];
- $("pFza").innerHTML=C.value?`<div style="display:flex;align-items:center;gap:8px">${[1,2,3].map(i=>`<span style="width:22px;height:22px;border-radius:50%;border:2px solid rgba(90,95,99,.35);background:${i<=n?col:"#fff"}"></span>`).join("")}<span style="color:${n===3?"rgba(47,107,79,.75)":n===2?"rgba(154,116,0,.7)":"rgba(192,57,43,.7)"};font-weight:600">${msg}</span></div><small>Puntos: ${pt} de 19 · minúscula 1 · mayúscula 2 · número 3 · signo o alfabeto 4 · señal 5 · imagen 10</small>`:""}
+ $("pFza").innerHTML=C.value?`<div style="display:flex;align-items:center;gap:8px">${[1,2,3].map(i=>`<span style="width:22px;height:22px;border-radius:50%;border:2px solid rgba(90,95,99,.35);background:${i<=n?col:"#fff"}"></span>`).join("")}<span style="color:${n===3?"rgba(47,107,79,.75)":n===2?"rgba(154,116,0,.7)":"rgba(192,57,43,.7)"};font-weight:600">${msg}</span></div><small>Puntos: ${pt} de 19 · minúscula 1 · mayúscula 2 · número 3 · signo 2 · otro alfabeto 4 · señal 5 · imagen 10</small>`:""}
 function pedir(t){return new Promise(res=>{const P=$("panel"),C=$("pCampo");$("pTit").textContent=t;C.value="";largoAnt=0;C.type="password";C.oninput=cuadros;setTimeout(cuadros,0);$("pFig").classList.add("oculto");P.classList.remove("oculto");
  if(!tcMontado&&self.TecladoCubico){try{self.TecladoCubico.montar($("pTeclado"),C);tcMontado=true}catch(e){}}
  C.ondblclick=()=>{C.inputMode="text";C.blur();C.focus()};
@@ -191,11 +191,11 @@ function bits(a){if(!a)return 0;const g=a.match(/◇[^◇]+◇/g)||[];let t=0;g.
  const r=[...a.replace(/◇[^◇]+◇/g,"")];if(r.length){let c=0;if(r.some(x=>/[a-zñ]/.test(x)))c+=27;if(r.some(x=>/[A-ZÑ]/.test(x)))c+=27;if(r.some(x=>/[0-9]/.test(x)))c+=10;
   if(r.some(x=>/[!-\/:-@\[-`{-~¿¡]/.test(x)))c+=34;if(r.some(x=>x.charCodeAt(0)>127&&!/[ñÑ¿¡]/.test(x)))c+=200;t+=r.length*Math.log2(c||1)}return t}
 function puntos(a){if(!a)return 0;let t=0;(a.match(/◇[^◇]+◇/g)||[]).forEach(x=>t+=x.startsWith("◇IMG:")?10:5);
- [...a.replace(/◇[^◇]+◇/g,"")].forEach(x=>{t+=/[a-zñáéíóúü]/.test(x)?1:/[A-ZÑÁÉÍÓÚÜ]/.test(x)?2:/[0-9]/.test(x)?3:/[!-\/:-@\[-`{-~¿¡]/.test(x)?4:4});return t}
+ [...a.replace(/◇[^◇]+◇/g,"")].forEach(x=>{t+=/[a-zñáéíóúü]/.test(x)?1:/[A-ZÑÁÉÍÓÚÜ]/.test(x)?2:/[0-9]/.test(x)?3:/[!-\/:-@\[-`{-~¿¡]/.test(x)?2:4});return t}
 function fuerte(a){return puntos(a)>=19}
 function fuerza(a){const b=bits(a),e=Math.floor(b*Math.LOG10E*Math.LN2);return "unas 10^"+e+" combinaciones (un número de "+(e+1)+" cifras)"}
 async function crear(){const a=await pedir("Cree su Código Cúbico© (mezcle lo que quiera: letras, números, signos, alfabetos o señales)");if(!a)return false;
- if(!fuerte(a)){alert("Le faltan puntos: lleva "+puntos(a)+" de 19.\nMinúscula 1, mayúscula 2, número 3, signo o alfabeto 4, señal 5, imagen 10.");return false}
+ if(!fuerte(a)){alert("Le faltan puntos: lleva "+puntos(a)+" de 19.\nMinúscula 1, mayúscula 2, número 3, signo 2 · otro alfabeto 4, señal 5, imagen 10.");return false}
  if(await pedir("Repita su Código Cúbico©")!==a){alert("No coinciden.");return false}ls("llave_cod",await h(a));ls("llave_int",null);
  const AB="ABCDEFGHJKMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint8Array(20));let rc="";r.forEach((b,i)=>{rc+=AB[b%AB.length]+(i%4===3&&i<19?"-":"")});
  alert("Código guardado (cifrado). Puntos: "+puntos(a)+" · "+fuerza(a)+".\n\nSU CÓDIGO DE RECUPERACIÓN (se muestra UNA sola vez):\n\n"+rc+"\n\nAnótelo en papel y guárdelo lejos del teléfono.\n\nEnseguida dibuje su señal de recuperación 3 veces (tienen que salir iguales). Para recuperar se pedirán los dos: el papel y la señal.");
