@@ -1,7 +1,7 @@
 /* SOSistem© · service worker de la copia «Auxilio por voz», en claro por decisión de VHRS.
    © Víctor Hugo Ramírez Salgado (VHRS). Guarda la pantalla para que abra sin red; no guarda voz, imágenes ni lecturas. */
-const C="sosistem-auxilio-v1";
-const A=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","../assets/cubo-rt.js?v=ax1","../assets/auxilio.js?v=ax1"];
+const C="sosistem-auxilio-v4";
+const A=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","../assets/cubo-rt.js?v=ax4","../assets/auxilio.js?v=ax4"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).catch(()=>{}));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("sosistem-auxilio-")&&x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;

@@ -106,6 +106,8 @@ footer{color:#555;font-size:13px;text-align:center;padding:22px 16px 0}
 .vz{margin:14px max(4vw,12px) 0;border:2px solid var(--or);border-radius:22px;padding:16px;display:grid;gap:12px}
 .vz h2{margin:0;font-size:21px;color:var(--or);line-height:1.25}.vz p{margin:0}
 .vz ol{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}.vz li{display:list-item;background:none;border:0;border-radius:0;padding:0}.vz li b{display:inline;font-size:inherit;font-weight:700}#alerta #todoBien{background:#1E7B3A;color:#fff;width:min(100%,380px);min-height:62px}
+#senal{position:sticky;top:0;z-index:6;display:flex;gap:10px;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;background:#000;border-bottom:2px solid #444;color:#9a9a9a;font-weight:700;text-align:center;cursor:pointer}
+#senal i{width:14px;height:14px;border-radius:50%;background:#555;flex:none}#senal.on{border-color:var(--or);color:var(--or)}#senal.on i{background:var(--or);animation:se 1.6s ease-in-out infinite}@keyframes se{50%{opacity:.25;transform:scale(.7)}}
 .vz summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;border:2px solid #c9a100;color:#ffd24d;border-radius:14px;padding:0 14px}
 .vz code{overflow-wrap:anywhere;color:var(--or);font-size:15px}.fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .vz button{min-height:54px;border-radius:14px;border:2px solid var(--or);background:#0a0a0a;font-weight:700}.vz button.p{background:var(--or);color:#000}
@@ -119,6 +121,7 @@ footer{color:#555;font-size:13px;text-align:center;padding:22px 16px 0}
 </style>
 </head>
 <body>
+<div id="senal" role="status"><i></i><span id="senalT">Sin escuchar</span></div>
 <div class="lang"><a id="sitio" href="/" class="nav" data-t="sitio">Sitio</a><button id="atajo" hidden>Crear acceso</button><select id="idioma" aria-label="Idioma"></select></div>
 
 <section class="top">
@@ -143,7 +146,8 @@ footer{color:#555;font-size:13px;text-align:center;padding:22px 16px 0}
 
 <section class="vz">
   <h2>Diga «SOS» o «auxilio» y el teléfono suena</h2>
-  <p>Con esta pantalla abierta y encendida, la alarma sale al oírle y se repite. Para detenerla, diga «todo bien» o toque el botón verde.</p>
+  <p>Solo reconoce esas dos palabras y «todo bien», que la detiene. La alarma se repite hasta entonces. También puede tocar el botón verde.</p>
+  <p><small>Escucha 6 horas desde que la abre. Mientras esté a la vista, la pantalla no se apaga; conviene conectarlo a la corriente. Si cambia de app, el teléfono pausa la página y al volver sigue sola.</small></p>
   <div class="fila"><button class="p" id="probar">Probar la alarma</button><button id="comparte">Compartir con otra persona</button></div>
   <p id="yaLista" hidden style="color:var(--ok);font-weight:700">Este teléfono ya la tiene guardada: al abrirla empieza a escuchar sola si ya dio permiso de micrófono.</p>
   <label>Nombre del lugar (va en el mensaje de auxilio)<input id="nLugar" maxlength="40" placeholder="Ej.: Bodega 3, Torre A"></label>
@@ -199,8 +203,8 @@ footer{color:#555;font-size:13px;text-align:center;padding:22px 16px 0}
   <button id="todoBien" data-t="bien">Todo bien</button>
 </div>
 
-<script src="../assets/cubo-rt.js?v=ax1"></script>
-<script src="../assets/guardado-auto.js?v=ax1"></script>
-<script src="../assets/auxilio.js?v=ax1"></script>
+<script src="../assets/cubo-rt.js?v=ax4"></script>
+<script src="../assets/guardado-auto.js?v=ax4"></script>
+<script src="../assets/auxilio.js?v=ax4"></script>
 </body>
 </html>
