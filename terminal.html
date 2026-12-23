@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-ver="2026-12-23.1" data-ver-url="datos/version-terminal.json">
 <head>
 <script src="assets/cubo-rt.js?v=bm1"></script>
 <script src="assets/auditoria.js?v=8.4.30"></script>
@@ -17,6 +17,7 @@
 <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icono-180.png">
 <link rel="stylesheet" href="assets/terminal.css?v=8.4.40">
+<style>.cam-marco{position:relative;margin-top:8px;border-radius:12px;overflow:hidden;background:#07101d}.cam-marco[hidden]{display:none}.cam-marco canvas{position:absolute;inset:0;width:100%;height:100%}#cam-lect{white-space:pre-line}.cal-vivo{margin:8px 0;padding:8px 12px;border-radius:10px;font-weight:700;background:#3a3f46;color:#f3ecdc}.cal-vivo[data-m=on]{background:#237f52;color:#fff}.cal-vivo[data-m=demo]{background:#ffd166;color:#22262b}#cal-lect{white-space:pre-line}#cam select,#cal select{min-height:48px}</style>
 </head>
 <body>
 <header class="t-top">
@@ -196,22 +197,40 @@
       <p class="t-nota" id="temp-msg" role="status" style="margin:6px 0 0"></p>
       <p class="t-nota" style="margin:6px 0 0">Sensación térmica con el índice de calor del Servicio Meteorológico Nacional de EE. UU. (NWS). La OMS recomienda al menos 18 °C en interiores; por debajo de 10 °C aumenta el riesgo de hipotermia en personas mayores. Una alerta cada 30 min por tipo.</p>
     </div>
+    <div class="t-card" id="cam">
+      <h2>Cámara en colores, tipo térmico <small style="color:var(--ink2)">(Beta)</small></h2>
+      <p class="t-nota"><b>Muestra color y luz, no temperatura.</b> Pinta en rojo lo claro y de tono cálido y en azul lo oscuro y de tono frío. La cámara del celular no capta el calor; para medirlo se necesita el sensor térmico de la tarjeta siguiente.</p>
+      <button class="t-btn pri" type="button" id="cam-on">Encender cámara en colores</button>
+      <p class="t-nota" id="cam-est" role="status" style="margin:6px 0 0">Usa la cámara trasera. No guarda ni envía imágenes.</p>
+      <div id="cam-marco" class="cam-marco" hidden><canvas id="cam-gl"></canvas><canvas id="cam-cap" aria-label="Imagen de la cámara en colores con el contorno de las zonas"></canvas></div>
+      <label class="t-campo" style="margin-top:8px">Zoom <b id="cam-zoom-v">1.0×</b><input id="cam-zoom" type="range" min="1" max="10" step="0.1" value="1"></label>
+      <div class="t-grid2" style="margin-top:8px"><label class="t-campo">Vista <select id="cam-vista"><option value="todo">Todo en colores</option><option value="mitad">Mitad colores, mitad normal</option></select></label>
+        <label class="t-campo">Distancia al objeto (m, para calcular el tamaño)<input id="cam-dist" type="number" inputmode="decimal" min="0.1" max="50" step="0.1" value="1"></label></div>
+      <div class="t-mono" id="cam-lect" role="status">—</div>
+      <h3 class="cal-h">Alrededor de usted · 360°</h3>
+      <canvas id="cam-rueda" class="cal-c" style="max-width:320px;aspect-ratio:1;display:block;margin:0 auto" aria-label="Rueda de 360 grados con usted al centro y los puntos registrados por rumbo"></canvas>
+      <p class="t-nota">Gire despacio con el celular: los puntos rojos y azules se quedan marcados hacia donde estaba cada zona.</p>
+      <div class="t-grid2"><button class="t-btn" type="button" id="cam-brujula">Activar brújula</button><button class="t-btn" type="button" id="cam-luz" aria-pressed="false" hidden>Luz de la cámara</button><button class="t-btn" type="button" id="cam-borrar">Borrar puntos</button><button class="t-btn" type="button" id="cam-csv" disabled>Descargar registro</button></div>
+    </div>
     <div class="t-card" id="cal">
-      <h2>Calor de personas y energía · 10 m a la redonda <small style="color:var(--ink2)">(Beta)</small></h2>
+      <h2>Calor, frío y energía · 360° en vivo <small style="color:var(--ink2)">(Beta)</small></h2>
       <p class="t-nota">El celular no tiene sensor de calor corporal. Se conecta un ESP32 con matriz térmica MLX90640 (768 temperaturas, no forma una imagen que reconozca a nadie), radar HLK-LD2450 (posición de hasta 3 personas, ~8 m) y conteo de equipos Bluetooth cercanos. Por USB en Chrome o Edge (Mac o PC). Firmware: firmware/sensor-calor.</p>
-      <div class="t-grid2"><button class="t-btn pri" type="button" id="cal-usb">Conectar sensor de calor por USB</button><button class="t-btn" type="button" id="cal-demo" aria-pressed="false">Ver demostración (simulada)</button></div>
+      <div class="t-grid2"><button class="t-btn pri" type="button" id="cal-usb">Conectar sensor de calor por USB</button><button class="t-btn" type="button" id="cal-demo" aria-pressed="false">Ver demostración (simulada)</button><button class="t-btn" type="button" id="cal-ble" aria-pressed="false">Usar el Bluetooth de este equipo</button></div>
       <p class="t-nota" id="cal-est" role="status" style="margin:6px 0 0">Sin sensor conectado.</p>
+      <p class="cal-vivo" id="cal-vivo" data-m="off">Sin sensor conectado: no hay lecturas en vivo</p>
       <div class="t-mono" id="cal-lect">—</div>
-      <h3 class="cal-h">Plano · 10 m a la redonda</h3>
-      <canvas id="cal-plano" class="cal-c" aria-label="Plano de 10 metros con las personas detectadas"></canvas>
-      <p class="cal-ley"><span style="background:#ff8a3d"></span>Calor (MLX90640) <span style="background:#4b9bff"></span>Radar (LD2450) · conos: lo que alcanza cada sensor al frente</p>
+      <h3 class="cal-h">Plano a la redonda · barrido automático de 360°</h3>
+      <canvas id="cal-plano" class="cal-c" aria-label="Plano a la redonda (10, 15, 20 o 30 metros) con personas, zonas frías y Bluetooth por distancia"></canvas>
+      <p class="cal-ley"><span style="background:#ff8a3d"></span>Calor (MLX90640) <span style="background:#4b9bff"></span>Radar (LD2450) <span style="background:#5adcff"></span>Zona fría <span style="background:#b18cff"></span>Bluetooth por distancia · línea verde: barrido · puntos tenues: lo ya registrado, se quedan · punto Bluetooth con borde punteado: rumbo desconocido</p>
+      <div class="t-grid2" style="margin-top:8px"><label class="t-campo">Alcance <select id="cal-r"><option value="10">10 m</option><option value="15">15 m</option><option value="20">20 m</option><option value="30">30 m</option></select></label><button class="t-btn" type="button" id="cal-auto" aria-pressed="true">Barrido automático: encendido</button><button class="t-btn" type="button" id="cal-borrar">Borrar puntos</button><button class="t-btn" type="button" id="cal-csv" disabled>Descargar registro</button></div>
       <label class="t-campo">Orientación de los sensores (hacia dónde miran) <b id="cal-giro-v">0°</b><input id="cal-giro" type="range" min="0" max="359" value="0"></label>
-      <h3 class="cal-h">En el tiempo · últimos 10 minutos</h3>
+      <h3 class="cal-h">Gráfica en vivo</h3>
+      <label class="t-campo">Mostrar <select id="cal-vent"><option value="60000">En vivo · último minuto</option><option value="600000">Últimos 10 minutos</option></select></label>
       <canvas id="cal-graf" class="cal-c cal-g" aria-label="Gráfica de personas, calor y energía en el tiempo"></canvas>
-      <p class="cal-ley"><span style="background:#ff8a3d"></span>Personas por calor <span style="background:#4b9bff"></span>Personas por radar <span style="background:#b18cff"></span>Equipos con señal cerca <span style="background:#ffd166"></span>Calor corporal máx. (eje derecho, 25–40 °C)</p>
+      <p class="cal-ley"><span style="background:#ff8a3d"></span>Zonas de calor <span style="background:#4b9bff"></span>Personas por radar <span style="background:#b18cff"></span>Equipos con señal cerca <span style="background:#ffd166"></span>Calor máx. (eje derecho, 25–40 °C)</p>
       <label class="t-campo" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input id="cal-ver-mapa" type="checkbox" style="width:22px;min-height:22px;height:22px;flex:none"> Mostrar mapa de calor (32 × 24 puntos)</label>
       <canvas id="cal-mapa" width="32" height="24" class="cal-mapa" hidden></canvas>
-      <p class="t-nota" style="margin:6px 0 0">Alcance real: un MLX90640 de 55° distingue a una persona hasta unos 7–10 m (a 10 m, cada punto mide ~33 cm) y el LD2450 llega a ~8 m con ±60°. Un solo equipo cubre un cono al frente; para los 360° completos se necesitan 3 radares y 4 matrices de 110°. Más allá de lo que alcanzan los sensores no se inventan lecturas.</p>
+      <p class="t-nota" style="margin:6px 0 0">Alcance real: un MLX90640 de 55° distingue a una persona hasta unos 7–10 m (a 10 m, cada punto mide ~33 cm) y el LD2450 llega a ~8 m con ±60°. Un solo equipo cubre un cono al frente; para los 360° completos se necesitan 3 radares y 4 matrices de 110°. Más allá de lo que alcanzan los sensores no se inventan lecturas. Con el motor de giro (firmware CON_GIRO 1) un solo equipo revisa los 360° en unos 18 s. De 10 m en adelante solo llega el Bluetooth (hasta unos 30 m a cielo abierto, menos con muros; la distancia es aproximada): se cuenta por marca y por distancia, sin leer nombres ni direcciones de los equipos.</p>
     </div>
     <div class="t-card" id="t-entorno">
       <h2>Entorno del recinto</h2>
@@ -448,7 +467,9 @@
 <script src="assets/qrcode.js"></script>
 <script src="assets/codigo-cubico.js"></script>
 <script src="assets/terminal.js?v=8.4.40"></script>
-<script src="assets/calor.js?v=7.1.0"></script>
+<script src="assets/calor.js?v=8.5.0"></script>
+<script src="assets/camara-color.js?v=8.5.0"></script>
+<script src="assets/aviso-version.js?v=8.5.0"></script>
 <script src="assets/detectar-ya.js?v=7.1.0"></script>
 <script src="assets/modo-facil.js?v=7.1.0"></script>
 <script>
