@@ -1,8 +1,17 @@
 {
-  "version": "8.4.46",
-  "fecha": "2026-12-17",
+  "version": "8.5.0",
+  "fecha": "2026-12-23",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "version": "8.5.0",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Terminal › Sensores: radar y gráfica en vivo con registro descargable; los puntos se quedan hasta borrarlos; medidas de la zona de calor, distancia y movimiento; alcance elegible hasta 30 m para Bluetooth",
+        "Cámara trasera en colores, tipo térmico (color y luz, no temperatura), con zoom, contorno, diámetro, sugerencia de ubicación y rueda de 360°; no guarda ni envía imágenes",
+        "Aviso «Nueva versión actualizada»: con OK se actualiza y regresa al mismo lugar"
+      ]
+    },
     {
       "version": "8.4.46",
       "fecha": "2026-12-17",
