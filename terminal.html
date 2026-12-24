@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-ver="2026-12-23.2" data-ver-url="datos/version-terminal.json">
+<html lang="es" data-ver="2026-12-23.3" data-ver-url="datos/version-terminal.json">
 <head>
 <script src="assets/cubo-rt.js?v=bm1"></script>
 <script src="assets/auditoria.js?v=8.4.30"></script>
@@ -326,8 +326,8 @@
       <div class="t-mono" id="sync-estado">Sin envíos.</div>
       <div class="t-fila" style="margin-top:10px"><h3 style="margin:0;font-size:1rem">Envío automático</h3><button type="button" class="t-mini" id="btn-desatendido">Modo desatendido</button></div>
       <div class="t-mono" id="auto-estado">Revisando…</div>
-      <p class="t-nota">La Terminal envía sola cada 10 minutos, al terminar cada evento y en cuanto vuelve la conexión. Si el envío se detiene, aquí se dice por qué.<br><b>Modo desatendido:</b> guarda el token en este equipo para que el envío no se detenga nunca, sin pedir el código de Google Authenticator. Úselo solo en equipos que usted controla: quien tenga el aparato desbloqueado podría leer ese token.</p>
-      <div class="t-mono" id="guardado-auto">Guardado automático activo. Sin voz, video ni imágenes.</div>
+      <p class="t-nota">Solo para el administrador: con su token guardado, envía a su repositorio privado las pruebas de este equipo. En los equipos de las demás personas está apagado y nada se envía.<br><b>Modo desatendido:</b> guarda el token en este equipo para que el envío no se detenga nunca, sin pedir el código de Google Authenticator. Úselo solo en equipos que usted controla: quien tenga el aparato desbloqueado podría leer ese token.</p>
+      <div class="t-mono" id="guardado-auto">Sus pruebas se quedan en este equipo.</div>
       <p class="t-nota" id="boveda-aviso"></p>
       <div class="t-grid2">
         <button class="t-btn" type="button" id="btn-abrir-cubo">Abrir archivo del Cubo (33)</button>
@@ -456,7 +456,7 @@
     <p>Puede usarla libremente y sin registro para conocer el sistema. Tenga presente que:</p>
     <ul>
       <li><b>No es el sistema terminado.</b> No está lista para operar, instalar ni aplicarse como protección real, y no sustituye al 911.</li>
-      <li>Sus lecturas se quedan en este equipo; solo se cuenta de forma anónima cuántas personas la usan.</li>
+      <li>Sus lecturas se quedan en este equipo; solo se cuenta de forma anónima cuántas personas la usan. Al final de cada prueba usted decide si comparte números.</li>
       <li>Sus pruebas y comentarios son bienvenidos. Si quiere acelerar el equipo físico para salvar vidas, puede apoyar el proyecto.</li>
       <li>El uso indebido (falsas alarmas al 911, acceso no autorizado, copia o venta del código) puede tener consecuencias legales.</li>
     </ul>
@@ -470,8 +470,8 @@
 </div>
 
 <script src="assets/cubo-rt.js?v=7.1.0"></script>
-<script src="assets/guardado-auto.js?v=8.4.2"></script>
-<script src="assets/caja-negra.js?v=8.4.29"></script>
+<script src="assets/guardado-auto.js?v=8.7.0"></script>
+<script src="assets/caja-negra.js?v=8.7.0"></script>
 <script src="assets/morse.js?v=7.1.0"></script>
 <script src="assets/banderas.js?v=7.3.0"></script>
 <script src="assets/lugar.js?v=7.1.0"></script>
@@ -483,7 +483,7 @@
 <script src="assets/llavero.js?v=7.1.0"></script>
 <script src="assets/qrcode.js"></script>
 <script src="assets/codigo-cubico.js"></script>
-<script src="assets/terminal.js?v=8.4.40"></script>
+<script src="assets/terminal.js?v=8.7.0"></script>
 <script src="assets/calor.js?v=8.5.0"></script>
 <script src="assets/camara-color.js?v=8.6.0"></script>
 <script src="assets/aviso-version.js?v=8.5.0"></script>

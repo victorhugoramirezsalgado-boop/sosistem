@@ -1,8 +1,17 @@
 {
-  "version": "8.6.0",
+  "version": "8.7.0",
   "fecha": "2026-12-23",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "version": "8.7.0",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Privacidad: se retiró del código el envío automático de pruebas y el identificador de equipo; las pruebas se quedan en el equipo de quien prueba",
+        "«¿Gusta compartir el resultado?»: opcional, muestra antes los números exactos y se confirma con un código de un solo uso; sin nombre, ubicación, voz ni cámara",
+        "Botones «Ver mis datos» y «Borrar mis datos»; Términos de la versión de prueba actualizados"
+      ]
+    },
     {
       "version": "8.6.0",
       "fecha": "2026-12-23",
