@@ -1,8 +1,17 @@
 {
-  "version": "8.5.0",
+  "version": "8.6.0",
   "fecha": "2026-12-23",
   "esquema": "Versiones consecutivas 1.1 … 1.9, 2.0 … 2.9, 3.0; cada número agrupa un conjunto de cambios publicado; los ajustes menores sin cambio de contenido llevan un tercer número (3.8.1).",
   "historial": [
+    {
+      "version": "8.6.0",
+      "fecha": "2026-12-23",
+      "cambios": [
+        "Terminal › Sensores › Cámara en colores: reconoce 80 tipos de cosas dentro del propio equipo (no identifica a nadie), con dirección y distancia aproximada; doble toque para voltear la cámara",
+        "Línea del tiempo de lo identificado y de los sensores; foto horizontal de 360°, mapa de las cosas y mayor concentración, guardados solo en el equipo; descarga en PDF, imagen e impresión en carta horizontal",
+        "Lectura de la luz del detector de pared Bosch GMS 120 con la cámara de frente o la trasera"
+      ]
+    },
     {
       "version": "8.5.0",
       "fecha": "2026-12-23",

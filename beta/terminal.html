@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-ver="2026-12-23.1" data-ver-url="datos/version-terminal.json">
+<html lang="es" data-ver="2026-12-23.2" data-ver-url="datos/version-terminal.json">
 <head>
 <meta name="robots" content="noindex,nofollow">
 <script src="../assets/cubo-rt.js?v=bm1"></script>
@@ -18,7 +18,7 @@
 <link rel="icon" href="../assets/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icono-180.png">
 <link rel="stylesheet" href="../assets/terminal.css?v=8.4.40">
-<style>.cam-marco{position:relative;margin-top:8px;border-radius:12px;overflow:hidden;background:#07101d}.cam-marco[hidden]{display:none}.cam-marco canvas{position:absolute;inset:0;width:100%;height:100%}#cam-lect{white-space:pre-line}.cal-vivo{margin:8px 0;padding:8px 12px;border-radius:10px;font-weight:700;background:#3a3f46;color:#f3ecdc}.cal-vivo[data-m=on]{background:#237f52;color:#fff}.cal-vivo[data-m=demo]{background:#ffd166;color:#22262b}#cal-lect{white-space:pre-line}#cam select,#cal select{min-height:48px}</style>
+<style>.cam-marco{position:relative;margin-top:8px;border-radius:12px;overflow:hidden;background:#07101d}.cam-marco[hidden]{display:none}.cam-marco canvas{position:absolute;inset:0;width:100%;height:100%}#cam-hoja{display:none}@media print{body.imp-mapa>*:not(#cam-hoja){display:none!important}body.imp-mapa{margin:0;background:#fff}body.imp-mapa #cam-hoja{display:block;width:100%;height:auto}@page{size:letter landscape;margin:0}}.cam-pw{overflow-x:auto;border-radius:12px;background:#07101d}.cam-pw canvas{display:block;height:200px;width:1108px}.cam-nav{display:grid;grid-template-columns:56px 1fr 56px 1.2fr;gap:8px;margin-top:8px}.cam-nav .t-btn{margin:0;padding:0 6px}.cam-ev{display:flex;gap:8px;overflow-x:auto;padding:8px 0}.cam-ev button{flex:none;width:92px;min-height:96px;border-radius:12px;border:2px solid #4a6a8f;background:#17233a;color:#fff;font:14px system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.cam-ev img{width:80px;height:56px;object-fit:cover;border-radius:8px}.cam-ev span{font-size:30px}#cam-lect{white-space:pre-line}.cal-vivo{margin:8px 0;padding:8px 12px;border-radius:10px;font-weight:700;background:#3a3f46;color:#f3ecdc}.cal-vivo[data-m=on]{background:#237f52;color:#fff}.cal-vivo[data-m=demo]{background:#ffd166;color:#22262b}#cal-lect{white-space:pre-line}#cam select,#cal select{min-height:48px}</style>
 </head>
 <body>
 <header class="t-top">
@@ -198,20 +198,37 @@
       <p class="t-nota" id="temp-msg" role="status" style="margin:6px 0 0"></p>
       <p class="t-nota" style="margin:6px 0 0">Sensación térmica con el índice de calor del Servicio Meteorológico Nacional de EE. UU. (NWS). La OMS recomienda al menos 18 °C en interiores; por debajo de 10 °C aumenta el riesgo de hipotermia en personas mayores. Una alerta cada 30 min por tipo.</p>
     </div>
-    <div class="t-card" id="cam">
+    <div class="t-card" id="cam" data-lib="../assets/lib/human/">
       <h2>Cámara en colores, tipo térmico <small style="color:var(--ink2)">(Beta)</small></h2>
       <p class="t-nota"><b>Muestra color y luz, no temperatura.</b> Pinta en rojo lo claro y de tono cálido y en azul lo oscuro y de tono frío. La cámara del celular no capta el calor; para medirlo se necesita el sensor térmico de la tarjeta siguiente.</p>
       <button class="t-btn pri" type="button" id="cam-on">Encender cámara en colores</button>
-      <p class="t-nota" id="cam-est" role="status" style="margin:6px 0 0">Usa la cámara trasera. No guarda ni envía imágenes.</p>
+      <p class="t-nota" id="cam-est" role="status" style="margin:6px 0 0">Empieza con la cámara trasera. Las imágenes no salen de este equipo.</p>
       <div id="cam-marco" class="cam-marco" hidden><canvas id="cam-gl"></canvas><canvas id="cam-cap" aria-label="Imagen de la cámara en colores con el contorno de las zonas"></canvas></div>
+      <button class="t-btn" type="button" id="cam-voltear" style="margin-top:8px">Cambiar a la de frente</button>
+      <button class="t-btn" type="button" id="cam-seguir" aria-pressed="false" style="margin-top:8px">Seguir el Bosch con la trasera</button>
+      <button class="t-btn" type="button" id="cam-bosch" aria-pressed="false" style="margin-top:8px">Leer el Bosch con la de frente</button>
+      <p class="t-nota" id="cam-ia" role="status" style="margin:6px 0 0">Al encender la cámara también reconoce cosas: personas (sin saber quiénes son), animales, vehículos, muebles y objetos.</p>
       <label class="t-campo" style="margin-top:8px">Zoom <b id="cam-zoom-v">1.0×</b><input id="cam-zoom" type="range" min="1" max="10" step="0.1" value="1"></label>
       <div class="t-grid2" style="margin-top:8px"><label class="t-campo">Vista <select id="cam-vista"><option value="todo">Todo en colores</option><option value="mitad">Mitad colores, mitad normal</option></select></label>
         <label class="t-campo">Distancia al objeto (m, para calcular el tamaño)<input id="cam-dist" type="number" inputmode="decimal" min="0.1" max="50" step="0.1" value="1"></label></div>
       <div class="t-mono" id="cam-lect" role="status">—</div>
-      <h3 class="cal-h">Alrededor de usted · 360°</h3>
-      <canvas id="cam-rueda" class="cal-c" style="max-width:320px;aspect-ratio:1;display:block;margin:0 auto" aria-label="Rueda de 360 grados con usted al centro y los puntos registrados por rumbo"></canvas>
-      <p class="t-nota">Gire despacio con el celular: los puntos rojos y azules se quedan marcados hacia donde estaba cada zona.</p>
-      <div class="t-grid2"><button class="t-btn" type="button" id="cam-brujula">Activar brújula</button><button class="t-btn" type="button" id="cam-luz" aria-pressed="false" hidden>Luz de la cámara</button><button class="t-btn" type="button" id="cam-borrar">Borrar puntos</button><button class="t-btn" type="button" id="cam-csv" disabled>Descargar registro</button></div>
+      <h3 class="cal-h">Línea del tiempo</h3>
+      <canvas id="cam-linea" class="cal-c" style="height:190px" aria-label="Línea del tiempo con las cosas identificadas y los sensores"></canvas>
+      <div class="cam-nav"><button class="t-btn" type="button" id="cam-izq" aria-label="Ver antes">◀</button><button class="t-btn" type="button" id="cam-ahora">Ahora</button><button class="t-btn" type="button" id="cam-der" aria-label="Ver después">▶</button>
+        <select id="cam-escala" aria-label="Tiempo que se muestra"><option value="60000">1 minuto</option><option value="600000">10 minutos</option><option value="3600000">1 hora</option><option value="10800000">3 horas</option></select></div>
+      <p class="t-nota" id="cam-sel" role="status"></p>
+      <div id="cam-ev" class="cam-ev" aria-label="Cosas identificadas, de la más antigua a la más reciente"></div>
+      <p class="t-nota" id="cam-hay" role="status"></p>
+      <label class="t-campo" style="display:flex;gap:8px;align-items:center"><input id="cam-foto" type="checkbox" style="width:22px;min-height:22px;height:22px;flex:none"> Guardar una foto chica de cada cosa, solo en este equipo</label>
+      <h3 class="cal-h">Foto de 360°</h3>
+      <div class="cam-pw"><canvas id="cam-pano" aria-label="Foto horizontal de 360 grados con las cosas identificadas"></canvas></div>
+      <p class="t-nota" id="cam-pano-t" role="status"></p>
+      <p class="t-nota" id="cam-conc" role="status" style="font-weight:700"></p>
+      <h3 class="cal-h">Mapa de las cosas · usted al centro</h3>
+      <canvas id="cam-rueda" class="cal-c" style="max-width:360px;aspect-ratio:1;display:block;margin:0 auto" aria-label="Rueda de 360 grados con usted al centro y los puntos registrados por rumbo"></canvas>
+      <p class="t-nota">Gire despacio con el celular: las cosas quedan en su dirección, con distancia aproximada, y los puntos rojos y azules marcan cada zona de color. El mapa se guarda solo en este equipo.</p>
+      <label class="t-campo">Usuario (sale en el PDF)<input id="cam-usuario" type="text" maxlength="60" autocomplete="name"></label>
+      <div class="t-grid2"><button class="t-btn" type="button" id="cam-brujula">Activar brújula</button><button class="t-btn" type="button" id="cam-luz" aria-pressed="false" hidden>Luz de la cámara</button><button class="t-btn" type="button" id="cam-borrar">Borrar todo lo registrado</button><button class="t-btn" type="button" id="cam-pdf">Descargar PDF</button><button class="t-btn" type="button" id="cam-mapa">Descargar imagen</button><button class="t-btn" type="button" id="cam-imprimir">Imprimir</button><button class="t-btn" type="button" id="cam-ev-csv">Descargar cosas</button><button class="t-btn" type="button" id="cam-csv" disabled>Descargar zonas</button></div>
     </div>
     <div class="t-card" id="cal">
       <h2>Calor, frío y energía · 360° en vivo <small style="color:var(--ink2)">(Beta)</small></h2>
@@ -469,7 +486,7 @@
 <script src="../assets/codigo-cubico.js"></script>
 <script src="../assets/terminal.js?v=8.4.40"></script>
 <script src="assets/calor.js?v=b360-4"></script>
-<script src="assets/camara-color.js?v=1"></script>
+<script src="assets/camara-color.js?v=2"></script>
 <script src="assets/aviso-version.js?v=1"></script>
 <script src="../assets/detectar-ya.js?v=7.1.0"></script>
 <script src="../assets/modo-facil.js?v=7.1.0"></script>
