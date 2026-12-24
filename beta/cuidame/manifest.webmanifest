@@ -1,0 +1,33 @@
+{
+  "name": "SOSistem · Cuídame",
+  "short_name": "Cuídame",
+  "description": "SOSistem™ — dos teléfonos conectados por una clave: uno avisa y el otro cuida. © Víctor Hugo Ramírez Salgado (VHRS).",
+  "lang": "es-MX",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/beta/cuidame/"
+}

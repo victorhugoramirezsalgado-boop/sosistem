@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Cuídame">
+<title>SOSistem · Cuídame (Beta)</title>
+<!-- SOSistem© · Cuídame. © Víctor Hugo Ramírez Salgado, autor y titular. Asistencia-IA. -->
+<style>
+:root{--or:#ff7a00;--ok:#29c46a;--ink:#e2dfd6;--dim:#a5a39c;--line:#3a3a3a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:#000;color:var(--ink);font:18px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px max(5vw,16px) calc(30px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:0 auto;display:grid;gap:16px}section{display:grid;gap:14px}
+h1{font-size:30px;margin:0;line-height:1.15}h1 small{display:block;font-size:15px;color:var(--or);font-weight:700}h2{font-size:23px;margin:0}p{margin:0}.d{color:var(--dim);font-size:16px}
+button,.b{font:inherit;font-weight:800;min-height:62px;border-radius:16px;border:3px solid var(--or);background:#101010;color:var(--ink);cursor:pointer;padding:10px 16px;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;touch-action:manipulation}
+.p{background:var(--or);color:#000}.v{background:#1E7B3A;border-color:#fff;color:#fff}.r{background:#b3261e;border-color:#fff;color:#fff}.s{border-color:#777;font-size:16px;min-height:50px}
+.rol{min-height:112px;flex-direction:column;font-size:24px}.rol span{font-size:16px;font-weight:500}
+label{display:grid;gap:6px;font-weight:700}label.c{grid-template-columns:30px 1fr;align-items:center;font-weight:500;gap:12px;min-height:44px}input[type=checkbox]{width:28px;height:28px;accent-color:var(--or)}
+input:not([type=checkbox]){font:inherit;min-height:56px;border-radius:14px;border:2px solid #777;background:#0b0b0b;color:var(--ink);padding:0 14px;width:100%}
+.h{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.h button{border-color:#777;padding:6px}.h button.on{background:var(--or);color:#000;border-color:var(--or)}
+#clave,.cl{font:800 clamp(22px,7.4vw,34px)/1.2 ui-monospace,Menlo,monospace;letter-spacing:1px;text-align:center;border:3px dashed var(--or);border-radius:16px;padding:14px 6px;overflow-wrap:anywhere}
+.est{border-radius:18px;padding:16px;border:3px solid var(--line);font-weight:800;font-size:22px;text-align:center}.est.ok{border-color:var(--ok);color:var(--ok)}.est.mal{background:#b3261e;color:#fff;border-color:#fff}.est.am{border-color:#ffd24d;color:#ffd24d}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:17px}dt{color:var(--dim)}dd{margin:0;text-align:right;font-weight:700}
+#hist{list-style:none;margin:0;padding:0;font-size:16px;color:var(--dim);display:grid;gap:4px}
+#al{position:fixed;inset:0;z-index:9;background:#b3261e;color:#fff;overflow:auto;padding:28px 20px;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center}#al b{font-size:clamp(34px,11vw,60px);line-height:1.05}#al.duda{background:#ffcf33;color:#000}
+#neg{position:fixed;inset:0;z-index:8;background:#000;color:#4a4a4a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:30px;font-size:16px}
+.aviso{border-left:5px solid #ffd24d;padding:8px 12px;background:#15130a;font-size:16px}footer{font-size:13px;color:#8b8982;text-align:center;margin-top:10px}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style></head><body><main>
+<h1>Cuídame<small>SOSistem© · Beta</small></h1>
+<section id="v-rol"><p>Dos teléfonos conectados por una clave. Uno avisa y el otro cuida.</p>
+<button class="rol p" id="soyS">Cuídame<span>Yo soy el sensor</span></button><button class="rol" id="soyT">Yo te cuido<span>Yo soy la terminal</span></button></section>
+<section id="v-s" hidden><h2>Cuídame</h2>
+<label>Mi nombre<input id="nom" maxlength="30" autocomplete="given-name"></label>
+<label>Mi teléfono, para que me llamen (opcional)<input id="tel" type="tel" maxlength="18" autocomplete="tel"></label>
+<div><b>¿Cuántas horas?</b><div class="h" id="horas" style="margin-top:6px"><button data-h="12">12</button><button data-h="24">24</button><button data-h="36">36</button><button data-h="48">48</button></div></div>
+<label>Otra cantidad de horas<input id="otra" type="number" min="1" max="168" inputmode="numeric"></label>
+<label class="c"><input type="checkbox" id="ck-voz" checked>Escuchar «auxilio», «ayúdenme» o «SOS»</label>
+<label class="c"><input type="checkbox" id="ck-ubi" checked>Mandar mi ubicación solo si hay alarma</label>
+<label id="l-cl">Clave que me mandaron (vacío: se crea una nueva)<input id="cl-s" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="16"></label>
+<button class="p" id="encender">Acepto y encender</button><p class="d">Solo quien tenga la clave recibe los avisos. No se manda su voz ni su imagen. Usted puede terminar cuando quiera.</p><button class="s atras">Regresar</button></section>
+<section id="v-t" hidden><h2>Yo te cuido</h2>
+<label>Mi nombre<input id="nomT" maxlength="30" autocomplete="given-name"></label>
+<label>Clave de la persona que cuido<input id="cl-t" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="16" placeholder="XXXX-XXXX-XXXX"></label>
+<button class="p" id="conectar">Conectar</button><p class="d">¿Todavía no tiene la clave? Cree una y pídale a su familiar que se conecte.</p>
+<button id="pedir">Pedirle que se conecte</button><button class="s atras">Regresar</button></section>
+<section id="v-act" hidden><div class="est" id="est" role="status" aria-live="polite">Conectando…</div>
+<div id="caja-cl"><p class="d" id="cl-tx"></p><div id="clave"></div></div><button class="p" id="mandar">Mandar la clave</button>
+<button class="r" id="ayuda">PEDIR AYUDA</button><button id="oscura">Pantalla oscura para ahorrar batería</button>
+<a class="b v" id="llamar" hidden>Llamar</a><dl id="datos"></dl><p class="aviso" id="aviso"></p>
+<div><b>Registro</b><ul id="hist"></ul></div><button class="s" id="mas">Agregar 12 horas</button><button class="s" id="fin">Terminar</button></section>
+<footer>© 2026 Víctor Hugo Ramírez Salgado, autor y titular · Ensenada, B. C.<br>Versión de prueba. No sustituye al 911 ni a la atención médica.</footer></main>
+<div id="neg" hidden><span id="neg-t"></span><span>Cuidado encendido · toque dos veces para salir</span></div>
+<div id="al" role="alertdialog" aria-live="assertive" hidden><b id="al-t"></b><p id="al-d"></p><button class="v" id="al-bien">Estoy bien</button><button class="v" id="al-voy">Ya lo vi, voy para allá</button><a class="b v" id="al-tel" hidden>Llamarle</a><a class="b v" id="al-mapa" target="_blank" rel="noopener" hidden>Ver dónde está</a><a class="b" id="al-911" href="tel:911">Llamar al 911</a></div>
+<script src="../assets/cubo-rt.js?v=cd1"></script><script src="../assets/cuidame.js?v=1"></script></body></html>
