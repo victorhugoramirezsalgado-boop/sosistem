@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-rDjdCAlbuvhMAlig6tas2RDZr9urYEH3eEmtg346ZQg='; connect-src 'none'; img-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Llave del Cubo© · Mis claves</title>
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mis claves"><meta name="theme-color" content="#2F6B4F">
+<!-- © 2026 Víctor Hugo Ramírez Salgado, autor y titular. Asistencia-IA: Claude (herramienta de asistencia). -->
+<style>
+:root{--v:#2F6B4F;--g:#5A5F63;--gc:#C9CCCE;--b:#E8DCC4;--c:#F4EFE6;--az:#1F4E79;--r:#B3261E;--n:#2B2D2F;--a:#E3B23C}
+*{box-sizing:border-box}body{margin:0;background:var(--c);color:var(--n);font:17px/1.4 system-ui,-apple-system,sans-serif}
+header{background:var(--v);color:var(--c);padding:calc(16px + env(safe-area-inset-top)) 18px 16px;display:flex;align-items:center;gap:12px}h1{font-size:20px;margin:0;flex:1}
+.cubo{width:26px;height:26px;border:2px solid var(--c);position:relative;animation:g 60s steps(60) infinite}.cubo:after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--c)}
+@keyframes g{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.cubo{animation:none}}
+main{max-width:540px;margin:auto;padding:16px}.t{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px #0002}h2{font-size:19px;margin:0 0 8px}p{margin:6px 0}
+button{font:700 17px system-ui;border:0;border-radius:12px;padding:14px;width:100%;min-height:48px;margin:5px 0;background:var(--b);color:var(--n);box-shadow:0 3px 0 #0003;cursor:pointer}
+button.ok{background:var(--v);color:var(--c)}button.ch{width:auto;padding:10px 14px;margin:0}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+label{display:block;margin:10px 0 2px;font-weight:600;font-size:15px}input,textarea{width:100%;font:17px system-ui;padding:12px;border:2px solid var(--gc);border-radius:10px;background:#fff;color:var(--n)}
+small{color:var(--g)}.f{display:flex;gap:8px;align-items:center}.f>input{flex:1;min-width:0}.x{display:none!important}
+.cta{border-top:1px solid var(--gc);padding:12px 0}.cta b{font-size:18px;overflow-wrap:anywhere}.bs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.cod{font:800 30px ui-monospace,Menlo,monospace;letter-spacing:4px;color:var(--v)}.pap{font:700 20px ui-monospace,Menlo,monospace;background:var(--c);border:2px dashed var(--g);border-radius:10px;padding:14px;text-align:center;overflow-wrap:anywhere}
+.av{background:#FBEFD0;border-left:5px solid var(--a);padding:10px 12px;border-radius:8px;margin:10px 0}#msg{position:fixed;left:12px;right:12px;bottom:14px;background:var(--n);color:var(--c);padding:14px;border-radius:12px;text-align:center;z-index:9}
+footer{text-align:center;font-size:12px;color:var(--g);padding:16px}
+</style></head><body>
+<header><div class="cubo" aria-hidden="true"></div><h1>Llave del Cubo© · Mis claves</h1><button id="cerrar" class="ch x">Cerrar</button></header>
+<main>
+<section id="inst" class="t x"><h2>Primero instálela</h2><p>1. Toque <b>Compartir</b>.<br>2. Toque <b>Agregar a pantalla de inicio</b>.<br>3. Ábrala desde el ícono <b>Mis claves</b>.</p><p><small>Lo que guarde aquí en el navegador no pasa a la app instalada. Por eso se instala antes de crear su contraseña.</small></p><button id="sinI">Seguir sin instalar</button></section>
+<section id="crear" class="t x"><h2>Empezar</h2><p>Usted recuerda <b>una sola contraseña</b>. Este programa hace y guarda una diferente para cada página.</p>
+<label for="c1">Su contraseña única</label><input id="c1" type="password" autocomplete="off" autocapitalize="none"><label for="c2">Repítala</label><input id="c2" type="password" autocomplete="off" autocapitalize="none">
+<p><small id="fza">Mínimo 12 caracteres. Puede ser su Código Cúbico© o varias palabras.</small></p><button id="sug">Sugerirme una</button><button id="verC">Ver lo que escribí</button><button id="bCrear" class="ok">Crear</button><button id="traer0">Ya tengo un respaldo</button></section>
+<section id="papel" class="t x"><h2>Anote este código en papel</h2><p>Si olvida su contraseña única, con este código entra. No le tome captura y guárdelo donde guarda sus papeles.</p><p id="pcod" class="pap"></p><label for="pconf">Escriba las últimas 4 letras o números</label><input id="pconf" autocomplete="off" autocapitalize="characters"><button id="pOk" class="ok">Ya lo anoté</button></section>
+<section id="abrir" class="t x"><h2>Abrir</h2><button id="bCara" class="ok x">Abrir con mi rostro o huella</button><form id="fA"><label for="a1">Su contraseña única</label><input id="a1" type="password" autocomplete="off" autocapitalize="none"><button class="ok">Abrir</button></form><button id="bOlv">La olvidé: usar el código en papel</button><button id="traer1">Traer un respaldo</button></section>
+<section id="dentro" class="x">
+<div class="t"><div class="f"><input id="q" type="search" placeholder="Buscar cuenta" aria-label="Buscar cuenta"><button id="nva" class="ch ok">+ Nueva</button></div><div id="lista"></div></div>
+<div class="t"><h2>Seguridad</h2><p id="avR" class="av x">Hay cambios sin respaldar. Si se borra el navegador o pierde el teléfono, se pierden.</p><button id="resp" class="ok">Guardar respaldo cifrado</button><button id="bAlta">Activar rostro o huella</button><button id="cambia">Cambiar mi contraseña única</button><button id="nvoP">Hacer otro código en papel</button><button id="bPap">Ver la papelera</button></div></section>
+<section id="edit" class="t x"><h2 id="eT">Cuenta</h2><label for="eN">Nombre (por ejemplo, Discord)</label><input id="eN" autocomplete="off"><label for="eU">Correo o usuario</label><input id="eU" autocomplete="off" autocapitalize="none" inputmode="email"><label for="eP">Contraseña</label><div class="f"><input id="eP" type="password" autocomplete="off" autocapitalize="none"><button id="eV" class="ch">Ver</button></div><button id="eG">Hacerme una diferente (Código Cúbico©)</button>
+<label for="eK">Clave del autenticador (opcional)</label><input id="eK" autocomplete="off" autocapitalize="none"><small>Es la clave larga que copia en Discord o en otra página. Con ella salen aquí los códigos de seis números.</small><label for="eO">Notas o códigos de respaldo</label><textarea id="eO" rows="3"></textarea><button id="eS" class="ok">Guardar</button><button id="eB">Mandar a la papelera</button><button id="eC">Cancelar</button></section>
+<section id="nfra" class="t x"><h2>Nueva contraseña única</h2><label for="n1">Contraseña nueva</label><input id="n1" type="password" autocomplete="off" autocapitalize="none"><label for="n2">Repítala</label><input id="n2" type="password" autocomplete="off" autocapitalize="none"><button id="nS" class="ok">Guardar</button><button id="nC">Cancelar</button></section>
+<section id="olv" class="t x"><h2>Código en papel</h2><label for="o1">Escriba el código</label><input id="o1" autocomplete="off" autocapitalize="characters"><button id="oS" class="ok">Entrar</button><button id="oC">Regresar</button></section>
+<input id="arch" type="file" accept=".json,application/json" class="x" aria-label="Archivo de respaldo">
+<p class="av"><small><b>Versión de prueba.</b> Todo se cifra y se queda en este teléfono; esta página no envía nada. No tiene revisión de seguridad externa, así que no guarde aquí bancos ni su correo principal.</small></p>
+</main><div id="msg" class="x" role="status"></div>
+<footer>© 2026 Víctor Hugo Ramírez Salgado, autor y titular · Llave del Cubo© · Ensenada, B. C.</footer>
+<script>'use strict';
+const $=i=>document.getElementById(i),K='llave_boveda_v1',TE=new TextEncoder,TD=new TextDecoder,S=crypto.subtle;
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const b=a=>btoa(Array.from(new Uint8Array(a),c=>String.fromCharCode(c)).join('')),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const A32='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',VU=600000;
+let V=null,dek=null,datos=null,ed=null,oculto=0,act=Date.now(),papelera=false,trasPapel=null;
+const PAL='agua,ancla,arena,barco,bosque,brisa,cactus,caja,campo,canela,carta,cerro,cobre,coral,cubo,delfin,duna,faro,fuego,gaviota,grua,hielo,hoja,isla,jarra,lago,lente,limon,luna,madera,mango,mapa,marea,metal,molino,monte,muelle,nieve,nogal,norte,nube,olivo,oro,palma,papel,perla,piedra,pino,playa,puente,puerto,radio,rama,remo,reloj,roble,rosa,sal,silla,sol,taza,tigre,trigo,viento'.split(',');
+function azar(n){const m=256-256%n;let x;do x=rnd(1)[0];while(x>=m);return x%n}
+function ve(...ids){['crear','papel','abrir','dentro','edit','nfra','olv','inst'].forEach(i=>$(i).classList.toggle('x',!ids.includes(i)));$('cerrar').classList.toggle('x',!dek);scrollTo(0,0)}
+let mt;function di(t){$('msg').textContent=t;$('msg').classList.remove('x');clearTimeout(mt);mt=setTimeout(()=>$('msg').classList.add('x'),4500)}
+async function kPw(t,sal,it){return S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:sal,iterations:it},await S.importKey('raw',TE.encode(t.normalize('NFC')),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function kPrf(r,sal){return S.deriveKey({name:'HKDF',hash:'SHA-256',salt:sal,info:TE.encode('llave-del-cubo')},await S.importKey('raw',r,'HKDF',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function cif(k,d){const iv=rnd(12);return{iv:b(iv),d:b(await S.encrypt({name:'AES-GCM',iv},k,d))}}
+const des=(k,o)=>S.decrypt({name:'AES-GCM',iv:u(o.iv)},k,u(o.d));
+async function envuelve(t){const sal=rnd(16);return{sal:b(sal),it:VU,...await cif(await kPw(t,sal,VU),dek)}}
+async function desenv(t,o){return new Uint8Array(await des(await kPw(t,u(o.sal),o.it),o))}
+const kD=()=>S.importKey('raw',dek,'AES-GCM',false,['encrypt','decrypt']);
+async function guarda(cambio=true){V.dat=await cif(await kD(),TE.encode(JSON.stringify(datos)));if(cambio)V.sinResp=true;localStorage.setItem(K,JSON.stringify(V))}
+async function entra(d){const x=JSON.parse(TD.decode(await S.decrypt({name:'AES-GCM',iv:u(V.dat.iv)},await S.importKey('raw',d,'AES-GCM',false,['decrypt']),u(V.dat.d))));dek=d;datos=x;act=Date.now();papelera=false;$('q').value='';lista();ve('dentro')}
+function limpia(){document.querySelectorAll('input:not([type=file]),textarea').forEach(e=>{e.value='';if(/^(c1|c2|a1|eP|n1|n2)$/.test(e.id))e.type='password'});$('lista').replaceChildren();$('pcod').textContent=''}
+function cierra(){if(dek)dek.fill(0);dek=datos=ed=trasPapel=null;limpia();inicio()}
+function inicio(){try{V=JSON.parse(localStorage.getItem(K))}catch(e){V=null}if(V){$('bCara').classList.toggle('x',!V.cara);ve('abrir')}else ve(instalada()?'crear':'inst')}
+let sinInst=false;const instalada=()=>sinInst||navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||!/iPhone|iPad/.test(navigator.userAgent);
+$('sinI').onclick=()=>{sinInst=true;inicio()};
+function buena(t,r){const n=Array.from(t).length;if(n<12)return'Le faltan '+(12-n)+' caracteres.';if(new Set(t).size<6||/(123456|abcdef|qwerty|contrase|password)/i.test(t))return'Esa es muy fácil de adivinar. Pruebe con varias palabras.';if(t!==r)return'Las dos no son iguales.';return''}
+const limpR=t=>t.toUpperCase().replace(/[^A-Z2-7]/g,'');
+async function papel(luego){const t=Array.from(rnd(28),x=>A32[x%32]).join('');const w=await envuelve(t);$('pcod').textContent=t.match(/.{4}/g).join('-');$('pconf').value='';ve('papel');trasPapel=async()=>{V.pap=w;await guarda();$('pcod').textContent='';await luego()};$('pOk').onclick=async()=>{if(limpR($('pconf').value)!==t.slice(-4))return di('No coincide. Revise lo que anotó.');const f=trasPapel;trasPapel=null;if(f)await f()}}
+$('sug').onclick=()=>{const t=Array.from({length:7},()=>PAL[azar(PAL.length)]).join(' ');$('c1').value=$('c2').value=t;$('c1').type=$('c2').type='text';$('fza').textContent='Anótela o apréndasela antes de seguir.'};
+$('verC').onclick=()=>{const t=$('c1').type==='text'?'password':'text';$('c1').type=$('c2').type=t};
+$('bCrear').onclick=async()=>{const e=buena($('c1').value,$('c2').value);if(e)return di(e);$('bCrear').disabled=true;try{dek=rnd(32);datos={c:[],p:[]};V={v:1,pw:await envuelve($('c1').value)};limpia();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});await papel(async()=>{lista();ve('dentro');di('Listo. Agregue su primera cuenta.')})}finally{$('bCrear').disabled=false}};
+let fallas=0,hastaB=0;
+async function intento(t,o,mal){if(Date.now()<hastaB){di('Espere '+Math.ceil((hastaB-Date.now())/1000)+' segundos.');return null}try{const d=await desenv(t,o);fallas=0;return d}catch(e){if(++fallas>=5)hastaB=Date.now()+30000*2**Math.min(fallas-5,5);di(mal);return null}}
+$('fA').onsubmit=async e=>{e.preventDefault();const t=$('a1').value;if(!t)return;di('Abriendo…');const d=await intento(t,V.pw,'Esa no es su contraseña.');$('a1').value='';if(d){$('msg').classList.add('x');await entra(d)}};
+$('bOlv').onclick=()=>ve('olv');$('oC').onclick=inicio;
+$('oS').onclick=async()=>{di('Revisando…');const d=await intento(limpR($('o1').value),V.pap,'Ese no es el código.');if(d){$('o1').value='';await entra(d);ve('nfra');di('Ponga una contraseña nueva.')}};
+$('cambia').onclick=()=>ve('nfra');$('nC').onclick=()=>ve('dentro');
+$('nS').onclick=async()=>{const e=buena($('n1').value,$('n2').value);if(e)return di(e);V.pw=await envuelve($('n1').value);$('n1').value=$('n2').value='';await guarda();lista();ve('dentro');di('Contraseña cambiada. Guarde un respaldo nuevo.')};
+$('nvoP').onclick=()=>papel(async()=>{lista();ve('dentro');di('El código anterior ya no sirve en este teléfono.')});
+const sinCara='Este teléfono no lo permite aquí. Siga con su contraseña.';
+async function prf(id,sal){const c=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id}],userVerification:'required',timeout:60000,extensions:{prf:{eval:{first:sal}}}}});const r=c.getClientExtensionResults().prf;return r&&r.results&&r.results.first?new Uint8Array(r.results.first):null}
+$('bAlta').onclick=async()=>{if(!self.PublicKeyCredential)return di(sinCara);try{const sal=rnd(32),c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Llave del Cubo'},user:{id:rnd(16),name:'Mis claves',displayName:'Llave del Cubo'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},timeout:60000,extensions:{prf:{eval:{first:sal}}}}});const x=c.getClientExtensionResults().prf;let r=x&&x.results&&x.results.first?new Uint8Array(x.results.first):null;if(!r&&x&&x.enabled)r=await prf(new Uint8Array(c.rawId),sal);if(!r)return di(sinCara);if(!dek)return;const s2=rnd(16);V.cara={id:b(c.rawId),sal:b(sal),s2:b(s2),...await cif(await kPrf(r,s2),dek)};await guarda(false);di('Listo. Ya puede abrir con su rostro o huella.')}catch(e){di('No se activó. Puede seguir con su contraseña.')}};
+$('bCara').onclick=async()=>{try{const r=await prf(u(V.cara.id),u(V.cara.sal));if(!r)return di(sinCara);await entra(new Uint8Array(await des(await kPrf(r,u(V.cara.s2)),V.cara)))}catch(e){di('No se pudo. Use su contraseña.')}};
+$('cerrar').onclick=cierra;
+function clave(t){t=(t||'').trim();if(!t)return null;let o={s:t,d:6,p:30,h:'SHA-1'};if(/^otpauth:/i.test(t)){try{if(!/^otpauth:\/\/totp\//i.test(t))return false;const q=new URLSearchParams(t.slice(t.indexOf('?')+1));o={s:q.get('secret')||'',d:+(q.get('digits')||6),p:+(q.get('period')||30),h:({SHA1:'SHA-1',SHA256:'SHA-256',SHA512:'SHA-512'})[(q.get('algorithm')||'SHA1').toUpperCase()]}}catch(e){return false}}
+ const s=o.s.toUpperCase().replace(/[\s=-]/g,'');if(!/^[A-Z2-7]{8,}$/.test(s)||!o.h||![6,7,8].includes(o.d)||!(o.p>=10&&o.p<=300))return false;let n=0,v=0;const y=[];for(const c of s){v=v<<5|A32.indexOf(c);n+=5;if(n>=8){n-=8;y.push(v>>n&255);v&=(1<<n)-1}}o.y=new Uint8Array(y);return o}
+async function codigo(o){let c=Math.floor(Date.now()/1000/o.p);const m=new Uint8Array(8);for(let i=7;i>=0;i--){m[i]=c%256;c=Math.floor(c/256)}const h=new Uint8Array(await S.sign('HMAC',await S.importKey('raw',o.y,{name:'HMAC',hash:o.h},false,['sign']),m)),i=h[h.length-1]&15;return String(((h[i]&127)*2**24+h[i+1]*65536+h[i+2]*256+h[i+3])%10**o.d).padStart(o.d,'0')}
+async function copia(t,q){try{await navigator.clipboard.writeText(t);di(q+': copiado')}catch(e){di('No dejó copiar. Toque Editar y luego Ver.')}}
+function bt(t,f,ok){const x=document.createElement('button');x.type='button';x.className='ch'+(ok?' ok':'');x.textContent=t;x.onclick=f;return x}
+function lista(){const q=$('q').value.toLowerCase(),L=$('lista');L.replaceChildren();$('avR').classList.toggle('x',!V.sinResp);$('bPap').textContent=papelera?'Regresar a mis cuentas':'Ver la papelera ('+datos.p.length+')';
+ const v=(papelera?datos.p:datos.c).filter(c=>(c.n+' '+c.u).toLowerCase().includes(q)).sort((x,y)=>x.n.localeCompare(y.n,'es'));
+ if(!v.length){const p=document.createElement('p');p.textContent=papelera?'La papelera está vacía.':q?'No encontré esa cuenta.':'Todavía no hay cuentas. Toque «+ Nueva».';L.append(p)}
+ v.forEach(c=>{const d=document.createElement('div');d.className='cta';const n=document.createElement('b');n.textContent=c.n;const s=document.createElement('div');const sm=document.createElement('small');sm.textContent=c.u;s.append(sm);d.append(n,s);const z=document.createElement('div');z.className='bs';
+  if(papelera)z.append(bt('Recuperar',async()=>{datos.p=datos.p.filter(x=>x!==c);datos.c.push(c);await guarda();lista();di('Recuperada: '+c.n)},1));
+  else{const o=clave(c.k);if(o){const k=document.createElement('div');k.className='cod';k.dataset.c=c.i;const r=document.createElement('small');r.dataset.r=c.i;d.append(k,r);z.append(bt('Copiar código',async()=>copia(await codigo(o),'Código'),1))}
+   if(c.p)z.append(bt('Copiar contraseña',()=>copia(c.p,'Contraseña'),!o));if(c.u)z.append(bt('Copiar usuario',()=>copia(c.u,'Usuario')));z.append(bt('Editar',()=>edita(c)))}
+  d.append(z);L.append(d)});tic()}
+async function tic(){if(!datos||papelera)return;for(const e of document.querySelectorAll('[data-c]')){const c=datos&&datos.c.find(x=>x.i===e.dataset.c);const o=c&&clave(c.k);if(!o)continue;const t=await codigo(o);e.textContent=t.slice(0,t.length/2|0)+' '+t.slice(t.length/2|0);const r=document.querySelector('[data-r="'+e.dataset.c+'"]');if(r)r.textContent='Cambia en '+(o.p-Math.floor(Date.now()/1000)%o.p)+' s'}}
+$('q').oninput=lista;$('bPap').onclick=()=>{papelera=!papelera;lista();scrollTo(0,0)};
+function edita(c){ed=c||null;$('eT').textContent=c?'Editar cuenta':'Cuenta nueva';const x=c||{n:'',u:'',p:'',k:'',o:''};$('eN').value=x.n;$('eU').value=x.u;$('eP').value=x.p;$('eK').value=x.k;$('eO').value=x.o;$('eP').type='password';$('eV').textContent='Ver';$('eB').classList.toggle('x',!c);ve('edit')}
+$('nva').onclick=()=>edita();$('eC').onclick=()=>{lista();ve('dentro')};
+$('eV').onclick=()=>{const t=$('eP').type==='password';$('eP').type=t?'text':'password';$('eV').textContent=t?'Ocultar':'Ver'};
+$('eG').onclick=()=>{const g=['abcdefghijkmnopqrstuvwxyz','ABCDEFGHJKLMNPQRSTUVWXYZ','23456789','!#%*+-=?@_'],a=g.join('');let t;do t=Array.from({length:20},()=>a[azar(a.length)]).join('');while(!g.every(z=>[...t].some(c=>z.includes(c))));$('eP').value=t;$('eP').type='text';$('eV').textContent='Ocultar'};
+$('eS').onclick=async()=>{const n=$('eN').value.trim();if(!n)return di('Póngale un nombre.');if(clave($('eK').value)===false)return di('La clave del autenticador no está bien. Cópiela completa.');const x={n,u:$('eU').value.trim(),p:$('eP').value,k:$('eK').value.trim(),o:$('eO').value};if(ed)Object.assign(ed,x);else datos.c.push({i:b(rnd(9)).replace(/\W/g,'_'),...x});await guarda();$('eP').value=$('eK').value=$('eO').value='';papelera=false;$('q').value='';lista();ve('dentro');di('Guardada: '+n)};
+$('eB').onclick=async()=>{datos.c=datos.c.filter(x=>x!==ed);datos.p.push(ed);await guarda();lista();ve('dentro');di('Se fue a la papelera. Ahí la puede recuperar.')};
+$('resp').onclick=async()=>{const r={...V};delete r.cara;delete r.sinResp;const f=new File([JSON.stringify(r)],'Respaldo Llave del Cubo.json',{type:'application/json'});let ok=false;if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});ok=true}catch(e){if(e.name==='AbortError')return di('No se guardó el respaldo.')}}if(!ok){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}if(!dek)return;V.sinResp=false;await guarda(false);lista();di('Respaldo listo. Se abre con su contraseña única o con su código en papel.')};
+$('traer0').onclick=$('traer1').onclick=()=>$('arch').click();
+$('arch').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const r=JSON.parse(await f.text()),w=o=>o&&typeof o.d==='string'&&typeof o.iv==='string',z=o=>w(o)&&typeof o.sal==='string'&&o.it>=100000&&o.it<=5e6;if(r.v!==1||!z(r.pw)||!z(r.pap)||!w(r.dat))throw 0;if(localStorage.getItem(K)){localStorage.setItem(K+'_anterior',localStorage.getItem(K))}localStorage.setItem(K,JSON.stringify({v:1,pw:r.pw,pap:r.pap,dat:r.dat}));inicio();di('Respaldo cargado. Ábralo con su contraseña única.')}catch(x){di('Ese archivo no es un respaldo de la Llave del Cubo.')}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)oculto=Date.now();else if(dek&&!trasPapel&&Date.now()-oculto>120000)cierra()});
+['pointerdown','keydown'].forEach(e=>document.addEventListener(e,()=>act=Date.now()));
+setInterval(()=>{if(dek&&!trasPapel&&Date.now()-act>300000)return cierra();tic()},1000);
+inicio();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
