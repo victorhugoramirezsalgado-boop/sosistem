@@ -1,11 +1,11 @@
 {
  "reporte": "pruebas-reales",
  "sitio": "https://sosistem.com",
- "fecha": "2026-12-30T09:53:46.244Z",
+ "fecha": "2026-12-30T20:53:55.328Z",
  "version_repositorio": "8.7.0",
  "version_publicada": "8.7.0",
- "propagacion_s": 0,
- "duracion_s": 38,
+ "propagacion_s": 1,
+ "duracion_s": 41,
  "total": 20,
  "correctas": 20,
  "fallas": 0,
@@ -14,104 +14,104 @@
   {
    "prueba": "Versión publicada = versión del repositorio",
    "ok": true,
-   "detalle": "repositorio 8.7.0 · publicada 8.7.0 · 0 s",
+   "detalle": "repositorio 8.7.0 · publicada 8.7.0 · 1 s",
    "ms": 0
   },
   {
    "prueba": "Abre / · iPhone",
    "ok": true,
    "detalle": "sin errores",
-   "ms": 3969
+   "ms": 3532
   },
   {
    "prueba": "Abre /terminal.html · iPhone",
    "ok": true,
    "detalle": "sin errores",
-   "ms": 3090
+   "ms": 3463
   },
   {
    "prueba": "Abre /admin.html · iPhone",
    "ok": true,
    "detalle": "sin errores",
-   "ms": 2389
+   "ms": 2614
   },
   {
    "prueba": "Abre /verificar.html · iPhone",
    "ok": true,
    "detalle": "sin errores",
-   "ms": 3009
+   "ms": 2860
   },
   {
    "prueba": "Abre / · computadora",
    "ok": true,
    "detalle": "sin errores",
-   "ms": 3306
+   "ms": 3083
   },
   {
    "prueba": "Abre /terminal.html · computadora",
    "ok": true,
    "detalle": "sin errores",
-   "ms": 2938
+   "ms": 3093
   },
   {
    "prueba": "Abre /admin.html · computadora",
    "ok": true,
    "detalle": "sin errores",
-   "ms": 2180
+   "ms": 2967
   },
   {
    "prueba": "Abre /verificar.html · computadora",
    "ok": true,
    "detalle": "sin errores",
-   "ms": 2946
+   "ms": 2718
   },
   {
    "prueba": "PDF carta",
    "ok": true,
    "detalle": "3.6 MB",
-   "ms": 440
+   "ms": 913
   },
   {
    "prueba": "PDF oficio",
    "ok": true,
    "detalle": "3.6 MB",
-   "ms": 314
+   "ms": 926
   },
   {
    "prueba": "PDF doble-carta",
    "ok": true,
    "detalle": "3.7 MB",
-   "ms": 499
+   "ms": 417
   },
   {
    "prueba": "PDF a4",
    "ok": true,
    "detalle": "3.6 MB",
-   "ms": 297
+   "ms": 845
   },
   {
    "prueba": "PDF gigante-carta",
    "ok": true,
    "detalle": "1.1 MB",
-   "ms": 417
+   "ms": 391
   },
   {
    "prueba": "Terminal · temperatura exterior real (Open-Meteo, Ensenada)",
    "ok": true,
-   "detalle": "Exterior · 11.1 °C · 76 % HR · sensación 8.9 °C · pantalla «🌡 Ext 11.1 °C»",
-   "ms": 58
+   "detalle": "Exterior · 18.2 °C · 61 % HR · sensación 16.8 °C · pantalla «🌡 Ext 18.2 °C»",
+   "ms": 150
   },
   {
    "prueba": "Terminal · Morse con audio bloqueado no se pierde (#133)",
    "ok": true,
-   "detalle": "pendiente al inicio: false · sonó a los 191 ms",
-   "ms": 6328
+   "detalle": "pendiente al inicio: false · sonó a los 107 ms",
+   "ms": 6241
   },
   {
    "prueba": "Terminal · disparo descartado queda registrado (#135)",
    "ok": true,
    "detalle": "1 descarte(s) en la Caja negra",
-   "ms": 1516
+   "ms": 1515
   },
   {
    "prueba": "Terminal · sin errores de JavaScript",
@@ -123,13 +123,13 @@
    "prueba": "Beta · datos/mundo.json",
    "ok": true,
    "detalle": "válido",
-   "ms": 210
+   "ms": 410
   },
   {
    "prueba": "Beta · datos/idiomas.json",
    "ok": true,
    "detalle": "válido",
-   "ms": 208
+   "ms": 388
   }
  ]
 }
